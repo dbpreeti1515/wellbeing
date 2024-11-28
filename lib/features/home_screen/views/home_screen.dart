@@ -289,7 +289,7 @@ class Homescreen extends StatelessWidget {
                                             MainAxisAlignment.spaceBetween,
                                         children: [
                                           Text(
-                                            "AI Powered Assessments",
+                                            "Plaid Integration Pending !",
                                             style: theme.textTheme.headlineLarge
                                                 ?.copyWith(
                                               fontSize: width * 0.040,
@@ -457,6 +457,7 @@ class Homescreen extends StatelessWidget {
                                                             FontWeight.w500,
                                                       ),
                                                     ),
+                                                    SizedBox(height: height* 0.005,),
                                                     SizedBox(
                                                       width: width * 0.6,
                                                       child: Text(

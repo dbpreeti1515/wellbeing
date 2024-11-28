@@ -158,7 +158,10 @@ final List<SettingsOption> settingsOptions = [
   SettingsOption(
     title: 'Notifications',
     leadingIcon: AppImage.notification,
+
     trailingWidget: Obx(() => Switch(
+      activeColor: AppColor.white,
+          activeTrackColor: AppColor.primary,
           value: Get.find<SwitchController>().isSwitched.value,
           onChanged: (value) =>
               Get.find<SwitchController>().toggleSwitch(value),

@@ -30,4 +30,5 @@ class AppImage {
   static String addprofile = '$basePath/addprofile.png';
   static String eyeIcon = '$basePath/eye.png';
   static String mailIcon = '$basePath/mail.png';
+  static String no_equity = '$basePath/no_equity.png';
 }

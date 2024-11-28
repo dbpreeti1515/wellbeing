@@ -39,276 +39,278 @@ class MortgageFormScreen extends StatelessWidget {
           preferredSize: Size.fromHeight(height * 0.08),
           child: InnerAppBar(),
         ),
-        body: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: width * 0.06),
-          child: Stack(
-            children: [
-              GestureDetector(
-                child: Column(
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            HeadingText(text: 'Your Mortgage \nDetails'),
-                            Padding(
-                              padding: EdgeInsets.only(top: height* 0.015),
-                              child: CW.commonElevatedButton(
-                                  height: height * 0.040,
-                                  width: width * 0.20,
-                                  onPressed: (){
-                                    CM.launchURL(context);
-                                  }, child: Text(
-                                "Plaid",
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodyLarge
-                                    ?.copyWith(
-                                  color: AppColor.black,
-                                  fontSize: width * 0.035,
+        body: Obx((){
+          return SingleChildScrollView(
+            padding: EdgeInsets.symmetric(horizontal: width * 0.06),
+            child: Stack(
+              children: [
+                GestureDetector(
+                  child: Column(
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              HeadingText(text: 'Your Mortgage \nDetails'),
+                              Padding(
+                                padding: EdgeInsets.only(top: height* 0.015),
+                                child: CW.commonElevatedButton(
+                                    height: height * 0.040,
+                                    width: width * 0.20,
+                                    onPressed: (){
+                                      CM.launchURL(context);
+                                    }, child: Text(
+                                  "Plaid",
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyLarge
+                                      ?.copyWith(
+                                    color: AppColor.black,
+                                    fontSize: width * 0.035,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                )),
+                              )
+
+                            ],
+                          ),
+                          SizedBox(height: height * 0.015),
+                          UploadDocument(
+                            docText: 'Upload Documents',
+                            onTap: () =>
+                                controller.pickDocument('Upload Documents'),
+                            onClear: () =>
+                                controller.clearFile('Upload Documents'),
+                            filePath: controller.uploadDoc,
+                          ),
+                          SizedBox(height: height * 0.005),
+                          Center(
+                            child: Text(
+                              "Please upload your documents",
+                              style: theme.textTheme.bodyLarge!.copyWith(
+                                color: AppColor.lightGrey,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ),
+                          OrText(
+                            text: 'Manually fill in the details',
+                          ),
+                          SizedBox(height: height * 0.005),
+                          CustomeTextFeild(
+                            label: "Name of Mortgage",
+                            hintText: "Enter mortgage name (eg. My Home)",
+                          ),
+                          SizedBox(height: height * 0.025),
+                          CustomeTextFeild(
+                            label: "Mortgage Institution",
+                            hintText: "Enter institution name",
+                          ),
+                          SizedBox(height: height * 0.025),
+                          CustomeTextFeild(
+                            label: "Remaining Mortgage Balance",
+                            hintText: "Enter remaining balance",
+                          ),
+                          SizedBox(height: height * 0.025),
+                          CustomDropDown(
+                            label: "Open or closed",
+                            options: AppList.openClosedList,
+                            selected: controller.isOpenOrClosed,
+                          ),
+                          SizedBox(height: height * 0.025),
+                          CustomDropDownmonth(
+                            label1: "Remaining Mortgage Terms",
+                            options1: AppList.monthList,
+                            options2: AppList.yearList,
+                            selected2: controller.selectedYear,
+                            selected1: controller.selectedMonth,
+                          ),
+                          SizedBox(height: height * 0.025),
+                          CustomDropDown(
+                            label: "Fixed or Variable",
+                            options: AppList.fixedVariable,
+                            selected: controller.isFixedVariable,
+                          ),
+                          SizedBox(height: height * 0.025),
+                          CustomDropDown(
+                            label: "CMHC Insurance Required:",
+                            options: AppList.yesNo,
+                            selected: controller.isInsuranceRequired,
+                          ),
+                          SizedBox(height: height * 0.025),
+                          CustomeTextFeild(
+                            label: "CMHC Insurance Premium:",
+                            hintText: "Enter CMHC Insurance Premium (in%)",
+                            keyboardType: TextInputType.number,
+                          ),
+                          SizedBox(height: height * 0.025),
+                          CustomeTextFeild(
+                            label: "Interest Rate",
+                            hintText: "Enter the interest rate",
+                            keyboardType:
+                            TextInputType.numberWithOptions(decimal: true),
+                          ),
+                          SizedBox(height: height * 0.025),
+                          CustomDropDownmonth(
+                            label1: "Remaining Amortization Period",
+                            options1: AppList.monthList,
+                            options2: AppList.yearList,
+                            selected2: controller.selectedYear,
+                            selected1: controller.selectedMonth,
+                          ),
+                          SizedBox(height: height * 0.025),
+                          CustomeTextFeild(
+                            label: "Approximate Fees to Break Mortgage",
+                            hintText: "Enter an amount",
+                            keyboardType: TextInputType.number,
+                          ),
+                          SizedBox(height: height * 0.025),
+                          CustomDropDown(
+                            label: "Are you currently employed?",
+                            options: AppList.yesNo,
+                            selected: controller.isCurrentlyEmployed,
+                          ),
+                          SizedBox(height: height * 0.025),
+                          CustomeTextFeild(
+                            label: "Credit Score",
+                            hintText: "Enter credit score",
+                            keyboardType: TextInputType.number,
+                          ),
+                          SizedBox(height: height * 0.025),
+                          CustomeTextFeild(
+                            label: "Reported Annual Household Income",
+                            hintText: "Enter Reported Annual Household Income",
+                            keyboardType: TextInputType.number,
+                          ),
+                          SizedBox(height: height * 0.025),
+                          CustomeTextFeild(
+                            label: "Approximate Value Of Your Home",
+                            hintText: "Enter Reported Approximate Home Value",
+                            keyboardType: TextInputType.number,
+                          ),
+                          SizedBox(height: height * 0.025),
+                          Stack(
+                            children: [
+                              GestureDetector(
+                                onTap: () {
+                                  controller
+                                      .hidePopup(); // Close popup when clicking outside
+                                },
+                                child: Row(
+                                  mainAxisAlignment:
+                                  MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    CustomCheckBox(
+                                      label: "We can estimate it for you",
+                                      checkBoxValue: controller.isEstimateEnabled,
+                                    ),
+                                    IconButton(
+                                      onPressed: () {
+                                        controller.togglePopupVisibility();
+                                      },
+                                      icon: Icon(
+                                        Icons.info_outline,
+                                        color: AppColor.darkGrey,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: height * 0.005),
+                          Stack(
+                            children: [
+                              GestureDetector(
+                                onTap: () {
+                                  controller
+                                      .hidePopup(); // Close popup when clicking outside
+                                },
+                                child: Row(
+                                  mainAxisAlignment:
+                                  MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    CustomCheckBox(
+                                      label:
+                                      "I consent to Wellbeing Financial generating an estimated value of my home",
+                                      checkBoxValue: controller.isConsentGiven,
+                                    ),
+                                    IconButton(
+                                      onPressed: () {
+                                        controller.togglePopupVisibility();
+                                      },
+                                      icon: Icon(
+                                        Icons.info_outline,
+                                        color: AppColor.darkGrey,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: height * 0.025),
+                          CW.commonElevatedButton(
+                            height: height * 0.06,
+                            width: width,
+                            child: Text(
+                              "Next",
+                              style: theme.textTheme.bodyLarge?.copyWith(
+                                  fontSize: width * 0.041,
                                   fontWeight: FontWeight.w600,
-                                ),
-                              )),
-                            )
-
-                          ],
-                        ),
-                        SizedBox(height: height * 0.015),
-                        UploadDocument(
-                          docText: 'Upload Documents',
-                          onTap: () =>
-                              controller.pickDocument('Upload Documents'),
-                          onClear: () =>
-                              controller.clearFile('Upload Documents'),
-                          filePath: controller.uploadDoc,
-                        ),
-                        SizedBox(height: height * 0.005),
-                        Center(
-                          child: Text(
-                            "Please upload your documents",
-                            style: theme.textTheme.bodyLarge!.copyWith(
-                              color: AppColor.lightGrey,
-                              fontSize: 12,
+                                  color: theme.primaryColor),
                             ),
+                            onPressed: () {
+                              context.pushNamed(
+                                  RouteConstants.mortgageDetailsScreen);
+                            },
                           ),
-                        ),
-                        OrText(
-                          text: 'Manually fill in the details',
-                        ),
-                        SizedBox(height: height * 0.005),
-                        CustomeTextFeild(
-                          label: "Name of Mortgage",
-                          hintText: "Enter mortgage name (eg. My Home)",
-                        ),
-                        SizedBox(height: height * 0.025),
-                        CustomeTextFeild(
-                          label: "Mortgage Institution",
-                          hintText: "Enter institution name",
-                        ),
-                        SizedBox(height: height * 0.025),
-                        CustomeTextFeild(
-                          label: "Remaining Mortgage Balance",
-                          hintText: "Enter remaining balance",
-                        ),
-                        SizedBox(height: height * 0.025),
-                        CustomDropDown(
-                          label: "Open or closed",
-                          options: AppList.openClosedList,
-                          selected: controller.isOpenOrClosed,
-                        ),
-                        SizedBox(height: height * 0.025),
-                        CustomDropDownmonth(
-                          label1: "Remaining Mortgage Terms",
-                          options1: AppList.monthList,
-                          options2: AppList.yearList,
-                          selected2: controller.selectedYear,
-                          selected1: controller.selectedMonth,
-                        ),
-                        SizedBox(height: height * 0.025),
-                        CustomDropDown(
-                          label: "Fixed or Variable",
-                          options: AppList.fixedVariable,
-                          selected: controller.isFixedVariable,
-                        ),
-                        SizedBox(height: height * 0.025),
-                        CustomDropDown(
-                          label: "CMHC Insurance Required:",
-                          options: AppList.yesNo,
-                          selected: controller.isInsuranceRequired,
-                        ),
-                        SizedBox(height: height * 0.025),
-                        CustomeTextFeild(
-                          label: "CMHC Insurance Premium:",
-                          hintText: "Enter CMHC Insurance Premium (in%)",
-                          keyboardType: TextInputType.number,
-                        ),
-                        SizedBox(height: height * 0.025),
-                        CustomeTextFeild(
-                          label: "Interest Rate",
-                          hintText: "Enter the interest rate",
-                          keyboardType:
-                              TextInputType.numberWithOptions(decimal: true),
-                        ),
-                        SizedBox(height: height * 0.025),
-                        CustomDropDownmonth(
-                          label1: "Remaining Amortization Period",
-                          options1: AppList.monthList,
-                          options2: AppList.yearList,
-                          selected2: controller.selectedYear,
-                          selected1: controller.selectedMonth,
-                        ),
-                        SizedBox(height: height * 0.025),
-                        CustomeTextFeild(
-                          label: "Approximate Fees to Break Mortgage",
-                          hintText: "Enter an amount",
-                          keyboardType: TextInputType.number,
-                        ),
-                        SizedBox(height: height * 0.025),
-                        CustomDropDown(
-                          label: "Are you currently employed?",
-                          options: AppList.yesNo,
-                          selected: controller.isCurrentlyEmployed,
-                        ),
-                        SizedBox(height: height * 0.025),
-                        CustomeTextFeild(
-                          label: "Credit Score",
-                          hintText: "Enter credit score",
-                          keyboardType: TextInputType.number,
-                        ),
-                        SizedBox(height: height * 0.025),
-                        CustomeTextFeild(
-                          label: "Reported Annual Household Income",
-                          hintText: "Enter Reported Annual Household Income",
-                          keyboardType: TextInputType.number,
-                        ),
-                        SizedBox(height: height * 0.025),
-                        CustomeTextFeild(
-                          label: "Approximate Value Of Your Home",
-                          hintText: "Enter Reported Approximate Home Value",
-                          keyboardType: TextInputType.number,
-                        ),
-                        SizedBox(height: height * 0.025),
-                        Stack(
-                          children: [
-                            GestureDetector(
-                              onTap: () {
-                                controller
-                                    .hidePopup(); // Close popup when clicking outside
-                              },
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  CustomCheckBox(
-                                    label: "We can estimate it for you",
-                                    checkBoxValue: controller.isEstimateEnabled,
-                                  ),
-                                  IconButton(
-                                    onPressed: () {
-                                      controller.togglePopupVisibility();
-                                    },
-                                    icon: Icon(
-                                      Icons.info_outline,
-                                      color: AppColor.darkGrey,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: height * 0.005),
-                        Stack(
-                          children: [
-                            GestureDetector(
-                              onTap: () {
-                                controller
-                                    .hidePopup(); // Close popup when clicking outside
-                              },
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  CustomCheckBox(
-                                    label:
-                                        "I consent to Wellbeing Financial generating an estimated value of my home",
-                                    checkBoxValue: controller.isConsentGiven,
-                                  ),
-                                  IconButton(
-                                    onPressed: () {
-                                      controller.togglePopupVisibility();
-                                    },
-                                    icon: Icon(
-                                      Icons.info_outline,
-                                      color: AppColor.darkGrey,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: height * 0.025),
-                        CW.commonElevatedButton(
-                          height: height * 0.06,
-                          width: width,
-                          child: Text(
-                            "Next",
-                            style: theme.textTheme.bodyLarge?.copyWith(
-                                fontSize: width * 0.041,
-                                fontWeight: FontWeight.w600,
-                                color: theme.primaryColor),
-                          ),
-                          onPressed: () {
-                            context.pushNamed(
-                                RouteConstants.mortgageDetailsScreen);
-                          },
-                        ),
-                        SizedBox(height: height * 0.1),
-                      ],
-                    ),
-                  ],
+                          SizedBox(height: height * 0.1),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-              ),
 
-              // Popup Overlay
-              Obx(() {
-                return controller.isPopupVisible.value
-                    ? Positioned(
-                        bottom: height * 0.095,
-                        left: width * 0.050,
-                        right: width * 0.050,
-                        child: GestureDetector(
-                          onTap: () {
-                            controller
-                                .hidePopup(); // Close popup when clicking outside
-                          }, // Prevent closing when tapping on the popup
-                          child: Material(
-                            elevation: 4,
-                            borderRadius: BorderRadius.circular(10),
-                            color: AppColor.borderColor,
-                            child: Padding(
-                              padding: const EdgeInsets.all(12.0),
-                              child: Text(
-                                "By selecting this option, our system will use available market data to estimate the value of your assets. You can always review and adjust the estimates later based on your own information.",
-                                style: theme.textTheme.bodyMedium?.copyWith(
-                                  fontSize: width * 0.035,
-                                  color: AppColor.white,
-                                ),
-                                textAlign: TextAlign.center,
-                              ),
+                // Popup Overlay
+                Obx(() {
+                  return controller.isPopupVisible.value
+                      ? Positioned(
+                    bottom: height * 0.095,
+                    left: width * 0.050,
+                    right: width * 0.050,
+                    child: GestureDetector(
+                      onTap: () {
+                        controller
+                            .hidePopup(); // Close popup when clicking outside
+                      }, // Prevent closing when tapping on the popup
+                      child: Material(
+                        elevation: 4,
+                        borderRadius: BorderRadius.circular(10),
+                        color: AppColor.borderColor,
+                        child: Padding(
+                          padding: const EdgeInsets.all(12.0),
+                          child: Text(
+                            "By selecting this option, our system will use available market data to estimate the value of your assets. You can always review and adjust the estimates later based on your own information.",
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              fontSize: width * 0.035,
+                              color: AppColor.white,
                             ),
+                            textAlign: TextAlign.center,
                           ),
                         ),
-                      )
-                    : const SizedBox.shrink();
-              }),
-            ],
-          ),
-        ),
+                      ),
+                    ),
+                  )
+                      : const SizedBox.shrink();
+                }),
+              ],
+            ),
+          );
+        }),
       ),
     );
   }

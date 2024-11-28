@@ -52,8 +52,8 @@ class CustomerSupport extends StatelessWidget {
                   SizedBox(height: height * 0.04),
                   Text(
                     "Find answers to common questions about using our app, managing your account, and accessing features.",
-                    style: theme.textTheme.headlineLarge?.copyWith(
-                      fontSize: width * 0.035,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      fontSize: width * 0.036,
                       color: Colors.white,
                       fontWeight: FontWeight.w600,
                     ),
@@ -153,8 +153,8 @@ class FinancialAssessments extends StatelessWidget {
               ),
               title: Text(
                 "What financial assessments are available?",
-                style: theme.textTheme.headlineLarge?.copyWith(
-                  fontSize: width * 0.030,
+                style: theme.textTheme.bodyLarge?.copyWith(
+                  fontSize: width * 0.041,
                   color: Colors.white,
                   fontWeight: FontWeight.w600,
                 ),
@@ -178,8 +178,8 @@ class FinancialAssessments extends StatelessWidget {
                   ),
                   child: Text(
                     "This is the additional information displayed below the trigger. You can add more details or widgets here.You can add more details or widgets here.",
-                    style: theme.textTheme.headlineLarge?.copyWith(
-                      fontSize: width * 0.032,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      fontSize: width * 0.036,
                       color: Colors.white,
                       fontWeight: FontWeight.w400,
                     ),

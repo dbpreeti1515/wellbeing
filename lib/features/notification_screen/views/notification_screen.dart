@@ -73,8 +73,8 @@ class NotificationScreen extends StatelessWidget {
                   child: Text(
                     "Mark all as read",
                     style: theme.textTheme.headlineLarge?.copyWith(
-                      fontSize: width * 0.031,
-                      color: AppColor.gradiantColor3,
+                      fontSize: width * 0.036,
+                      color: AppColor.gold,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
