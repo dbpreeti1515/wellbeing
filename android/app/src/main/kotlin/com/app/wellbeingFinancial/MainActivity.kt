@@ -1,4 +1,4 @@
-package com.app.financial_wellbeing
+package com.app.wellbeingFinancial
 
 import io.flutter.embedding.android.FlutterActivity
 

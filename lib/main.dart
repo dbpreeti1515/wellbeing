@@ -1,27 +1,33 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get_storage/get_storage.dart';
 import 'core/routes/app_routes.dart';
+import 'data/repositories/auth_repository.dart';
 import 'theme/theme_helper.dart';
 
 void main() async {
-  // WidgetsFlutterBinding.ensureInitialized();
+   WidgetsFlutterBinding.ensureInitialized();
   // // FirebaseMessaging messaging = FirebaseMessaging.instance;
   //
-  // await GetStorage.init();
+   await GetStorage.init();
   //
-  // SystemChrome.setPreferredOrientations([
-  //   DeviceOrientation.portraitUp,
-  //   DeviceOrientation.portraitDown,
-  // ]);
+  SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown,
+  ]);
 
   // Get.put(LocationController());
 
   /// -- Initialize Firebase & Autheantication Repository
-  // await Firebase.initializeApp(
-  //   ///options: DefaultFirebaseOptions.currentPlatform
-  // ).then((FirebaseApp value) {
-  //   Get.put(AuthRepository());
-  // });
-  // WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    ///options: DefaultFirebaseOptions.currentPlatform
+  ).then((FirebaseApp value) {
+    Get.put(AuthRepository());
+  });
+   WidgetsFlutterBinding.ensureInitialized();
   //.then((FirebaseApp value) => Get.put(AuthRepository()));
   //
   // await FirebaseAppCheck.instance.activate(
