@@ -14,6 +14,7 @@ import '../exceptions/format_exception.dart';
 import '../exceptions/platform_exception_handler.dart';
 
 
+import '../models/user_modal.dart';
 import 'auth_repository.dart';
 
 class UserRepository extends GetxController {
@@ -22,48 +23,48 @@ class UserRepository extends GetxController {
   final FirebaseFirestore _db = FirebaseFirestore.instance;
 
   // Function to store user data in Firestore.
-  // Future<void> saveUserRecord(UserModal user) async {
-  //   try {
-  //     await _db.collection("Users").doc(user.userData!.userId).set(
-  //         user.toJson());
-  //   } on FirebaseException catch (e) {
-  //     throw AppFirebaseException(e.code).message;
-  //   } on FormatException catch (_) {
-  //     throw const FormatExceptionHandler();
-  //   } on PlatformException catch (e) {
-  //     throw PlatformExceptionHandler(e.code).message;
-  //   } catch (e) {
-  //     print(e);
-  //     throw 'Something wen wrong. Please try again';
-  //   }
-  // }
-  //
-  // // Function to fetch store data based on id,
-  // Future<UserModal> fetchUserDetails() async {
-  //   try {
-  //     final documentSnapshot = await _db
-  //         .collection("Users")
-  //         .doc(AuthRepository.instance.authUser?.uid)
-  //         .get();
-  //
-  //     if (documentSnapshot.exists) {
-  //       return UserModal.fromSnapshot(documentSnapshot);
-  //     } else {
-  //       return UserModal.empty();
-  //     }
-  //   } on FirebaseException catch (e) {
-  //     throw AppFirebaseException(e.code).message;
-  //   } on FormatException catch (_) {
-  //     throw const FormatExceptionHandler();
-  //   } on PlatformException catch (e) {
-  //     throw PlatformExceptionHandler(e.code).message;
-  //   } catch (e, stackTrace) {
-  //     print('feching the data $e $stackTrace');
-  //     print(e);
-  //     throw 'Something wen wrong. Please try again';
-  //   }
-  // }
-  //
+  Future<void> saveUserRecord(UserModal user) async {
+    try {
+      await _db.collection("Users").doc(user.id).set(
+          user.toJson());
+    } on FirebaseException catch (e) {
+      throw AppFirebaseException(e.code).message;
+    } on FormatException catch (_) {
+      throw const FormatExceptionHandler();
+    } on PlatformException catch (e) {
+      throw PlatformExceptionHandler(e.code).message;
+    } catch (e) {
+      print(e);
+      throw 'Something wen wrong. Please try again';
+    }
+  }
+
+  // Function to fetch store data based on id,
+  Future<UserModal> fetchUserDetails() async {
+    try {
+      final documentSnapshot = await _db
+          .collection("Users")
+          .doc(AuthRepository.instance.authUser?.uid)
+          .get();
+
+      if (documentSnapshot.exists) {
+        return UserModal.fromSnapshot(documentSnapshot);
+      } else {
+        return UserModal.empty();
+      }
+    } on FirebaseException catch (e) {
+      throw AppFirebaseException(e.code).message;
+    } on FormatException catch (_) {
+      throw const FormatExceptionHandler();
+    } on PlatformException catch (e) {
+      throw PlatformExceptionHandler(e.code).message;
+    } catch (e, stackTrace) {
+      print('feching the data $e $stackTrace');
+      print(e);
+      throw 'Something wen wrong. Please try again';
+    }
+  }
+
   // // Function to update store data in Firestore.
   // Future<void> updateUserDetails(UserModal updatedUser) async {
   //   try {

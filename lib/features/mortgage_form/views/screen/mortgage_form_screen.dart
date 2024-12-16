@@ -39,8 +39,7 @@ class MortgageFormScreen extends StatelessWidget {
           preferredSize: Size.fromHeight(height * 0.08),
           child: InnerAppBar(),
         ),
-        body: Obx((){
-          return SingleChildScrollView(
+        body:SingleChildScrollView(
             padding: EdgeInsets.symmetric(horizontal: width * 0.06),
             child: Stack(
               children: [
@@ -309,10 +308,10 @@ class MortgageFormScreen extends StatelessWidget {
                 }),
               ],
             ),
-          );
-        }),
-      ),
-    );
+
+        ),
+      ));
+
   }
 }
 

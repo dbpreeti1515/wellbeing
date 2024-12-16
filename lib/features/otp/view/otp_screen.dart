@@ -11,13 +11,18 @@ import '../../../theme/theme_helper.dart';
 import '../controller/otp_controller.dart';
 
 class OtpScreen extends GetView {
+
+
+
+  OtpScreen(this.phoneNumber, this.verificationId, {super.key});
+
+  final String verificationId,phoneNumber;
   @override
   final controller = Get.put(OtpController());
 
-  OtpScreen({super.key});
-
   @override
   Widget build(BuildContext context) {
+    final goRouter = GoRouter.of(context);
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     return Scaffold(
@@ -158,7 +163,7 @@ class OtpScreen extends GetView {
                   // contentPadding: EdgeInsets.symmetric(
                   //     horizontal: width * 0.08, vertical: height * 0.025),
                   onPressed: () {
-                    controller.verifyOtp(context);
+                    controller.verifyOtp(goRouter,phoneNumber,verificationId);
                   },
                   child: Obx(() => controller.isLoading.value
                       ? const CircularProgressIndicator(

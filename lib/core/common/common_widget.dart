@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart' as cupertino;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:intl/intl.dart';
 
 import '../../theme/theme_helper.dart';
 import '../constant/app_colors.dart';
@@ -310,6 +311,59 @@ class CW {
           changeValue = value ?? false; // Update the RxBool value
         },
       );
+
+  static Future<String> commonDateTimePicker(BuildContext context, String value)async{
+    final height = MediaQuery.sizeOf(context).height;
+    final width = MediaQuery.sizeOf(context).width;
+    String? formattedDate;
+    DateTime? pickedDate = await showDatePicker(
+
+      builder: (BuildContext context, Widget? child) {
+        return Theme(
+          data: Theme.of(context).copyWith(
+            colorScheme: ColorScheme.dark(
+              primary: AppColor.gold, // Header background color
+              onPrimary: Colors.black, // Header text color
+              surface: Colors.black, // Dialog background color
+              onSurface: Colors.white, // Text color
+            ),
+            dialogBackgroundColor: Colors.black,
+            textTheme: TextTheme(
+              headlineSmall: TextStyle(
+                color: AppColor.gold,
+                fontWeight: FontWeight.bold,
+                fontSize: width* 0.051,
+              ), // For the month/year at the top
+              bodyLarge: TextStyle(
+                color: Colors.white,
+                fontSize: width* 0.041,
+              ), // For the selected date
+              labelSmall: TextStyle(
+                color: Colors.white70,
+                fontSize: width* 0.036,
+              ), // For the days in the calendar grid
+            ),
+
+          ),
+          child: child!,
+        );
+      },
+      context: context,
+      initialDate: DateTime(2006),
+      firstDate: DateTime(1900),
+      lastDate: DateTime(2006),
+    );
+
+
+    if (pickedDate != null) {
+       formattedDate =
+      DateFormat('MM/dd/yyyy').format(pickedDate);
+     value = formattedDate;
+
+    }
+    return formattedDate!;
+    
+  }
 
 
 }

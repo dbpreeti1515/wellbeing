@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:financial_wellbeing/data/repositories/user_repository.dart';
+import 'package:financial_wellbeing/features/sign_up/controllers/signup_controller.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 
@@ -29,7 +30,7 @@ import '../exceptions/platform_exception_handler.dart';
 class AuthRepository extends GetxController {
   static AuthRepository get instance => Get.find();
   static final GoogleSignIn _googleSignIn = GoogleSignIn();
-  //static final userController = Get.put(RegistrationController());
+  static final userController = Get.put(SignUpController());
   // -- Variables
   final deviceStorage = GetStorage();
   static final _auth = FirebaseAuth.instance;
@@ -46,35 +47,36 @@ class AuthRepository extends GetxController {
   }
 
   // -- Function to share the Relevant Screen
-  screenRedirect() async {
+  screenRedirect(GoRouter goRouter) async {
     final user = FirebaseAuth.instance.currentUser;
     if (user != null) {
       FirebaseAuth.instance.authStateChanges().listen((User? user){
         // User is signed in
-        if (!user!.emailVerified) {
-          sendEmailVerification();
-        }
-       else {
-      // No user is signed in
-      print("No user currently signed in.");
-      }
+      //   if (!user!.emailVerified) {
+      //     sendEmailVerification();
+      //   }
+      //  else {
+      // // No user is signed in
+      // print("No user currently signed in.");
+      // }
       });
       // If the user is logged in
       if (user.emailVerified) {
-       // await userController.fetchUserData();
+        await userController.fetchUserData();
 
 
-       // bool? status = userController.user.value.status;
-       //  if(status == true) {
-       //    // Initialize User Specific Data
-       //    if (deviceStorage.read("isFirstTime") == false)
-       //      await AppLocalStorage.init(user.uid);
-       //    // If the user's email is verified, navigate to the Navigation Menu
-       //   // Get.offAllNamed(AppRoutes.navigationMenu);
-       //   // Navigator.pu
-       //  }else{
-       //
-       //  }
+       bool? status = userController.user.value.status;
+        if(status == true) {
+          // Initialize User Specific Data
+          if (deviceStorage.read("isFirstTime") == false)
+            await AppLocalStorage.init(user.uid);
+          // If the user's email is verified, navigate to the Navigation Menu
+          goRouter.goNamed(RouteConstants.bottomNavigation);
+        // goRouter.offAllNamed(AppRoutes.navigationMenu);
+         // Navigator.pu
+        }else{
+
+        }
       } else {
         // If the user's email is not verified, navigate to the VerifyEmailScreen
 
@@ -82,24 +84,26 @@ class AuthRepository extends GetxController {
         // Get.toNamed(AppRoutes.emailVerification, arguments: {
         //   'email': _auth.currentUser?.email,
         // });
-        print(4);
-        await FirebaseAuth.instance.signOut();
+        // print(4);
+        // await FirebaseAuth.instance.signOut();
 
         // Show Warning Message
 
-        //   _auth.currentUser!.sendEmailVerification(ActionCodeSettings(url: url));
+         // _auth.currentUser!.sendEmailVerification(ActionCodeSettings(url: url));
 
-        // If the user's email is not verified, navigate to the VerifyEmailScreen
-        // Get.offAllNamed(AppRoutes.signin);
+       // If the user's email is not verified, navigate to the VerifyEmailScreen
+       // Get.offAllNamed(AppRoutes.signin);
+        goRouter.goNamed(RouteConstants.signinScreen);
       }
     } else {
       // Local Storage
 
       // Check if it's the first time launching the app
 
-      deviceStorage.read("isFirstTime") == true;
-          // ? Get.offAllNamed(AppRoutes.signin)
-          // : Get.offAllNamed(AppRoutes.onboarding);
+      deviceStorage.read("isFirstTime") == true
+
+           ? goRouter.goNamed(RouteConstants.signinScreen)
+           : goRouter.goNamed(RouteConstants.bottomNavigation);
 
       deviceStorage.writeIfNull("isFirstTime", true);
     }
@@ -720,8 +724,6 @@ class AuthRepository extends GetxController {
       // Fetch the current user
       final User? user = FirebaseAuth.instance.currentUser;
 
-      // Fetch the current FCM device token
-      print(1);
       String? deviceToken = await FirebaseMessaging.instance.getToken();
       print(2);
       if (user != null && deviceToken != null) {

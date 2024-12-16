@@ -1,23 +1,32 @@
 // otp_controller.dart
 import 'package:financial_wellbeing/core/routes/route_constant.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../data/repositories/user_repository.dart';
+
 class OtpController extends GetxController {
-  var agr = Get.arguments;
-  // final FirebaseAuth _auth = FirebaseAuth.instance;
-  var phoneNumber = ''.obs;
-  // var otpCode = ''.obs;
-  var verificationId = ''.obs;
+
+   final FirebaseAuth _auth = FirebaseAuth.instance;
+
   var isLoading = false.obs;
-  // final userRepository = Get.put(UserRepository());
+   final userRepository = Get.put(UserRepository());
 
   final int otpLength = 6; // Variable for OTP length
   var otpCode =
       List.generate(6, (index) => '').obs; // Initialize with the length of OTP
   var currentFocusIndex = 0.obs;
+
+
+   @override
+   void onInit() async {
+
+
+     super.onInit();
+   }
 
   void updateOtpCode(int index, String value) {
     if (value.length == 1) {
@@ -45,37 +54,37 @@ class OtpController extends GetxController {
     updateOtpCode(index, value);
   }
 
-  Future<void> verifyOtp(BuildContext context) async {
+  Future<void> verifyOtp(GoRouter goRouter,String phoneNumber,String varificationId) async {
     isLoading(true);
     String result = otpCode.value.join('');
     print(result);
     try {
-      // final credential = PhoneAuthProvider.credential(
-      //   verificationId: verificationId.value,
-      //   smsCode: result,
-      // );
-      context.pushReplacementNamed(RouteConstants.resetPassword,extra: false);
-      FocusScope.of(context).unfocus();
+      final credential = PhoneAuthProvider.credential(
+        verificationId: varificationId,
+        smsCode: result,
+      );
+     // goRouter.pushReplacementNamed(RouteConstants.bottomNavigation);
+   //   FocusScope.of(context).unfocus();
 
-      // if (credential != null) {
-      //  // await _auth.signInWithCredential(credential);
-      //  //  CM.showSnackBar(
-      //  //    message: 'new phone number updated successfully',
-      //  //  );
-      //
-      //   Map<String, dynamic> profileDetails = {
-      //     'user.mobile': phoneNumber.value,
-      //   };
-      //   await userRepository.updateSingleField(profileDetails);
-      //   // Get.toNamed(AppRoutes.emailVerification, arguments: {
-      //   //   'email': agr['email'],
-      //   // });
-      //   Get.offAllNamed(AppRoutes.navigationMenu);
-      //
-      // }
-    } catch (e) {
-      Get.snackbar('Error', 'Failed to sign in \n $e');
-      print(e);
+      if (credential != null) {
+      //  await _auth.signInWithCredential(credential);
+       //  CM.showSnackBar(
+       //    message: 'new phone number updated successfully',
+       //  );
+
+        Map<String, dynamic> profileDetails = {
+          'user.mobile': phoneNumber,
+        };
+        await userRepository.updateSingleField(profileDetails);
+        // Get.toNamed(AppRoutes.emailVerification, arguments: {
+        //   'email': agr['email'],
+        // });
+        goRouter.pushReplacementNamed(RouteConstants.bottomNavigation);
+
+      }
+    } catch (e,stackTrace) {
+    //  Get.snackbar('Error', 'Failed to sign in \n $e');
+      print("$e $stackTrace");
     }
     isLoading(false);
   }

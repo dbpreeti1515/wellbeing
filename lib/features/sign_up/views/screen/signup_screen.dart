@@ -7,6 +7,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import '../../../../core/common/common_method.dart';
 import '../../../../core/common/common_widget.dart';
 import '../../../../core/components/appbar/inner_app_bar.dart';
 import '../../../../core/constant/app_colors.dart';
@@ -32,41 +33,44 @@ class SignUpScreen extends StatelessWidget {
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(height * 0.08),
         child: InnerAppBar(
-          isBack: true,
-          onTap: () {
-
-
-              context.pushReplacementNamed(RouteConstants.signinScreen);}
-
-
-
-        ),
+            isBack: true,
+            onTap: () {
+              context.pushReplacementNamed(RouteConstants.signinScreen);
+            }),
       ),
-      body: Padding(
-        padding: EdgeInsets.only(
-          left: width * 0.05,
-          right: width * 0.05,
-
-          bottom: height * 0.08,
-        ),
-        child: const SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              HeadingSubheadingText(
-                heading: 'Sign Up',
-                subheading: 'Create a new account',
-              ),
-              SocialMedia(),
-              OrText(
-                text: 'Create account manually',
-              ),
-              SignUpForm(),
-              SignUpButton()
-            ],
+      body: Obx(() {
+        return Padding(
+          padding: EdgeInsets.only(
+            left: width * 0.05,
+            right: width * 0.05,
+            bottom: height * 0.08,
           ),
-        ),
-      ),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const HeadingSubheadingText(
+                  heading: 'Sign Up',
+                  subheading: 'Create a new account',
+                ),
+                 SocialMedia(),
+                const OrText(
+                  text: 'Create account manually',
+                ),
+                const SignUpForm(),
+                if (controller.isLoading.value)
+                  Center(
+                    child: CircularProgressIndicator(
+                      color: AppColor.gold,
+                    ),
+                  )
+                else
+                  const SignUpButton()
+              ],
+            ),
+          ),
+        );
+      }),
     );
   }
 }
@@ -81,12 +85,13 @@ class SignUpButton extends StatelessWidget {
     final controller = SignUpController.instance;
     final height = MediaQuery.of(context).size.height;
     final width = MediaQuery.of(context).size.width;
+    final goRouter = GoRouter.of(context);
     return Column(
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
         CW.commonElevatedButton(
             onPressed: () {
-              controller.clickOnSignUp(context);
+              controller.clickOnSignUp(goRouter);
             },
             height: height * 0.06,
             width: width,
@@ -205,8 +210,8 @@ class SignUpForm extends StatelessWidget {
           ),
           SizedBox(height: height * 0.025),
           Obx(
-                () => CustomeTextFeild(
-                  maxLines: 1,
+            () => CustomeTextFeild(
+              maxLines: 1,
               controller: controller.passwordController,
               label: 'Password',
               hintText: 'Create a strong password',
@@ -215,7 +220,7 @@ class SignUpForm extends StatelessWidget {
               suffixIcon: IconButton(
                 onPressed: () {
                   controller.isPasswordIconVisible.value =
-                  !controller.isPasswordIconVisible.value;
+                      !controller.isPasswordIconVisible.value;
                 },
                 icon: Icon(
                   controller.isPasswordIconVisible.value
@@ -229,8 +234,8 @@ class SignUpForm extends StatelessWidget {
           ),
           SizedBox(height: height * 0.025),
           Obx(
-                () => CustomeTextFeild(
-                  maxLines: 1,
+            () => CustomeTextFeild(
+              maxLines: 1,
               controller: controller.confirmPasswordController,
               label: 'Confirm Password',
               hintText: 'Re-type your password',
@@ -244,7 +249,7 @@ class SignUpForm extends StatelessWidget {
               suffixIcon: IconButton(
                 onPressed: () {
                   controller.isConfirmPasswordVisible.value =
-                  !controller.isConfirmPasswordVisible.value;
+                      !controller.isConfirmPasswordVisible.value;
                 },
                 icon: Icon(
                   controller.isConfirmPasswordVisible.value
@@ -269,7 +274,8 @@ class SignUpForm extends StatelessWidget {
             label: 'Date of Birth',
             hintText: 'MM/DD/YYYY',
             controller: controller.dobController,
-            validator: (value) => Validator.isValid(value: value, title: ' DOB'),
+            validator: (value) =>
+                Validator.isValid(value: value, title: ' DOB'),
             readOnly: true,
             suffixIcon: IconButton(
               icon: SvgPicture.asset(AppSvg.calendar),
@@ -279,10 +285,39 @@ class SignUpForm extends StatelessWidget {
                   initialDate: DateTime(2006),
                   firstDate: DateTime(1900),
                   lastDate: DateTime(2006),
+                  builder: (BuildContext context, Widget? child) {
+                    return Theme(
+                      data: Theme.of(context).copyWith(
+                        colorScheme: ColorScheme.dark(
+                          primary: AppColor.gold, // Header background color
+                          onPrimary: Colors.black, // Header text color
+                          surface: Colors.black, // Dialog background color
+                          onSurface: Colors.white, // Text color
+                        ),
+                        dialogBackgroundColor: Colors.black,
+                        textTheme: TextTheme(
+                          headlineSmall: TextStyle(
+                            color: AppColor.gold,
+                            fontWeight: FontWeight.bold,
+                            fontSize: width * 0.051,
+                          ), // For the month/year at the top
+                          bodyLarge: TextStyle(
+                            color: Colors.white,
+                            fontSize: width * 0.041,
+                          ), // For the selected date
+                          labelSmall: TextStyle(
+                            color: Colors.white70,
+                            fontSize: width * 0.036,
+                          ), // For the days in the calendar grid
+                        ),
+                      ),
+                      child: child!,
+                    );
+                  },
                 );
                 if (pickedDate != null) {
                   String formattedDate =
-                  DateFormat('MM/dd/yyyy').format(pickedDate);
+                      DateFormat('MM/dd/yyyy').format(pickedDate);
                   controller.dobController.text = formattedDate;
                 }
               },
@@ -296,8 +331,6 @@ class SignUpForm extends StatelessWidget {
     );
   }
 }
-
-
 
 class OrText extends StatelessWidget {
   const OrText({

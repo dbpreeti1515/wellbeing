@@ -1,6 +1,8 @@
+import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get_storage/get_storage.dart';
@@ -13,6 +15,7 @@ void main() async {
   // // FirebaseMessaging messaging = FirebaseMessaging.instance;
   //
    await GetStorage.init();
+   await dotenv.load();
   //
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
@@ -27,13 +30,11 @@ void main() async {
   ).then((FirebaseApp value) {
     Get.put(AuthRepository());
   });
-   WidgetsFlutterBinding.ensureInitialized();
-  //.then((FirebaseApp value) => Get.put(AuthRepository()));
   //
-  // await FirebaseAppCheck.instance.activate(
-  //   androidProvider: AndroidProvider.debug,
-  //   appleProvider: AppleProvider.appAttest,
-  //   webProvider: ReCaptchaV3Provider('recaptcha-v3-site-key'),  );
+  await FirebaseAppCheck.instance.activate(
+    androidProvider: AndroidProvider.debug,
+    appleProvider: AppleProvider.appAttest,
+    webProvider: ReCaptchaV3Provider('recaptcha-v3-site-key'),  );
   // Request permission to receive notifications
   // NotificationSettings settings = await messaging.requestPermission(
   //   alert: true,

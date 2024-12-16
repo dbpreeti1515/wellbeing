@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../data/repositories/auth_repository.dart';
 import '../../../theme/theme_helper.dart';
 import '../../common/common_widget.dart';
 import '../../constant/app_colors.dart';
@@ -78,6 +79,90 @@ class Dialogs {
 
                         }, child: Text("Proceed",style: theme.textTheme.bodyLarge?.copyWith(fontSize: width* 0.041,
                         fontWeight: FontWeight.w500),)),
+                      ],
+                    ))
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  static void showLogoutDialog(BuildContext context) {
+
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext context) {
+
+        final height = MediaQuery.sizeOf(context).height;
+        final width = MediaQuery.sizeOf(context).width;
+        return Dialog(
+          insetPadding: EdgeInsets.symmetric(
+              horizontal: MediaQuery.sizeOf(context).width * 0.07),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: MediaQuery.sizeOf(context).width * 0.05,
+              vertical: MediaQuery.sizeOf(context).height * 0.02,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(height: MediaQuery.sizeOf(context).height * 0.01),
+                // Close button at the top-right
+
+                Text( 'Log Out ?',style: theme.textTheme.headlineSmall?.copyWith(fontSize: width* 0.051),textAlign: TextAlign.left,),
+                SizedBox(height: MediaQuery.sizeOf(context).height * 0.004),
+
+                SizedBox(height: MediaQuery.sizeOf(context).height * 0.015),
+                Text(
+                  'Are you sure you want to log out? You will need to log in again to access your account.',
+                  textAlign: TextAlign.left,
+                  style: theme.textTheme.bodyMedium!.copyWith(
+
+                    fontSize: width * 0.0361,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                SizedBox(height: height * 0.025),
+
+
+                Align(
+                    alignment: Alignment.bottomRight,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        SideOutlineButton(title: 'No',onPressed: (){context.pop();},
+                          buttonWidth: width* 0.1,buttonHeight: height* 0.028,
+                          buttonTextStyle: theme.textTheme.bodyLarge?.copyWith(fontSize: width* 0.041,
+                              fontWeight: FontWeight.w500),),
+
+                        SizedBox(width: width* 0.06,),
+                        CW.commonElevatedButton(
+                            height: height* 0.05,
+                            width: width* 0.25,
+                            buttonMargin: EdgeInsets.only(right: width* 0.05),
+                            borderRadius: 5,
+                            contentPadding: EdgeInsets.symmetric(),
+                            buttonColor: AppColor.borderColor,
+
+                            onPressed: (){
+
+
+
+                              AuthRepository.instance.logout(context);
+
+
+
+
+                            }, child: Text("Yes",style: theme.textTheme.bodyLarge?.copyWith(fontSize: width* 0.041,
+                            fontWeight: FontWeight.w500),)),
                       ],
                     ))
               ],

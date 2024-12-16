@@ -1,21 +1,34 @@
+import 'package:financial_wellbeing/features/sign_up/controllers/signup_controller.dart';
 import 'package:financial_wellbeing/features/sign_up/views/widgets/socia_media_button.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/constant/app_svg.dart';
+import '../../../../core/routes/route_constant.dart';
 class SocialMedia extends StatelessWidget {
-  const SocialMedia({
+
+   SocialMedia({
     super.key,
   });
 
+  final controller = Get.put(SignUpController());
+
   @override
   Widget build(BuildContext context) {
+    final goRouter = GoRouter.of(context);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
-        SocialMediaButton(iconPath: AppSvg.google, ),
-        SocialMediaButton(iconPath: AppSvg.facebook, ),
-        SocialMediaButton(iconPath: AppSvg.apple, ),
-        SocialMediaButton(iconPath: AppSvg.linkedin, ),
+        SocialMediaButton(
+          iconPath: AppSvg.google,
+          onTap: (){
+         controller.clickOnSignUp(goRouter);
+        }, ),
+        SocialMediaButton(iconPath: AppSvg.facebook,onTap: (){}, ),
+        SocialMediaButton(iconPath: AppSvg.apple,onTap: (){}, ),
+        SocialMediaButton(iconPath: AppSvg.linkedin,onTap: (){}, ),
 
 
       ],

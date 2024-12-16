@@ -20,35 +20,46 @@ class SignInScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.of(context).size.height;
     final width = MediaQuery.of(context).size.width;
+    final goRouter = GoRouter.of(context);
 
-    return Scaffold(
-      backgroundColor: theme.primaryColor,
-      body: Padding(
-        padding: EdgeInsets.only(
-          left: width * 0.05,
-          right: width * 0.05,
-          top: height * 0.15,
-          bottom: height * 0.08,
-        ),
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const HeadingSubheadingText(
-                  heading: 'Welcome Back',
-                  subheading: 'Sign in to your Account'),
-              const SocialMedia(),
-              const OrText(
-                text: 'Enter credentials manually',
-              ),
-              const SignForm(),
-              ForgetPassword(),
-              SingInButton(),
-            ],
+    return Obx(() {
+      return Scaffold(
+        backgroundColor: theme.primaryColor,
+        body: Padding(
+          padding: EdgeInsets.only(
+            left: width * 0.05,
+            right: width * 0.05,
+            top: height * 0.15,
+            bottom: height * 0.08,
+          ),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const HeadingSubheadingText(
+                    heading: 'Welcome Back',
+                    subheading: 'Sign in to your Account'),
+                 SocialMedia(),
+                const OrText(
+                  text: 'Enter credentials manually',
+                ),
+                const SignForm(),
+                ForgetPassword(),
+                if (controller.isLoading.value)
+                  Center(
+                    child: CircularProgressIndicator(
+                      color: AppColor.gold,
+                    ),
+                  )
+                else
+
+                SingInButton()
+              ],
+            ),
           ),
         ),
-      ),
-    );
+      );
+    });
   }
 
   Widget buildSocialButton(IconData icon, BuildContext context) {
@@ -117,6 +128,8 @@ class SingInButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.of(context).size.height;
     final width = MediaQuery.of(context).size.width;
+    final goRouter = GoRouter.of(context);
+
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: width * 0.02),
       child: Column(
@@ -127,7 +140,7 @@ class SingInButton extends StatelessWidget {
             children: [
               CW.commonElevatedButton(
                   onPressed: () {
-                    controller.clickOnSignIn(context);
+                    controller.clickOnSignIn(goRouter);
                   },
                   height: height * 0.065,
                   width: width,
@@ -210,8 +223,8 @@ class ForgetPassword extends StatelessWidget {
         },
         child: Text(
           'Forgot Password?',
-          style: theme.textTheme.bodyMedium?.copyWith(color: AppColor.gold,
-          fontSize: width * 0.036),
+          style: theme.textTheme.bodyMedium
+              ?.copyWith(color: AppColor.gold, fontSize: width * 0.036),
         ),
       ),
     );

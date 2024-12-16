@@ -67,8 +67,15 @@ class AppRouter {
     GoRoute(
       name: RouteConstants.otp,
       path: AppRoutes.otp,
-      builder: (context, state) => OtpScreen(),
+      builder: (context, state) {
+        final extra = state.extra as Map<String, String>?;
+        final phoneNumber = extra?['phoneNumber'] ?? '';
+        final verificationId = extra?['verificationId'] ?? '';
+
+        return OtpScreen(phoneNumber, verificationId);
+      },
     ),
+
     GoRoute(
       name: RouteConstants.resetPassword,
       path: AppRoutes.resetPassword,
