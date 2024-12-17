@@ -33,14 +33,47 @@ class SplashController extends GetxController {
   Future<void> manageSession(GoRouter router) async {
 // optional delay
 
-    print('method called');
+
     final user = FirebaseAuth.instance.currentUser;
     print(
         'this is ${user?.email} and ${userController.user} and ${deviceStorage.read("isFirstTime")}');
 
+
     if (user != null) {
       print(
           'this is ${user.email} and ${userController.user.toString()} and ${deviceStorage.read("isFirstTime")}');
+
+    // if (user != null) {
+    //   FirebaseAuth.instance.authStateChanges().listen((User? user) {
+    //     if (user != null && !user.emailVerified) {
+    //       AuthRepository.instance.sendEmailVerification();
+    //     }
+    //   });
+    //
+    //   if (user.emailVerified) {
+    //     await userController.fetchUserData();
+    //     bool? status = userController.user.value.status;
+    //
+    //     if (status == true) {
+    //       if (deviceStorage.read("isFirstTime") == false) {
+    //         await AppLocalStorage.init(user.uid);
+    //       }
+    //       router.goNamed(RouteConstants.bottomNavigation);
+    //     }
+    //   } else {
+    //     AuthRepository.instance.sendEmailVerification();
+    //     await FirebaseAuth.instance.signOut();
+    //  router.pushReplacementNamed(RouteConstants.login);
+    //   }
+    // } else {
+    //   bool isFirstTime = deviceStorage.read("isFirstTime") ?? true;
+    //
+    //   if (isFirstTime) {
+    router.pushReplacementNamed(RouteConstants.onboardingScreen);
+    //   } else {
+    //     router.pushReplacementNamed(RouteConstants.login);
+    //   }
+
 
       await userController.fetchUserData();
       bool? status = userController.user.value.status;

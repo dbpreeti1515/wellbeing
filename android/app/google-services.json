@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "497130151606",
+    "project_id": "eastern-archive-443223-k6",
+    "storage_bucket": "eastern-archive-443223-k6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:497130151606:android:eec44351b680e152435017",
+        "android_client_info": {
+          "package_name": "com.app.wellbeingFinancial"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "497130151606-ldu330l5aje65jlqhkvj68i3bir955p4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.app.wellbeingFinancial",
+            "certificate_hash": "47e01abeb6134560d764c2f67a718f0f28ef7a69"
+          }
+        },
+        {
+          "client_id": "497130151606-msr2fr27qq2ikhnp4ivur2kaf5afvfc1.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDXNm5QDdM1Lbz7MMIeA9bhDmoBmLiM7rI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "497130151606-msr2fr27qq2ikhnp4ivur2kaf5afvfc1.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "497130151606-ovstb5sdcqufj64fjovo24s8celsjseb.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.app.wellbeingFinancial"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -252,4 +252,38 @@ class SignUpController extends GetxController {
     }
   }
 
+
+  void clickOnGoogleSignIn(GoRouter router) async {
+    try {
+      isLoading.value = true;
+      // final isConnected = await NetworkManager.instance.isConnected();
+      // if (!isConnected) {
+      //   // CM.showSnackBar(
+      //   //   message: AppText.noInternetMessage, context: context,
+      //   // );
+      //   // Remove Loader
+      //
+      //   isLoading.value = false;
+      //   return;
+      // }
+
+      var sign= await AuthRepository.instance.signInWIthGoogle(router);
+      print('${sign?.user} and ${sign?.credential}');
+
+
+      isLoading.value = false;
+
+
+      // CM.showSnackBar(
+      //     message:
+      //         'Your account has been blocked. For support, kindly reach out to the Mostly Event Team.',
+      //     duration: Duration(seconds: 4));
+
+    } catch (e) {
+      isLoading.value = false;
+      // CM.showSnackBar(context:context,message: e.toString());
+      print(e.toString());
+    }
+  }
+
 }

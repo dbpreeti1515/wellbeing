@@ -598,7 +598,7 @@ class AuthRepository extends GetxController {
   //   }
   //   return null;
   // }
-  Future<UserCredential?> signInWIthGoogle(GoRouter router,BuildContext context) async {
+  Future<UserCredential?> signInWIthGoogle(GoRouter router) async {
     try {
       // Trigger the Google sign-in process
       print(1);
@@ -724,18 +724,18 @@ class AuthRepository extends GetxController {
       // Fetch the current user
       final User? user = FirebaseAuth.instance.currentUser;
 
-      String? deviceToken = await FirebaseMessaging.instance.getToken();
-      print(2);
-      if (user != null && deviceToken != null) {
-        // Remove the device token from Firestore
-        final userDocRef =
-        FirebaseFirestore.instance.collection('Users').doc(user.uid);
-        print(3);
-        await userDocRef.update({
-          'device_token': FieldValue.arrayRemove([deviceToken])
-        });
-      }
-      print(4);
+      // String? deviceToken = await FirebaseMessaging.instance.getToken();
+      // print(2);
+      // if (user != null && deviceToken != null) {
+      //   // Remove the device token from Firestore
+      //   final userDocRef =
+      //   FirebaseFirestore.instance.collection('Users').doc(user.uid);
+      //   print(3);
+      //   await userDocRef.update({
+      //     'device_token': FieldValue.arrayRemove([deviceToken])
+      //   });
+      // }
+      // print(4);
       // Sign out from Google Sign-In if applicable
       await GoogleSignIn().signOut();
       print(5);
@@ -743,7 +743,9 @@ class AuthRepository extends GetxController {
       // await AppLocalStorage.instance().clearAll();
 
       // Sign out from Firebase Auth
+      print("Attempting to sign out...");
       await FirebaseAuth.instance.signOut();
+      print("Signed out successfully!");
       print(6);
 
       GoRouter.of(context).goNamed(RouteConstants.signinScreen);
@@ -754,8 +756,9 @@ class AuthRepository extends GetxController {
 
     } on FirebaseAuthException catch (e) {
       throw AppFirebaseAuthException(e.code).message;
-    } on FirebaseException catch (e) {
-      throw AppFirebaseException(e.code).message;
+    } on FirebaseException catch (e,stackTrace) {
+      print(stackTrace);
+      throw AppFirebaseException(e.code,).message;
     } on FormatException catch (_) {
       throw const FormatExceptionHandler();
     } on PlatformException catch (e) {
