@@ -259,103 +259,103 @@ class Homescreen extends StatelessWidget {
                               fontWeight: FontWeight.w400,
                             ),
                           ),
-                          SizedBox(height: height * 0.03),
+                         // SizedBox(height: height * 0.03),
 
-                          GestureDetector(
-                            onTap: () {
-                              controller
-                                  .hidePopup(); // Close popup when clicking outside
-                            },
-                            child: Stack(
-                              children: [
-                                // Main Container
-                                Container(
-                                  padding: EdgeInsets.only(
-                                    top: height * 0.004,
-                                    bottom: height * 0.005,
-                                    left: width * 0.035,
-                                    right: width * 0.035,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    border:
-                                        Border.all(color: AppColor.borderColor),
-                                    borderRadius: BorderRadius.circular(12),
-                                    color: AppColor.secondary,
-                                  ),
-                                  child: Column(
-                                    children: [
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Text(
-                                            "Plaid Integration Pending !",
-                                            style: theme.textTheme.headlineLarge
-                                                ?.copyWith(
-                                              fontSize: width * 0.040,
-                                              color: AppColor.redColor,
-                                              fontWeight: FontWeight.w500,
-                                            ),
-                                          ),
-                                          IconButton(
-                                            onPressed: () {
-                                              controller
-                                                  .togglePopupVisibility();
-                                            },
-                                            icon: Icon(
-                                              Icons.info_outline,
-                                              color: AppColor.darkGrey,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                      // Content
-                                      Container(
-                                        alignment: Alignment.center,
-                                        child: Text(
-                                          "Connect your bank to unlock a complete financial experience and get personalized insights.",
-                                          style: theme.textTheme.headlineLarge
-                                              ?.copyWith(
-                                            fontSize: width * 0.036,
-                                            color: AppColor.white,
-                                            fontWeight: FontWeight.w400,
-                                          ),
-                                        ),
-                                      ),
-                                      InkWell(
-                                        onTap: () {
-                                          CM.launchURL(context);
-                                        },
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.end,
-                                          children: [
-                                            Text(
-                                              "Connect Now",
-                                              style: theme
-                                                  .textTheme.headlineLarge
-                                                  ?.copyWith(
-                                                fontSize: width * 0.036,
-                                                color: AppColor.white,
-                                                fontWeight: FontWeight.w500,
-                                              ),
-                                            ),
-                                            SizedBox(
-                                                width: 19,
-                                                child: Image.asset(
-                                                    AppImage.rightarrow))
-                                          ],
-                                        ),
-                                      ),
-                                      SizedBox(height: height * 0.01),
-                                    ],
-                                  ),
-                                ),
-
-                                // Popup Overlay
-                              ],
-                            ),
-                          ),
+                          // GestureDetector(
+                          //   onTap: () {
+                          //     controller
+                          //         .hidePopup(); // Close popup when clicking outside
+                          //   },
+                          //   child: Stack(
+                          //     children: [
+                          //       // Main Container
+                          //       Container(
+                          //         padding: EdgeInsets.only(
+                          //           top: height * 0.004,
+                          //           bottom: height * 0.005,
+                          //           left: width * 0.035,
+                          //           right: width * 0.035,
+                          //         ),
+                          //         decoration: BoxDecoration(
+                          //           border:
+                          //               Border.all(color: AppColor.borderColor),
+                          //           borderRadius: BorderRadius.circular(12),
+                          //           color: AppColor.secondary,
+                          //         ),
+                          //         child: Column(
+                          //           children: [
+                          //             Row(
+                          //               mainAxisAlignment:
+                          //                   MainAxisAlignment.spaceBetween,
+                          //               children: [
+                          //                 Text(
+                          //                   "Plaid Integration Pending !",
+                          //                   style: theme.textTheme.headlineLarge
+                          //                       ?.copyWith(
+                          //                     fontSize: width * 0.040,
+                          //                     color: AppColor.redColor,
+                          //                     fontWeight: FontWeight.w500,
+                          //                   ),
+                          //                 ),
+                          //                 IconButton(
+                          //                   onPressed: () {
+                          //                     controller
+                          //                         .togglePopupVisibility();
+                          //                   },
+                          //                   icon: Icon(
+                          //                     Icons.info_outline,
+                          //                     color: AppColor.darkGrey,
+                          //                   ),
+                          //                 ),
+                          //               ],
+                          //             ),
+                          //             // Content
+                          //             Container(
+                          //               alignment: Alignment.center,
+                          //               child: Text(
+                          //                 "Connect your bank to unlock a complete financial experience and get personalized insights.",
+                          //                 style: theme.textTheme.headlineLarge
+                          //                     ?.copyWith(
+                          //                   fontSize: width * 0.036,
+                          //                   color: AppColor.white,
+                          //                   fontWeight: FontWeight.w400,
+                          //                 ),
+                          //               ),
+                          //             ),
+                          //             InkWell(
+                          //               onTap: () {
+                          //                 CM.launchURL(context);
+                          //               },
+                          //               child: Row(
+                          //                 mainAxisAlignment:
+                          //                     MainAxisAlignment.end,
+                          //                 children: [
+                          //                   Text(
+                          //                     "Connect Now",
+                          //                     style: theme
+                          //                         .textTheme.headlineLarge
+                          //                         ?.copyWith(
+                          //                       fontSize: width * 0.036,
+                          //                       color: AppColor.white,
+                          //                       fontWeight: FontWeight.w500,
+                          //                     ),
+                          //                   ),
+                          //                   SizedBox(
+                          //                       width: 19,
+                          //                       child: Image.asset(
+                          //                           AppImage.rightarrow))
+                          //                 ],
+                          //               ),
+                          //             ),
+                          //             SizedBox(height: height * 0.01),
+                          //           ],
+                          //         ),
+                          //       ),
+                          //
+                          //       // Popup Overlay
+                          //     ],
+                          //   ),
+                          // ),
                           SizedBox(height: height * 0.03),
                           Text(
                             "AI powered Assessments",
@@ -379,10 +379,12 @@ class Homescreen extends StatelessWidget {
                                         if (controller.assessmentScore[index]
                                                 ['data1'] ==
                                             0) {
-                                          Dialogs.showAlertDialog(context);
+                                          Dialogs.showAlertDialog(context, AppList.listdata[index]
+                                          ["name"]);
                                         } else {
                                           context.pushNamed(RouteConstants
-                                              .mortgageDetailsScreen);
+                                              .mortgageDetailsScreen,extra:  AppList.listdata[index]
+                                          ["name"]);
                                         }
                                       },
                                       child: Container(
@@ -405,29 +407,32 @@ class Homescreen extends StatelessWidget {
                                                           0.005), // Add padding for spacing
                                                   alignment: Alignment.center,
                                                   decoration: BoxDecoration(
-                                                    color: AppList
-                                                        .getProgressColor(
-                                                      controller
-                                                              .assessmentScore[
-                                                          index]['data1']!,
-                                                    ).withOpacity(0.2),
+                                                    color:AppColor.gold.withOpacity(0.2),
+                                                    // AppList
+                                                    //     .getProgressColor(
+                                                    //   controller
+                                                    //           .assessmentScore[
+                                                    //       index]['data1']!,
+                                                    // ).withOpacity(0.2),
                                                     borderRadius:
                                                         BorderRadius.circular(
                                                             20),
                                                   ),
                                                   child: Text(
-                                                    AppList.listdata[index]
-                                                        ["heading"],
+                                                    'Approve your score',
+                                                    // AppList.listdata[index]
+                                                    //     ["heading"],
                                                     style: theme
                                                         .textTheme.headlineLarge
                                                         ?.copyWith(
                                                       fontSize: width * 0.026,
-                                                      color: AppList
-                                                          .getProgressColor(
-                                                        controller
-                                                                .assessmentScore[
-                                                            index]['data1']!,
-                                                      ),
+                                                      color:AppColor.gold,
+                                                      // AppList
+                                                      //     .getProgressColor(
+                                                      //   controller
+                                                      //           .assessmentScore[
+                                                      //       index]['data1']!,
+                                                      // ),
                                                       fontWeight:
                                                           FontWeight.w500,
                                                     ),
@@ -476,6 +481,7 @@ class Homescreen extends StatelessWidget {
                                                     ),
                                                   ],
                                                 ),
+                                                if(index!=3)
                                                 Padding(
                                                   padding: EdgeInsets.only(
                                                       right: width * 0.015),
@@ -504,11 +510,11 @@ class Homescreen extends StatelessWidget {
                           CustomDropDown(
                             label: "New Assessments",
                             options: [
-                              "Mortgage Assesment",
-                              "Credit card Assesment",
-                              "Loan Assesment",
-                              "Auto Loan Assesment",
-                              "Equity Assesment",
+                              "Mortgage Assessment",
+                              "Credit card Assessment",
+                              "Loan Assessment",
+                              "Auto Loan Assessment",
+                              "Equity Assessment",
                             ],
                             selected: controller.isOpenOrClosed,
                             labelStyle: theme.textTheme.titleMedium
@@ -521,7 +527,7 @@ class Homescreen extends StatelessWidget {
                             child: CW.commonElevatedButton(
                                 onPressed: () {
                                   context.pushNamed(
-                                      RouteConstants.mortgageFormScreen);
+                                      RouteConstants.mortgageFormScreen,extra:controller.isOpenOrClosed.value);
                                 },
                                 height: height * 0.06,
                                 width: width * 0.90,
