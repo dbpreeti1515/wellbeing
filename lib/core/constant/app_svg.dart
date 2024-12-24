@@ -34,6 +34,7 @@ class AppSvg {
   static String message = '$basePath/message.svg';
   static String calendar = '$basePath/calendar.svg';
   static String search = '$basePath/search.svg';
+  static String star = '$basePath/star.svg';
 
 
 

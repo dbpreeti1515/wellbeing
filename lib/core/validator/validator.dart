@@ -34,15 +34,28 @@ class Validator {
     }
     return null;
   }
-  // static String? isNumberValid({required String? value}) {
-  //   if (value == null || value.trim().toString().isEmpty) {
-  //     return "Please enter number";
-  //   } else if (value.trim().length < 10 || value.trim().length > 12) {
-  //     return "Please enter valid number";
-  //   } else {
-  //     return null;
-  //   }
-  // }
+  static String? isMonthValid({required String? value}) {
+    if (value == null || value.isEmpty) {
+      return 'Please enter a month';
+    }
+    final month = int.tryParse(value);
+    if (month == null || month < 1 || month > 12) {
+      return 'Enter a valid month (01-12)';
+    }
+    return null;
+
+  }
+  static String? isYearValid({required String? value}) {
+    if (value == null || value.isEmpty) {
+      return 'Please enter a year';
+    }
+    final year = int.tryParse(value);
+    if (year == null || year < 1900 || year > DateTime.now().year) {
+      return 'Enter a valid year (1900-${DateTime.now().year})';
+    }
+    return null;
+
+  }
 
   static String? isPasswordValid({required String? value}) {
     if (value == null || value.trim().toString().isEmpty) {

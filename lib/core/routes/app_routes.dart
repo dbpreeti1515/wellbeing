@@ -27,7 +27,7 @@ import '../../features/customer_support/views/customer_support.dart';
 import '../../features/edit_profile/view/edit_profile_screen.dart';
 import '../../features/financial_education/views/financial_education_screen.dart';
 import '../../features/history/views/history_screen.dart';
-import '../../features/home_screen/views/home_screen.dart';
+import '../../features/home_screen/views/screen/home_screen.dart';
 import '../../features/navigation menu/view/screen/navigation_menu_screen.dart';
 import '../../features/notification_setting/views/notification_setting_screen.dart';
 import '../../features/onboarding/views/create_account.dart';
@@ -127,7 +127,11 @@ class AppRouter {
     GoRoute(
       name: RouteConstants.mortgageFormScreen,
       path: AppRoutes.mortgageFormScreen,
-      builder: (context, state) => MortgageFormScreen(),
+      builder: (context, state) {
+        final String? currentForm = state.extra as String?;
+
+        return MortgageFormScreen(CurrentForm: currentForm??'',);
+      },
     ),
     GoRoute(
       path: AppRoutes.notificationscreen,
@@ -138,7 +142,9 @@ class AppRouter {
     GoRoute(
       name: RouteConstants.mortgageDetailsScreen,
       path: AppRoutes.mortgageDetailsScreen,
-      builder: (context, state) => MortgageDetailsScreen(),
+      builder: (context, state) {
+       return MortgageDetailsScreen();
+      },
     ),
     GoRoute(
       name: RouteConstants.mortgageAssessmentScreen,

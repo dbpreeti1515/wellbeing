@@ -52,13 +52,13 @@ class AppList {
     },
     {
       "heading": "Good",
-      "name": "Mortgage Assessment",
+      "name": "Equity Assessment",
       "details":
           "For personalized AI analysis and better insights, share a few details.  In the meantime, check out these product options.",
     },
     {
       "heading": "Potential Saving Opportunity",
-      "name": "Mortgage Assessment",
+      "name": "Equity Assessment",
       "details":
           "For personalized AI analysis and better insights, share a few details.  In the meantime, check out these product options.",
     },
@@ -207,5 +207,22 @@ class AppList {
     'Video , 5 min',
     'video , 5 min read',
     'video , 5 min read',
+  ];
+
+  static List<String> travelPointsList = [
+    'Platinum',
+    'Gold',
+    'Silver',
+    'Bronze',
+    'Copper'
+
+  ];
+  static List<String> assessmentList = [
+    "Mortgage Assessment",
+    "Credit card Assessment",
+    "Loan Assessment",
+    "Auto Loan Assessment",
+    "Equity Assessment",
+
   ];
 }

@@ -7,6 +7,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:path_provider/path_provider.dart';
 import 'core/routes/app_routes.dart';
 import 'data/repositories/auth/auth_repository.dart';
 import 'theme/theme_helper.dart';
@@ -18,7 +19,7 @@ void main() async {
 
 
    WidgetsFlutterBinding.ensureInitialized();
-   await AppLocalStorage.init("user_pref");
+  // await AppLocalStorage.init("user_pref");
    //await AppLocalStorage.init("user_pref");
 
 
@@ -29,9 +30,16 @@ void main() async {
    // }
   // // FirebaseMessaging messaging = FirebaseMessaging.instance;
   //
-  // await GetStorage.init();
+   try {
+     final directory = await getApplicationDocumentsDirectory();
+     print('Application directory: ${directory.path}');
+     await GetStorage.init('financial_wellbeing');
+   } catch (e) {
+     print('Error initializing storage: $e');
+   }
 
-   await dotenv.load();
+
+   //await dotenv.load();
   //
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
