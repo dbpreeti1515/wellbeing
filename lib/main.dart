@@ -38,7 +38,7 @@ void main() async {
      print('Error initializing storage: $e');
    }
 
-
+   await dotenv.load(fileName: ".env");
    //await dotenv.load();
   //
   SystemChrome.setPreferredOrientations([

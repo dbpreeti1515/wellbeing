@@ -4,17 +4,18 @@ import "package:financial_wellbeing/features/home_screen/controllers/home_screen
 import "package:flutter/material.dart";
 import "package:get/get.dart";
 import "package:go_router/go_router.dart";
-import "../../../core/common/common_method.dart";
-import "../../../core/common/common_widget.dart";
-import "../../../core/components/Showpopup/showpopup.dart";
-import "../../../core/components/dialog/dailogs.dart";
-import "../../../core/components/progress_indicator/progess_indicator.dart";
-import "../../../core/constant/app_colors.dart";
-import "../../../core/constant/app_images.dart";
-import "../../../core/constant/app_list.dart";
-import "../../../core/routes/route_constant.dart";
-import "../../../core/utils/size_utils.dart";
-import "../../../theme/theme_helper.dart";
+import "../../../../core/common/common_method.dart";
+import "../../../../core/common/common_widget.dart";
+import "../../../../core/components/Showpopup/showpopup.dart";
+import "../../../../core/components/dialog/dailogs.dart";
+import "../../../../core/components/progress_indicator/progess_indicator.dart";
+import "../../../../core/constant/app_colors.dart";
+import "../../../../core/constant/app_images.dart";
+import "../../../../core/constant/app_list.dart";
+import "../../../../core/routes/route_constant.dart";
+import "../../../../core/utils/size_utils.dart";
+import "../../../../theme/theme_helper.dart";
+import "../widgets/drawer.dart";
 
 // ignore: must_be_immutable
 class Homescreen extends StatelessWidget {
@@ -34,158 +35,9 @@ class Homescreen extends StatelessWidget {
       key: scaffoldKey,
       backgroundColor: theme.primaryColor,
 
-      //----------------------------Drawer code---------------------------------
 
-      drawer: Drawer(
-        backgroundColor: theme.primaryColor,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SizedBox(
-              height: 100,
-            ),
-            Padding(
-              padding: const EdgeInsets.all(20.0),
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      Image.asset(AppImage.profilepic),
-                      Column(
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: RichText(
-                                text: TextSpan(
-                                    text: 'Welcome back!\n',
-                                    style:
-                                        theme.textTheme.headlineLarge?.copyWith(
-                                      fontSize: width * 0.040,
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.w400,
-                                    ),
-                                    children: [
-                                  TextSpan(
-                                    text: 'Jack Watson',
-                                    style:
-                                        theme.textTheme.headlineLarge?.copyWith(
-                                      fontSize: width * 0.060,
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  )
-                                ])),
-                          ),
-                        ],
-                      )
-                    ],
-                  ),
-                  const SizedBox(
-                    height: 30,
-                  ),
-                  Column(
-                    children: [
-                      InkWell(
-                        onTap: () {
-                          context.pushReplacementNamed(
-                              RouteConstants.uploadDocumentScreen);
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 12, horizontal: 8),
-                          decoration: BoxDecoration(
-                              border: Border.all(color: AppColor.borderColor),
-                              borderRadius: BorderRadius.circular(12),
-                              color: AppColor.secondary),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: [
-                              Image.asset(AppImage.uploadLogo),
-                              Text(
-                                AppText.uploaddoc,
-                                style: theme.textTheme.headlineLarge?.copyWith(
-                                  fontSize: width * 0.040,
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              )
-                            ],
-                          ),
-                        ),
-                      ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      InkWell(
-                        onTap: () {
-                          context.pushReplacementNamed(
-                              RouteConstants.financialEducationScreen);
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 12, horizontal: 8),
-                          decoration: BoxDecoration(
-                              border: Border.all(color: AppColor.borderColor),
-                              borderRadius: BorderRadius.circular(12),
-                              color: AppColor.secondary),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: [
-                              Image.asset(AppImage.financial2Logo),
-                              Text(
-                                AppText.financialeducation,
-                                style: theme.textTheme.headlineLarge?.copyWith(
-                                  fontSize: width * 0.040,
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              )
-                            ],
-                          ),
-                        ),
-                      ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            vertical: 12, horizontal: 8),
-                        decoration: BoxDecoration(
-                            border: Border.all(color: AppColor.borderColor),
-                            borderRadius: BorderRadius.circular(12),
-                            color: AppColor.secondary),
-                        child: Row(
-                          children: [
-                            const SizedBox(
-                              width: 23,
-                            ),
-                            SizedBox(
-                                width: 27,
-                                child: Image.asset(AppImage.chatLogo)),
-                            const SizedBox(
-                              width: 18,
-                            ),
-                            Text(
-                              AppText.chat,
-                              style: theme.textTheme.headlineLarge?.copyWith(
-                                fontSize: width * 0.040,
-                                color: Colors.white,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            )
-                          ],
-                        ),
-                      ),
-                    ],
-                  )
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
+      drawer: DrawerWidget(),
 
-      //----------------------------body code---------------------------------
 
       body: Padding(
         padding: EdgeInsets.symmetric(
@@ -509,14 +361,8 @@ class Homescreen extends StatelessWidget {
                           SizedBox(height: height * 0.01),
                           CustomDropDown(
                             label: "New Assessments",
-                            options: [
-                              "Mortgage Assessment",
-                              "Credit card Assessment",
-                              "Loan Assessment",
-                              "Auto Loan Assessment",
-                              "Equity Assessment",
-                            ],
-                            selected: controller.isOpenOrClosed,
+                            options: AppList.assessmentList,
+                            selected: controller.currentAssessment,
                             labelStyle: theme.textTheme.titleMedium
                                 ?.copyWith(fontSize: width * 0.041),
                             hintText: 'Select a Assessment',
@@ -526,8 +372,14 @@ class Homescreen extends StatelessWidget {
                           Container(
                             child: CW.commonElevatedButton(
                                 onPressed: () {
-                                  context.pushNamed(
-                                      RouteConstants.mortgageFormScreen,extra:controller.isOpenOrClosed.value);
+                                  if(controller.currentAssessment.value=='Equity Assessment'){
+                                    context.pushNamed(RouteConstants.equityDetailsScreen);
+                                  }else{
+                                    context.pushNamed(
+                                        RouteConstants.mortgageFormScreen,extra:controller.currentAssessment.value);
+                                  }
+
+
                                 },
                                 height: height * 0.06,
                                 width: width * 0.90,
@@ -644,3 +496,5 @@ class Homescreen extends StatelessWidget {
     );
   }
 }
+
+

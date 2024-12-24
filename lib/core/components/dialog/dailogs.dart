@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../data/repositories/auth_repository.dart';
+import '../../../data/repositories/auth/auth_repository.dart';
 import '../../../theme/theme_helper.dart';
 import '../../common/common_widget.dart';
 import '../../constant/app_colors.dart';
@@ -11,7 +11,7 @@ import '../buttons/sideOutlineButton.dart';
 import '../text/heading_text.dart';
 
 class Dialogs {
-  static void showAlertDialog(BuildContext context) {
+  static void showAlertDialog(BuildContext context,String? currentAssessment) {
 
     showDialog(
       context: context,
@@ -73,7 +73,7 @@ class Dialogs {
                             buttonColor: AppColor.borderColor,
 
                             onPressed: (){
-                            context.pushNamed(RouteConstants.mortgageDetailsScreen);
+                            context.pushNamed(RouteConstants.mortgageDetailsScreen,extra: currentAssessment);
                             context.pop();
 
 

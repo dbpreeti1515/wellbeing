@@ -1,0 +1,443 @@
+import 'package:financial_wellbeing/core/components/text/heading_text.dart';
+import 'package:financial_wellbeing/core/components/text/subheading_text.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
+
+import '../../../core/components/dropdown/customDropdown.dart';
+import '../../../core/constant/app_colors.dart';
+import '../../../core/constant/app_list.dart';
+import '../../../core/constant/app_svg.dart';
+import '../../../core/validator/validator.dart';
+import '../../../theme/theme_helper.dart';
+import '../../sign_up/views/widgets/textfeild.dart';
+import '../views/screen/mortgage_form_screen.dart';
+import '../views/widgets/customMonthYearDropDown.dart';
+import 'mortgage_form_controller.dart';
+
+class MortgageController extends GetxController {
+  final controller = MortgageFormController.instance;
+  List<Widget> getFieldsForForm(String formType, BuildContext context) {
+    final height = MediaQuery.of(context).size.height;
+    final width = MediaQuery.of(context).size.width;
+    if (formType == 'Loan Assessment' || formType == 'Auto Loan Assessment') {
+      return [
+        CustomeTextFeild(
+          controller: controller.mortgageNameController,
+          label: "Name of Assessment ",
+          hintText: "Enter assessment name(eg My Loan)",
+          keyboardType: TextInputType.name,
+          validator: (value) => Validator.isNameValid(value: value),
+        ),
+        SizedBox(height: height * 0.025),
+        CustomeTextFeild(
+          controller: controller.institutionController,
+          label: "Loan Institution",
+          hintText: "Enter institution name",
+          keyboardType: TextInputType.name,
+          validator: (value) => Validator.isNameValid(value: value),
+        ),
+        SizedBox(height: height * 0.025),
+        CustomeTextFeild(
+          controller: controller.remainingBalanceController,
+          label: "Remaining Loan Balance",
+          hintText: "Enter remaining balance ",
+
+          keyboardType: TextInputType.numberWithOptions(decimal: true),
+          inputFormatters: [
+            FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}$')),
+          ],
+          validator: (value) =>
+              Validator.isValid(value: value, title: 'enter loan balance'),
+        ),
+        SizedBox(height: height * 0.025),
+        CustomDropDown(
+          label: "Open or closed",
+          options: AppList.openClosedList,
+          selected: controller.isOpenOrClosed,
+        ),
+        SizedBox(height: height * 0.025),
+        CustomDropDownmonth(
+          label1: "Remaining Terms",
+          options1: AppList.monthList,
+          options2: AppList.yearList,
+          selected2: controller.selectedTermYear,
+          selected1: controller.selectedTermMonth,
+        ),
+        SizedBox(height: height * 0.025),
+        CustomDropDown(
+          label: "Fixed or Variable",
+          options: AppList.fixedVariable,
+          selected: controller.isFixedVariable,
+        ),
+        SizedBox(height: height * 0.025),
+        CustomeTextFeild(
+          controller: controller.interestRateController,
+          label: "Current Interest Rate",
+          hintText: "Enter the interest rate",
+          keyboardType: TextInputType.numberWithOptions(decimal: true),
+          inputFormatters: [
+            FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}$')),
+          ],
+          validator: (value) =>
+              Validator.isValid(value: value, title: 'enter interest rate'),
+        ),
+        SizedBox(height: height * 0.025),
+        CustomDropDownmonth(
+          label1: "Remaining Amortization Period",
+          options1: AppList.monthList,
+          options2: AppList.yearList,
+          selected2: controller.selectedPeriodMonth,
+          selected1: controller.selectedPeriodYear,
+        ),
+        SizedBox(height: height * 0.025),
+        CustomeTextFeild(
+          controller: controller.breakFeesController,
+          label: "Approximate Fees to Break Mortgage",
+          hintText: "Enter an amount",
+          keyboardType: TextInputType.numberWithOptions(decimal: true),
+          inputFormatters: [
+            FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}$')),
+          ],
+          validator: (value) =>
+              Validator.isValid(value: value, title: 'enter fees to break mortgage'),
+        ),
+        SizedBox(height: height * 0.025),
+        CustomeTextFeild(
+          controller: controller.creditScoreController,
+          label: "Credit Score",
+          hintText: "Enter credit score",
+          keyboardType: TextInputType.numberWithOptions(decimal: true),
+          inputFormatters: [
+            FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}$')),
+          ],
+          validator: (value) =>
+              Validator.isValid(value: value, title: 'enter credit score'),
+        ),
+        SizedBox(height: height * 0.025),
+        CustomeTextFeild(
+          controller: controller.annualIncomeController,
+          label: "Reported Annual Household Income",
+          hintText: "Enter Reported Annual Household Income",
+          keyboardType: TextInputType.numberWithOptions(decimal: true),
+          inputFormatters: [
+            FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}$')),
+          ],
+          validator: (value) =>
+              Validator.isValid(value: value, title: 'enter household income'),
+        ),
+      ];
+    }
+
+    switch (formType) {
+      case 'Mortgage Assessment':
+        return [
+          CustomeTextFeild(
+            controller: controller.mortgageNameController,
+            label: "Name of Mortgage",
+            hintText: "Enter mortgage name (eg. My Home)",
+            keyboardType: TextInputType.name,
+            validator: (value) => Validator.isNameValid(value: value),
+          ),
+          SizedBox(height: height * 0.025),
+          CustomeTextFeild(
+            controller: controller.institutionController,
+            label: "Mortgage Institution",
+            hintText: "Enter institution name",
+            keyboardType: TextInputType.name,
+            validator: (value) => Validator.isNameValid(value: value),
+          ),
+          SizedBox(height: height * 0.025),
+          CustomeTextFeild(
+            controller: controller.remainingBalanceController,
+            label: "Remaining Mortgage Balance",
+            hintText: "Enter remaining balance",
+            keyboardType: TextInputType.numberWithOptions(decimal: true),
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}$')),
+            ],
+            validator: (value) =>
+                Validator.isValid(value: value, title: 'enter mortgage balance'),
+          ),
+          SizedBox(height: height * 0.025),
+          CustomDropDown(
+            label: "Open or closed",
+            options: AppList.openClosedList,
+            selected: controller.isOpenOrClosed,
+          ),
+          SizedBox(height: height * 0.025),
+          CustomDropDownmonth(
+            label1: "Remaining Mortgage Terms",
+            options1: AppList.monthList,
+            options2: AppList.yearList,
+            selected2: controller.selectedTermYear,
+            selected1: controller.selectedTermMonth,
+          ),
+          SizedBox(height: height * 0.025),
+          CustomDropDown(
+            label: "Fixed or Variable",
+            options: AppList.fixedVariable,
+            selected: controller.isFixedVariable,
+          ),
+          SizedBox(height: height * 0.025),
+          CustomDropDown(
+            label: "CMHC Insurance Required:",
+            options: AppList.yesNo,
+            selected: controller.isInsuranceRequired,
+          ),
+          SizedBox(height: height * 0.025),
+          CustomeTextFeild(
+            controller: controller.insurancePremiumController,
+            label: "CMHC Insurance Premium:",
+            hintText: "Enter CMHC Insurance Premium (in%)",
+            validator: (value) =>
+                Validator.isValid(value: value, title: 'enter insurance premium'),
+            keyboardType: TextInputType.number,
+          ),
+          SizedBox(height: height * 0.025),
+          CustomeTextFeild(
+            controller: controller.interestRateController,
+            label: "Interest Rate",
+            hintText: "Enter the interest rate",
+            keyboardType: TextInputType.numberWithOptions(decimal: true),
+            validator: (value) =>
+                Validator.isValid(value: value, title: 'enter interest rate'),
+          ),
+          SizedBox(height: height * 0.025),
+          CustomDropDownmonth(
+            label1: "Remaining Amortization Period",
+            options1: AppList.monthList,
+            options2: AppList.yearList,
+            selected2: controller.selectedPeriodMonth,
+            selected1: controller.selectedPeriodYear,
+          ),
+          SizedBox(height: height * 0.025),
+          CustomeTextFeild(
+            controller: controller.breakFeesController,
+            label: "Approximate Fees to Break Mortgage",
+            hintText: "Enter an amount",
+            keyboardType: TextInputType.numberWithOptions(decimal: true),
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}$')),
+            ],
+            validator: (value) =>
+                Validator.isValid(value: value, title: 'enter fees for break mortgage'),
+          ),
+          SizedBox(height: height * 0.025),
+          CustomDropDown(
+            label: "Are you currently employed?",
+            options: AppList.yesNo,
+            selected: controller.isCurrentlyEmployed,
+          ),
+          SizedBox(height: height * 0.025),
+          CustomeTextFeild(
+            controller: controller.creditScoreController,
+            label: "Credit Score",
+            hintText: "Enter credit score",
+            keyboardType: TextInputType.numberWithOptions(decimal: true),
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}$')),
+            ],
+            validator: (value) =>
+                Validator.isValid(value: value, title: 'enter credit score'),
+          ),
+          SizedBox(height: height * 0.025),
+          CustomeTextFeild(
+            controller: controller.annualIncomeController,
+            label: "Reported Annual Household Income",
+            hintText: "Enter Reported Annual Household Income",
+            keyboardType: TextInputType.numberWithOptions(decimal: true),
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}$'),
+
+              ),
+
+            ],
+            validator: (value) =>
+                Validator.isValid(value: value, title: 'enter household income'),
+          ),
+          SizedBox(height: height * 0.025),
+          CustomeTextFeild(
+            controller: controller.homeValueController,
+            label: "Approximate Value Of Your Home",
+            hintText: "Enter Reported Approximate Home Value",
+            keyboardType: TextInputType.numberWithOptions(decimal: true),
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}$')),
+            ],
+            validator: (value) =>
+                Validator.isValid(value: value, title: 'enter home value'),
+          ),
+        ];
+
+      case 'Credit card Assessment':
+        return [
+          CustomeTextFeild(
+            controller: controller.mortgageNameController,
+            label: "Name your assessment",
+            hintText: "Enter assessment name(eg.MyCreditCard)",
+            keyboardType: TextInputType.name,
+            validator: (value) => Validator.isNameValid(value: value),
+          ),
+          SizedBox(height: height * 0.025),
+          CustomeTextFeild(
+            controller: controller.institutionController,
+            label: "Institution Name",
+            hintText: "Enter institution name",
+            keyboardType: TextInputType.name,
+            validator: (value) => Validator.isNameValid(value: value),
+          ),
+          SizedBox(height: height * 0.025),
+          CustomeTextFeild(
+            controller: controller.programNameController,
+            label: "Program Name",
+            hintText: "i.e, Aventura, Avion , etc. ",
+            keyboardType: TextInputType.name,
+            validator: (value) => Validator.isNameValid(value: value),
+          ),
+          SizedBox(height: height * 0.025),
+          CustomeTextFeild(
+            controller: controller.creditLimitController,
+            label: "Credit Limit",
+            hintText: "Enter card limit ",
+            keyboardType: TextInputType.numberWithOptions(decimal: true),
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}$')),
+
+            ],
+            validator: (value) =>
+                Validator.isValid(value: value, title: 'enter card limit'),
+          ),
+          SizedBox(height: height * 0.025),
+          CustomeTextFeild(
+            controller: controller.remainingBalanceController,
+            label: "Remaining  Balance",
+            hintText: "Enter Remaining  Balance ",
+            keyboardType: TextInputType.numberWithOptions(decimal: true),
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}$')),
+            ],
+            validator: (value) =>
+                Validator.isValid(value: value, title: 'enter balance'),
+          ),
+          SizedBox(height: height * 0.025),
+          CustomDropDownmonth(
+            label1: "Remaining  Term",
+            options1: AppList.monthList,
+            options2: AppList.yearList,
+            selected2: controller.selectedTermYear,
+            selected1: controller.selectedTermMonth,
+          ),
+          SizedBox(height: height * 0.025),
+          CustomeTextFeild(
+            controller: controller.annualFeesController,
+            label: "Annual Fee",
+            hintText: "Enter annual fee",
+            keyboardType: TextInputType.numberWithOptions(decimal: true),
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}$')),
+            ],
+            validator: (value) =>
+                Validator.isValid(value: value, title: 'enter fees'),
+          ),
+          SizedBox(height: height * 0.025),
+          CustomeTextFeild(
+            controller: controller.interestRateController,
+            label: "Interest Rate",
+            hintText: "Enter interest rate",
+            keyboardType: TextInputType.numberWithOptions(decimal: true),
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}$')),
+            ],
+            validator: (value) =>
+                Validator.isValid(value: value, title: 'enter interest rate'),
+          ),
+          SizedBox(height: height * 0.025),
+          Text(
+            'Now we just need to know some of your personal preferences.',
+            style: theme.textTheme.headlineMedium?.copyWith(
+                fontSize: width * 0.061, fontWeight: FontWeight.w500),
+          ),
+          SizedBox(height: height * 0.025),
+          CustomDropDown(
+
+            label: "Travel Points",
+            options: AppList.travelPointsList,
+            selected: controller.isCurrentlyEmployed,
+          ),
+          SizedBox(height: height * 0.025),
+          Text(
+            'Prestige',
+            style: theme.textTheme.bodyMedium?.copyWith(
+              fontSize: width * 0.036,
+            ),
+            textAlign: TextAlign.start,
+          ),
+          SizedBox(height: height * 0.015),
+          Obx(
+            () => Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: List.generate(5, (index) {
+                return Padding(
+                  padding: EdgeInsets.symmetric(horizontal: width * 0.01),
+                  child: InkWell(
+                    onTap: () {
+                      controller.updateRating(index + 1);
+                    },
+                    child: SvgPicture.asset(
+                      AppSvg.star,
+                      width: width * 0.09,
+                      color: index < controller.selectedRating.value
+                          ? AppColor.gold
+                          : AppColor.lightGrey,
+                      height: width * 0.1,
+                    ),
+                  ),
+                );
+
+                //   IconButton(
+                //   padding: EdgeInsets.symmetric(horizontal: width * 0.01),
+                //   onPressed: () {
+                //     ratingController.updateRating(index + 1);
+                //   },
+                //   icon: Icon(
+                //     Icons.star,
+                //     color: index < ratingController.selectedRating.value
+                //         ? Colors.black
+                //         : AppColor.lightGrey,
+                //     size: width * 0.11,
+                //   ),
+                // );
+              }),
+            ),
+          ),
+          SizedBox(height: height * 0.03),
+          CustomeTextFeild(
+            controller: controller.otherRewardController,
+            label: "Other Rewards",
+            hintText: "e.g, cashback, specific discounts, etc.",
+            keyboardType: TextInputType.text,
+            validator: (value) =>
+                Validator.isValid(value: value, title: 'enter rewards'),
+          ),
+          SizedBox(height: height * 0.025),
+          CustomeTextFeild(
+            controller: controller.pointSpentController,
+            label: "Points Earned Per Dollar Spent",
+            hintText: "Enter points (eg . 1, 1.5, 2 etc.)",
+            keyboardType: TextInputType.numberWithOptions(decimal: true),
+            inputFormatters: [
+              FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}$'),
+              ),
+            ],
+            validator: (value) =>
+                Validator.isValid(value: value, title: 'enter points'),
+          ),
+        ];
+
+      default:
+        return [const Text("Unknown form type.")];
+    }
+  }
+}
