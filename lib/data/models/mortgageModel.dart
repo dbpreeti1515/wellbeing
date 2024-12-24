@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class MortgageModel {
+  String?FormType;
   String? name;
   String? institution;
   double? remainingBalance;
@@ -28,6 +29,7 @@ class MortgageModel {
 
   MortgageModel({
     this.name,
+    this.FormType,
     this.institution,
     this.remainingBalance,
     this.isOpen,
@@ -56,6 +58,7 @@ class MortgageModel {
   // Convert from JSON
   MortgageModel.fromJson(Map<String, dynamic> json) {
     name = json['name'];
+    FormType = json['FormType'];
     institution = json['Institution'];
     remainingBalance = json['remainingBalance']?.toDouble();
     isOpen = json['isOpen'];
@@ -85,6 +88,7 @@ class MortgageModel {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = {};
     data['name'] = name;
+    data['FormType'] = FormType;
     data['Institution'] = institution;
     data['remainingBalance'] = remainingBalance;
     data['isOpen'] = isOpen;
@@ -114,6 +118,7 @@ class MortgageModel {
   // Create an empty MortgageModel
   factory MortgageModel.empty() => MortgageModel(
     name: '',
+    FormType: '',
     institution: '',
     remainingBalance: 0.0,
     isOpen: false,

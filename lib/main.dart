@@ -10,6 +10,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:path_provider/path_provider.dart';
 import 'core/routes/app_routes.dart';
 import 'data/repositories/auth/auth_repository.dart';
+import 'features/mortgage_form/controllers/mortgage_form_controller.dart';
 import 'theme/theme_helper.dart';
 
 import 'dart:io';
@@ -95,7 +96,8 @@ void main() async {
   // };
 
 //  await Future.delayed(const Duration(milliseconds: 300));
-
+// Initialize controllers
+  Get.lazyPut(() => MortgageFormController());
 
   getAPNSToken();
   runApp(const MyApp());
@@ -111,6 +113,7 @@ class MyApp extends StatelessWidget {
       routeInformationParser: AppRouter.router.routeInformationParser,
       routerDelegate: AppRouter.router.routerDelegate,
       routeInformationProvider: AppRouter.router.routeInformationProvider,
+
       title: 'Financial Wellbeing App',
       theme: theme,
     );

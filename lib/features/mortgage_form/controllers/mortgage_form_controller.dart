@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import '../../../core/components/dropdown/customDropdown.dart';
@@ -181,6 +182,8 @@ class MortgageFormController extends GetxController {
 
       if (formType == 'Loan Assessment' || formType == 'Auto Loan Assessment') {
         model.name = mortgageNameController.text;
+        model.FormType = formType.toString();
+
         model.institution = institutionController.text;
         model.remainingBalance =
             double.tryParse(remainingBalanceController.text);
@@ -200,6 +203,7 @@ class MortgageFormController extends GetxController {
         switch (formType) {
           case 'Mortgage Assessment':
             model.name = mortgageNameController.text;
+            model.FormType = formType.toString();
             model.institution = institutionController.text;
             model.remainingBalance =
                 double.tryParse(remainingBalanceController.text);
@@ -222,18 +226,26 @@ class MortgageFormController extends GetxController {
             break;
 
           case 'Credit card Assessment':
+            model.FormType = formType.toString();
             model.name = mortgageNameController.text;
             model.institution = institutionController.text;
             model.programName = programNameController.text;
-            model.creditLimit = int.tryParse(creditLimitController.text);
-            model.remainingBalance =
-                double.parse(remainingBalanceController.text);
 
+// Use tryParse to avoid exceptions
+            model.creditLimit = int.tryParse(creditLimitController.text) ?? 0;
+            model.remainingBalance =
+                double.tryParse(remainingBalanceController.text) ?? 0.0;
+
+// Proper formatting for remaining term
             model.remainingTerm =
-                "${selectedTermMonth.value}+${selectedTermYear.value}";
-            model.annualFees = int.parse(annualFeesController.text);
-            model.interestRate = int.tryParse(interestRateController.text);
-            model.pointEarnedSpent = double.parse(pointEarnedController.text);
+            "${selectedTermMonth.value}+${selectedTermYear.value}";
+
+// Use tryParse with a default value
+            model.annualFees = int.tryParse(annualFeesController.text) ?? 0;
+            model.interestRate = int.tryParse(interestRateController.text) ?? 0;
+            model.pointEarnedSpent = double.tryParse(pointEarnedController.text) ?? 0.0;
+
+// Retain other fields as they are
             model.travelPoint = travelPoints.value;
             model.prestige = selectedRating.value;
             model.otherRecord = otherRewardController.text;
@@ -250,22 +262,57 @@ class MortgageFormController extends GetxController {
 
       // clearFormFields();
 // Show Success Message
-      AppSnackBar.showSuccess(title: "Form submitted successfully", context);
+      AppSnackBar.showSuccess(
+          title: 'Form Submitted',
+          message: 'Your mortgage form has been successfully submitted!'
+      );
     } catch (e) {
       print("Error submitting form: $e");
     } finally {
+      clearFormFields();
 // Remove Loader
-      isLoading.value = false;
+//       isLoading.value = false;
     }
   }
 
+
+
   Future<void> saveMortgageData(MortgageModel model) async {
     try {
+      isLoading.value = true;
+
+      // Convert model to JSON and add timestamp
       Map<String, dynamic> data = model.toJson();
-      await _firestore.collection('Assessments').add(data);
-      print("Mortgage data saved successfully.");
+      data['createdAt'] = FieldValue.serverTimestamp(); // Add server timestamp
+
+      // Save the form data to the "Assessments" collection
+      DocumentReference formRef = await _firestore.collection('Assessments').add(data);
+      print("Mortgage data saved successfully. Document ID: ${formRef.id}");
+
+      // Get the current user's UID
+      final user = FirebaseAuth.instance.currentUser;
+      if (user != null) {
+        // Update the user's document with the form details in the `forms` array
+        await _firestore.collection('Users').doc(user.uid).update({
+          'forms': FieldValue.arrayUnion([
+            {
+              'formId': formRef.id,
+              'createdAt': FieldValue.serverTimestamp(), // Add timestamp here too
+            }
+          ]),
+        });
+        print("Form reference added to user's main document.");
+        AppSnackBar.showSuccess(
+          title: 'Form Submitted',
+          message: 'Your mortgage form has been successfully submitted!',
+        );
+        isLoading.value = false;
+      } else {
+        print("No user is logged in. Cannot update user data with form reference.");
+      }
     } catch (e) {
       print("Error saving mortgage data: $e");
+      isLoading.value = false; // Ensure loading state is reset
     }
   }
 

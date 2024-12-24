@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 import '../../../../core/common/common_method.dart';
 import '../../../../core/common/common_widget.dart';
 import '../../../../core/components/appbar/inner_app_bar.dart';
@@ -36,8 +37,24 @@ class MortgageFormScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.of(context).size.height;
     final width = MediaQuery.of(context).size.width;
+    print(CurrentForm);
+    // Determine the heading based on the current form type
+    String headingText;
+    switch (CurrentForm) {
+      case 'Credit card Assessment':
+        headingText = 'Your Credit \nCard Details';
+        break;
+      case 'Loan Assessment':
+        headingText = 'Your Bank \nLoan Details';
+        break;
+      case 'Auto Loan Assessment':
+        headingText = 'Auto Loan Assessment';
+        break;
+      default:
+        headingText = 'Your Mortgage \nDetails';
+    }
 
-    controller.initializeForm(CurrentForm, );
+    // controller.initializeForm(CurrentForm, );
     return GestureDetector(
         onTap: () {
           // Unfocus any active text fields and hide the popup
@@ -62,7 +79,8 @@ class MortgageFormScreen extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          HeadingText(text: 'Your Mortgage \nDetails'),
+                          // if(CurrentForm ="Cre")
+                HeadingText(text: headingText),
                           Padding(
                             padding: EdgeInsets.only(top: height * 0.015),
                             child: CW.commonElevatedButton(
@@ -103,7 +121,7 @@ class MortgageFormScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-                      OrTextWidget(
+                      OrText(
                         text: 'Manually fill in the details',
                       ),
                       SizedBox(height: height * 0.005),
@@ -127,6 +145,22 @@ class MortgageFormScreen extends StatelessWidget {
                     ],
                   ),
                 ),
+                // Dotted Loader
+                Obx(() {
+                  return controller.isLoading.value
+                      ? Positioned(
+                    top: height * 0.4,
+                    left: width * 0.4,
+                    child:
+                      LoadingAnimationWidget.twistingDots(
+                        leftDotColor: const Color(0xFF1A1A3F),
+                        rightDotColor: const Color(0xFFEA3799),
+                        size: 30,
+
+                    ), // Dotted loader
+                  )
+                      : const SizedBox.shrink();
+                }),
 
                 // Popup Overlay
                 Obx(() {

@@ -364,7 +364,7 @@ class MortgageController extends GetxController {
 
             label: "Travel Points",
             options: AppList.travelPointsList,
-            selected: controller.isCurrentlyEmployed,
+            selected: controller.travelPoints,
           ),
           SizedBox(height: height * 0.025),
           Text(

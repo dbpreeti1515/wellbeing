@@ -56,24 +56,21 @@ class AppSnackBar {
     );
   }
 
-  static void showError({required title, message = ''}) {
-    Get.snackbar(
-      title,
-      message,
-      isDismissible: true,
-      shouldIconPulse: true,
-      colorText: Colors.white,
-      backgroundColor: AppColor.errorColor,
-      snackPosition: SnackPosition.BOTTOM,
-      duration: const Duration(seconds: 3),
-      margin: const EdgeInsets.all(20),
-      icon: Icon(
-        Icons.warning,
-        color: AppColor.white,
-      ),
-    );
-  }
+  static void showError(BuildContext context, {required title, message = ''}) {
 
+    final snackBar = SnackBar(
+      content: Text(
+        message,
+        style: TextStyle(color: Colors.white),
+      ),
+      backgroundColor: AppColor.errorColor,
+
+
+      duration: Duration(seconds: 3),
+    );
+    ScaffoldMessenger.of(context).showSnackBar(snackBar);
+
+  }
   static void showSuccess({required title, message = ''}) {
     Get.snackbar(
       title,

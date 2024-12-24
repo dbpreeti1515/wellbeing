@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../data/repositories/user_repository.dart';
+import '../../../data/repositories/auth/user_repository.dart';
 
 class OtpController extends GetxController {
 

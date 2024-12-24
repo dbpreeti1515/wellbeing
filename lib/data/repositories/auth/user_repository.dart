@@ -9,14 +9,11 @@ import 'package:image_picker/image_picker.dart';
 
 import 'package:path/path.dart' as Path;
 
-import '../exceptions/firebase_exception.dart';
-import '../exceptions/format_exception.dart';
-import '../exceptions/platform_exception_handler.dart';
-
-
-import '../models/user_modal.dart';
+import '../../exceptions/firebase_exception.dart';
+import '../../exceptions/format_exception.dart';
+import '../../exceptions/platform_exception_handler.dart';
+import '../../models/user_modal.dart';
 import 'auth_repository.dart';
-
 class UserRepository extends GetxController {
   static UserRepository get instance => Get.find();
 

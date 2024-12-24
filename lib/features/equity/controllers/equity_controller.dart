@@ -74,7 +74,7 @@ class EquityController extends GetxController {
 
       // clearFormFields();
 // Show Success Message
-      AppSnackBar.showSuccess(title: "Form submitted successfully", context);
+      AppSnackBar.showSuccess(title: "Form submitted successfully",);
     } catch (e) {
       print("Error submitting form: $e");
     } finally {
