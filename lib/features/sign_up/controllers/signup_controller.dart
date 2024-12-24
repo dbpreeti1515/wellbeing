@@ -6,8 +6,8 @@ import 'package:go_router/go_router.dart';
 import '../../../core/network/network_manager.dart';
 import '../../../core/routes/route_constant.dart';
 import '../../../data/models/user_modal.dart';
-import '../../../data/repositories/auth_repository.dart';
-import '../../../data/repositories/user_repository.dart';
+import '../../../data/repositories/auth/auth_repository.dart';
+import '../../../data/repositories/auth/user_repository.dart';
 
 class SignUpController extends GetxController {
   static SignUpController get instance => Get.find();

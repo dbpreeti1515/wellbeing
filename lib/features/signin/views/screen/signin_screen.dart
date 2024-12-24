@@ -8,6 +8,7 @@ import '../../../../core/constant/app_colors.dart';
 import '../../../../theme/theme_helper.dart';
 import '../../../sign_up/views/screen/signup_screen.dart';
 import '../../../sign_up/views/widgets/heading_text.dart';
+import '../../../sign_up/views/widgets/or_text_widget.dart';
 import '../../controllers/signin_controller.dart';
 import '../widgets/signin_form.dart';
 
@@ -40,7 +41,7 @@ class SignInScreen extends StatelessWidget {
                     heading: 'Welcome Back',
                     subheading: 'Sign in to your Account'),
                  SocialMedia(),
-                const OrText(
+                const OrTextWidget(
                   text: 'Enter credentials manually',
                 ),
                 const SignForm(),

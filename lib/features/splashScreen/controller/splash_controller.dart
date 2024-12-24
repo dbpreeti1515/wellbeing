@@ -7,7 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/routes/route_constant.dart';
 import '../../../data/data sources/local/storage_utility.dart';
-import '../../../data/repositories/auth_repository.dart';
+import '../../../data/repositories/auth/auth_repository.dart';
 
 class SplashController extends GetxController {
   final deviceStorage = GetStorage();

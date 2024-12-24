@@ -5,7 +5,7 @@ import 'package:financial_wellbeing/features/settings/setting_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../home_screen/views/home_screen.dart';
+import '../../home_screen/views/screen/home_screen.dart';
 
 class NavigationMenuController extends GetxController {
   static NavigationMenuController get instance => Get.find();
