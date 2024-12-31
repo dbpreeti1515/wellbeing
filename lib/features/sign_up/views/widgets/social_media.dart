@@ -26,7 +26,9 @@ class SocialMedia extends StatelessWidget {
           onTap: (){
          controller.clickOnGoogleSignIn(goRouter);
         }, ),
-        SocialMediaButton(iconPath: AppSvg.facebook,onTap: (){}, ),
+        SocialMediaButton(iconPath: AppSvg.facebook,onTap: (){
+          controller.clickOnFacebookLogin(goRouter);
+        }, ),
         SocialMediaButton(iconPath: AppSvg.apple,onTap: (){}, ),
         SocialMediaButton(iconPath: AppSvg.linkedin,onTap: (){}, ),
 

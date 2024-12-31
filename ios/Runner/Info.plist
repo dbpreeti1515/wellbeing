@@ -25,25 +25,47 @@
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
+
 			<key>CFBundleURLSchemes</key>
 			<array>
+				<!-- Add your Facebook App ID here -->
+				<string>fb944643407590107</string>
 				<string>com.googleusercontent.apps.497130151606-ovstb5sdcqufj64fjovo24s8celsjseb</string>
+
 			</array>
 		</dict>
 	</array>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>FirebaseAppDelegateProxyEnabled</key>
-	<true/>
+	<false/>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>tel</string>
 		<string>mailto</string>
+		<!-- Required for Facebook SDK -->
+		<string>fbapi</string>
+		<string>fb-messenger-share-api</string>
+		<string>fbauth2</string>
+		<string>fbshareextension</string>
+		<string>sms</string>
+        <string>tel</string>
 	</array>
+	<key>NSAppleMusicUsageDescription</key>
+    <string>This app uses Sign in with Apple for authentication.</string>
+
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	 <key>FacebookAutoLogAppEventsEnabled</key>
+     <true/>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>This app needs access to the documents folder to store data.</string>
+	<key>NSFileProtectionCompleteUntilFirstUserAuthentication</key>
+	<string>YES</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>This app needs access to your photo library to allow you to upload and edit your photos.</string>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>We need your permission to track usage data for analytics.</string>
 	<key>REVERSED_CLIENT_ID</key>
 	<string>com.googleusercontent.apps.497130151606-ovstb5sdcqufj64fjovo24s8celsjseb</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
@@ -51,6 +73,7 @@
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>
+		<string>processing</string>
 		<string>remote-notification</string>
 	</array>
 	<key>UILaunchStoryboardName</key>
@@ -70,21 +93,19 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
-	<key>FirebaseAppDelegateProxyEnabled</key>
-    <false/>
-    <key>UIBackgroundModes</key>
+	<key>FacebookAppID</key>
+    <string>944643407590107</string>
+    <key>FacebookClientToken</key>
+    <string>7918c7031ada830f3306cc54aa0f510e</string>
+    <key>FacebookDisplayName</key>
+    <string>Wellbeing Financial</string>
+    <key>SKAdNetworkItems</key>
     <array>
-      <string>fetch</string>
-      <string>processing</string>
+      <dict>
+        <key>SKAdNetworkIdentifier</key>
+        <string>v9wttpbfk9.skadnetwork</string>
+      </dict>
     </array>
-    <key>NSDocumentsFolderUsageDescription</key>
-    <string>This app needs access to the documents folder to store data.</string>
-    <key>NSUserTrackingUsageDescription</key>
-    <string>We need your permission to track usage data for analytics.</string>
-    <key>NSFileProtectionCompleteUntilFirstUserAuthentication</key>
-    <string>YES</string>
-
-
 
 </dict>
 </plist>

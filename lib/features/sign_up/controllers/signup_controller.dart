@@ -1,7 +1,9 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 import '../../../core/network/network_manager.dart';
 import '../../../core/routes/route_constant.dart';
@@ -29,6 +31,7 @@ class SignUpController extends GetxController {
 
   RxString confirmPasswordError = ''.obs;
   RxBool isPasswordMatching = false.obs;
+
   void clickOnSignUp(GoRouter goRouter) async {
     try {
       // Start Loading
@@ -285,5 +288,113 @@ class SignUpController extends GetxController {
       print(e.toString());
     }
   }
+
+
+  // Future<void> clickOnFacebookLogin(GoRouter router) async {
+  //   print(1);
+  //   final LoginResult result = await FacebookAuth.instance.login(
+  //     permissions: ['email', 'public_profile'],
+  //   );
+  //
+  //
+  //   final OAuthCredential facebookAuthCredential = FacebookAuthProvider.credential(result.accessToken!.tokenString);
+  //
+  //   final UserCredential userCredential = await _auth.signInWithCredential(facebookAuthCredential);
+  //   print(6);
+  //   final User? user = userCredential.user;
+  //
+  //   print(' --------${user?.email} and ${user?.displayName} , ${user?.phoneNumber}');
+  //   print(7);
+  //   print(2);
+  //   if (result.status == LoginStatus.success) {
+  //     final userData = await FacebookAuth.instance.getUserData();
+  //     print("Logged in: ${userData}");
+  //   } else if (result.status == LoginStatus.failed) {
+  //     print("Login failed: ${result.message}");
+  //   } else if (result.status == LoginStatus.cancelled) {
+  //     print("Login cancelled by user.");
+  //   }
+  // }
+  Future<void> clickOnFacebookLogin(GoRouter router) async {
+    try {
+      print('Attempting Facebook login...');
+
+      // Request Facebook Login
+      final LoginResult result = await FacebookAuth.instance.login(
+       loginTracking: LoginTracking.enabled,
+        permissions: ['email', 'public_profile'], // Request required permissions
+      );
+
+      if (result.accessToken == null) {
+
+        return null;
+      }
+
+
+      // Handle Facebook login result
+      print('access toekn ${result.accessToken?.tokenString}');
+      if (result.status == LoginStatus.success) {
+        print('Facebook login successful.');
+
+        // Retrieve the access token
+        final accessToken = result.accessToken;
+        if (accessToken == null) {
+          throw Exception("Access token is null");
+        }
+        print(1);
+
+        // Use the Facebook access token to create Firebase credential
+        final OAuthCredential facebookAuthCredential =
+        FacebookAuthProvider.credential(accessToken.tokenString);
+        print(2);
+        // Sign in with Firebase using the Facebook credential
+        final UserCredential userCredential =
+        await FirebaseAuth.instance.signInWithCredential(facebookAuthCredential);
+        print(3);
+        // Get the Firebase user
+        final User? user = userCredential.user;
+        print(4);
+        if (user == null) {
+          throw Exception("Firebase user is null");
+        }
+        print(5);
+        print('Firebase login successful: ${user.email}, ${user.displayName}');
+
+        // Fetch additional user data from Facebook if required
+        final userData = await FacebookAuth.instance.getUserData();
+        print('User data from Facebook: $userData');
+
+        // Perform app-specific navigation or operations here
+        // router.go('/home');
+      } else if (result.status == LoginStatus.failed) {
+        print("Facebook login failed: ${result.message}");
+      } else if (result.status == LoginStatus.cancelled) {
+        print("Facebook login cancelled by user.");
+      }
+    } catch (e) {
+      print('Error during Facebook login: $e');
+    }
+  }
+
+  Future<void> clickOnAppleLogin(GoRouter router) async {
+    try {
+      final appleProvider = AppleAuthProvider();
+     // final userCredencials=  await FirebaseAuth.instance.signInWithCredential(appleProvider);
+
+            final credential = await SignInWithApple.getAppleIDCredential(
+              scopes: [
+                AppleIDAuthorizationScopes.email,
+                AppleIDAuthorizationScopes.fullName,
+              ],
+            );
+
+            print(credential);
+
+
+    }catch(e){
+      throw Exception(e);
+    }}
+
+
 
 }
