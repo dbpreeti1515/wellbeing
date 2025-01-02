@@ -11,7 +11,6 @@ import '../../../data/models/user_modal.dart';
 import '../../../data/repositories/auth/auth_repository.dart';
 import '../../../data/repositories/auth/user_repository.dart';
 
-
 class SignInController extends GetxController {
   static SignInController get instance => Get.find();
 

@@ -7,7 +7,6 @@ import 'package:get/get.dart';
 
 import '../../home_screen/views/screen/home_screen.dart';
 
-
 class NavigationMenuController extends GetxController {
   static NavigationMenuController get instance => Get.find();
 

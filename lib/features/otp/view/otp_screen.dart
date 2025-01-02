@@ -105,6 +105,7 @@ class OtpScreen extends GetView {
                             borderRadius: BorderRadius.circular(8),
                             color: AppColor.secondary),
                         child: TextField(
+                          cursorColor: Colors.white,
                           controller: controller.controllers[index],
                           onChanged: (value) =>
                               controller.handleChange(value, index, context),

@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "497130151606-g22hovp9oitb7ho2fnlfrni98catshqj.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.app.wellbeingFinancial",
+            "certificate_hash": "50704ade958056d9655617478c083e0b5ceb3b15"
+          }
+        },
+        {
           "client_id": "497130151606-ldu330l5aje65jlqhkvj68i3bir955p4.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {

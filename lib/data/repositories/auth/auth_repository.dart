@@ -15,13 +15,16 @@ import 'package:go_router/go_router.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 
+import '../../../core/common/common_method.dart';
+
 import '../../../core/routes/route_constant.dart';
-import '../../../main.dart';
+import '../../../features/navigation menu/view/widget/navigation_menu_widget.dart';
+
+import '../../data sources/local/storage_utility.dart';
 import '../../exceptions/firebase_auth_exception.dart';
 import '../../exceptions/firebase_exception.dart';
 import '../../exceptions/format_exception.dart';
 import '../../exceptions/platform_exception_handler.dart';
-
 
 
 class AuthRepository extends GetxController {
