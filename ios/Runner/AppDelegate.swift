@@ -1,24 +1,20 @@
 import Flutter
 import UIKit
 import UserNotifications
-//import FacebookCore
 import FBSDKCoreKit // Import Facebook SDK
 
 @main
 @objc class AppDelegate: FlutterAppDelegate {
-//@UIApplicationMain
-//class AppDelegate: UIResponder, UIApplicationDelegate {
+
   override func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
 
- //  FirebaseApp.configure()
     // Initialize Facebook SDK
-
     ApplicationDelegate.shared.application(
-        application,
-        didFinishLaunchingWithOptions: launchOptions
+      application,
+      didFinishLaunchingWithOptions: launchOptions
     )
 
     // Register for push notifications
@@ -26,6 +22,10 @@ import FBSDKCoreKit // Import Facebook SDK
 
     // Register Flutter plugins
     GeneratedPluginRegistrant.register(with: self)
+
+    // Uncomment if using Firebase (ensure Firebase is imported)
+    // FirebaseApp.configure()
+
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
@@ -44,12 +44,16 @@ import FBSDKCoreKit // Import Facebook SDK
     ) {
       return true
     }
+
     return super.application(app, open: url, options: options)
   }
 
   // Request push notification permission for iOS
   func requestPushNotificationPermission() {
     UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { granted, error in
+      if let error = error {
+        print("Error requesting push notification permissions: \(error.localizedDescription)")
+      }
       if granted {
         print("Push notification permission granted")
       } else {

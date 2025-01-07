@@ -15,7 +15,8 @@ import '../../../theme/theme_helper.dart';
 import '../../sign_up/views/widgets/textfeild.dart';
 
 class EditProfileScreen extends StatelessWidget {
-  EditProfileScreen({super.key});
+  EditProfileScreen({super.key, required this.isEmailExist});
+  final bool  isEmailExist;
 
   final controller = Get.put(EditProfileController());
   @override
@@ -25,13 +26,14 @@ class EditProfileScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: theme.primaryColor,
+
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(height * 0.08),
-        child: InnerAppBar(
+        child: isEmailExist?InnerAppBar(
           onTap:   (){
             context.go('/home_screen?index=3');
           }
-        ),
+        ):SizedBox(),
 
       ),
       body: SingleChildScrollView(
@@ -43,7 +45,7 @@ class EditProfileScreen extends StatelessWidget {
               children: [
                 // SizedBox(height: height * 0.10),
                 Text(
-                  'Edit Profile',
+                  'Edit Profile '+'$isEmailExist',
                   style: theme.textTheme.headlineLarge?.copyWith(
                     fontSize: width * 0.081,
                     color: Colors.white,

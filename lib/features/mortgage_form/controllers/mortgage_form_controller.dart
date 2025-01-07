@@ -173,7 +173,9 @@ class MortgageFormController extends GetxController {
 // Remove Loader
         isLoading.value = false;
         AppSnackBar.showError(
-            title: "Accept Privacy Policy & Terms of Use", context);
+          context,
+             title:
+             "Accept Privacy Policy & Terms of Use",);
 
         return;
       }

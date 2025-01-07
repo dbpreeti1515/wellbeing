@@ -378,25 +378,53 @@ class SignUpController extends GetxController {
     }
   }
 
-  Future<void> clickOnAppleLogin(GoRouter router) async {
-    try {
-      final appleProvider = AppleAuthProvider();
-     // final userCredencials=  await FirebaseAuth.instance.signInWithCredential(appleProvider);
+  // Future<void> clickOnAppleLogin(GoRouter router) async {
+  //   try {
+  //     final appleProvider = AppleAuthProvider();
+  //     final userCredencials=  await FirebaseAuth.instance.signInWithCredential(appleProvider.);
+  //
+  //           final credential = await SignInWithApple.getAppleIDCredential(
+  //             scopes: [
+  //               AppleIDAuthorizationScopes.email,
+  //               AppleIDAuthorizationScopes.fullName,
+  //             ],
+  //           );
+  //
+  //           print(credential);
+  //
+  //
+  //   }catch(e){
+  //     throw Exception(e);
+  //   }}
 
-            final credential = await SignInWithApple.getAppleIDCredential(
-              scopes: [
-                AppleIDAuthorizationScopes.email,
-                AppleIDAuthorizationScopes.fullName,
-              ],
-            );
-
-            print(credential);
-
-
-    }catch(e){
-      throw Exception(e);
-    }}
-
-
+  Future<void> clickOnSignInWithApple(GoRouter router,BuildContext context) async {
+    isLoading.value = true;
+    // final appleCredential = await SignInWithApple.getAppleIDCredential(
+    //   scopes: [
+    //     AppleIDAuthorizationScopes.email,
+    //     AppleIDAuthorizationScopes.fullName,
+    //   ],
+    // );
+    //
+    // // Create OAuth credential for Firebase
+    // final oauthCredential = OAuthProvider("apple.com").credential(
+    //   idToken: appleCredential.identityToken,
+    //   accessToken: appleCredential.authorizationCode,
+    // );
+    //
+    // // Sign in to Firebase
+    // final userCredential =
+    // await FirebaseAuth.instance.signInWithCredential(oauthCredential);
+    //
+    // //router.goNamed(RouteConstants.bottomNavigation);
+    // router.goNamed(RouteConstants.editProfileScreen);
+    //
+    //
+    //
+    // print("User signed in: ${userCredential.user}");
+    var sign= await AuthRepository.instance.signInWIthApple(router,context);
+    print('${sign?.user} and ${sign?.credential}');
+    isLoading.value = false;
+  }
 
 }

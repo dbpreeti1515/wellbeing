@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:financial_wellbeing/core/components/snackbar/app_snackbar.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
@@ -149,10 +150,10 @@ class SignInController extends GetxController {
   //   }
   // }
 
-  void clickOnSignIn(GoRouter goRouter) async {
+  void clickOnSignIn(GoRouter goRouter,BuildContext context ) async {
     try {
-      isLoading.value = true;
 
+      isLoading.value = true;
       // Check Internet connectivity
     //  final isConnected = await NetworkManager.instance.isConnected();
     //   if (!isConnected) {
@@ -168,6 +169,8 @@ class SignInController extends GetxController {
         isLoading.value = false;
         return;
       }
+      AppSnackBar.showSuccess( context,title:  'ou are logged In ');
+
 
       // Sign in the user using Email & Password Authentication
       final UserCredential? userCredential =
@@ -187,7 +190,9 @@ class SignInController extends GetxController {
               .collection('Users')
               .doc(user.uid)
               .get();
-          goRouter.goNamed(RouteConstants.bottomNavigation);
+         // goRouter.goNamed(RouteConstants.bottomNavigation);
+          AppSnackBar.showSuccess( context,title:  'ou are logged In successfully');
+       //   AppSnackBar.show( message: 'Success',title:  'You are logged In successfully', context: context);
           emailController.text='';
           passwordController.text='';
 
@@ -199,8 +204,11 @@ class SignInController extends GetxController {
     catch (e) {
       // Remove Loader
       isLoading.value = false;
-      // Show generic error
-    //  CM.showSnackBar(message: e.toString());
+      if (context.mounted) {
+        //AppSnackBar.showSuccess(context, title: 'Password reset link has been sent to your email address');
+
+       AppSnackBar.showSuccess( context,title:  e.toString());
+      }
       print(e.toString());
     }
   }

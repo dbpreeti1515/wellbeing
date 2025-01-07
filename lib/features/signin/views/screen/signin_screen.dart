@@ -141,7 +141,7 @@ class SingInButton extends StatelessWidget {
             children: [
               CW.commonElevatedButton(
                   onPressed: () {
-                    controller.clickOnSignIn(goRouter);
+                    controller.clickOnSignIn(goRouter,context);
                   },
                   height: height * 0.065,
                   width: width,
@@ -220,7 +220,7 @@ class ForgetPassword extends StatelessWidget {
           controller.emailController.text = '';
           controller.passwordController.text = '';
           FocusScope.of(context).unfocus();
-          context.pushReplacementNamed(RouteConstants.otp);
+          context.pushNamed(RouteConstants.forgetPassword);
         },
         child: Text(
           'Forgot Password?',

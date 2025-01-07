@@ -161,7 +161,7 @@ final List<SettingsOption> settingsOptions = [
     leadingIcon: AppImage.profileIcon,
     trailingIcon: AppImage.rightarrow,
     onTap: (context) =>
-        context.pushReplacementNamed(RouteConstants.editProfileScreen),
+        context.pushReplacementNamed(RouteConstants.editProfileScreen,extra: true),
   ),
   SettingsOption(
     title: 'Change Password',

@@ -13,10 +13,12 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 
 import '../../../core/common/common_method.dart';
 
+import '../../../core/components/snackbar/app_snackbar.dart';
 import '../../../core/routes/route_constant.dart';
 import '../../../features/navigation menu/view/widget/navigation_menu_widget.dart';
 
@@ -25,6 +27,7 @@ import '../../exceptions/firebase_auth_exception.dart';
 import '../../exceptions/firebase_exception.dart';
 import '../../exceptions/format_exception.dart';
 import '../../exceptions/platform_exception_handler.dart';
+import '../../models/user_modal.dart';
 
 
 class AuthRepository extends GetxController {
@@ -308,296 +311,7 @@ class AuthRepository extends GetxController {
     }
   }
 
-  // [Google Authentication] - GOOGLE
-  // Future<UserCredential?> signInWIthGoogle() async {
-  //   try {// Initiate the Google sign-in process
-  //
-  //     // Trigger the authentication flow
-  //     final GoogleSignInAccount? userAccount = await GoogleSignIn().signIn();
-  //
-  //
-  //     if (userAccount == null) {
-  //       // The user canceled the sign-in
-  //       CM.showSnackBar(message: "Please register first to proceed");
-  //     }else{
-  //       //Obtain the auth details form the request
-  //       final GoogleSignInAuthentication? googleAccount =
-  //           await userAccount?.authentication;
-  //
-  //       // Create a new credential
-  //       final credentials = GoogleAuthProvider.credential(
-  //         accessToken: googleAccount?.accessToken,
-  //         idToken: googleAccount?.idToken,
-  //       );
-  //
-  //       final UserCredential userCredential =
-  //           await _auth.signInWithCredential(credentials);
-  //       final User? user = userCredential.user;
-  //
-  //       if (user != null) {
-  //
-  //         // Check if the user exists in Firestore
-  //         final userDoc = await _db.collection("Users").doc(AuthRepository.instance.authUser?.uid).get();
-  //         if (userDoc.exists) {
-  //           // User exists, proceed to the app
-  //
-  //
-  //           CM.showSnackBar(message: 'Successfully Login');
-  //           Get.offAllNamed(AppRoutes.navigationMenu);
-  //           // Navigate to the main part of your app
-  //         } else {
-  //
-  //           // User does not exist, sign out
-  //           print(1);
-  //           await _auth.signOut();
-  //           print(2);
-  //           await GoogleSignIn().signOut();
-  //
-  //           print(3);
-  //           await FirebaseAuth.instance.signOut();
-  //           print(4);
-  //           // await user.delete();
-  //           //  await _deleteUser(user);
-  //
-  //           CM.showSnackBar(
-  //               message:
-  //               'To proceed, please complete the registration process first');
-  //           // Once signed in return the UserCredential
-  //           return await _auth.signInWithCredential(credentials);
-  //         }
-  //       }
-  //
-  //     }
-  //
-  //
-  //
-  //
-  //   } on FirebaseAuthException catch (e) {
-  //     throw AppFirebaseAuthException(e.code).message;
-  //   } on FirebaseException catch (e) {
-  //     throw AppFirebaseException(e.code).message;
-  //   } on FormatException catch (_) {
-  //     throw const FormatExceptionHandler();
-  //   } on PlatformException catch (e) {
-  //     throw PlatformExceptionHandler(e.code).message;
-  //   } catch (e) {
-  //     throw 'An unknown error occurred: $e';
-  //   }
-  // }
 
-  // [Facebook Authentication] - FACEBOOK
-  // Future<UserCredential?> signInWIthGoogle() async {
-  //   try {// Initiate the Google sign-in process
-  //
-  //     // Trigger the authentication flow
-  //     final GoogleSignInAccount? userAccount = await GoogleSignIn().signIn();
-  //
-  //
-  //     if (userAccount == null) {
-  //       // The user canceled the sign-in
-  //       CM.showSnackBar(message: "Please register first to proceed");
-  //     }else{
-  //       //Obtain the auth details form the request
-  //       final GoogleSignInAuthentication? googleAccount =
-  //       await userAccount?.authentication;
-  //
-  //       // Create a new credential
-  //       final credentials = GoogleAuthProvider.credential(
-  //         accessToken: googleAccount?.accessToken,
-  //         idToken: googleAccount?.idToken,
-  //       );
-  //
-  //       final UserCredential userCredential =
-  //       await _auth.signInWithCredential(credentials);
-  //       final User? user = userCredential.user;
-  //
-  //       if (user != null) {
-  //
-  //         // Check if the user exists in Firestore
-  //         final userDoc = await _db.collection("Users").doc(AuthRepository.instance.authUser?.uid).get();
-  //         if (userDoc.exists) {
-  //           // User exists, proceed to the app
-  //
-  //
-  //           CM.showSnackBar(message: 'Successfully Login');
-  //           Get.offAllNamed(AppRoutes.navigationMenu);
-  //           // Navigate to the main part of your app
-  //         } else {
-  //
-  //           // User does not exist, sign out
-  //           print(1);
-  //           await _auth.signOut();
-  //           print(2);
-  //           await GoogleSignIn().signOut();
-  //
-  //           print(3);
-  //           await FirebaseAuth.instance.signOut();
-  //           print(4);
-  //           // await user.delete();
-  //           //  await _deleteUser(user);
-  //
-  //           CM.showSnackBar(
-  //               message:
-  //               'To proceed, please complete the registration process first');
-  //           // Once signed in return the UserCredential
-  //           return await _auth.signInWithCredential(credentials);
-  //         }
-  //       }
-  //
-  //     }
-  //
-  //
-  //
-  //
-  //   } on FirebaseAuthException catch (e) {
-  //     throw AppFirebaseAuthException(e.code).message;
-  //   } on FirebaseException catch (e) {
-  //     throw AppFirebaseException(e.code).message;
-  //   } on FormatException catch (_) {
-  //     throw const FormatExceptionHandler();
-  //   } on PlatformException catch (e) {
-  //     throw PlatformExceptionHandler(e.code).message;
-  //   } catch (e) {
-  //     throw 'An unknown error occurred: $e';
-  //   }
-  // }
-  //? ------------------------ END sign-in ---------------------------------------------------*/
-  // Future<UserCredential?> signInWIthGoogle() async {
-  //   try {// Initiate the Google sign-in process
-  //
-  //     // Trigger the authentication flow
-  //     final GoogleSignInAccount? userAccount = await GoogleSignIn().signIn();
-  //
-  //
-  //     if (userAccount == null) {
-  //       // The user canceled the sign-in
-  //       CM.showSnackBar(message: "Please register first to proceed");
-  //     }else{
-  //       //Obtain the auth details form the request
-  //       final GoogleSignInAuthentication? googleAccount =
-  //       await userAccount?.authentication;
-  //
-  //       // Create a new credential
-  //       final credentials = GoogleAuthProvider.credential(
-  //         accessToken: googleAccount?.accessToken,
-  //         idToken: googleAccount?.idToken,
-  //       );
-  //
-  //       final UserCredential userCredential =
-  //       await _auth.signInWithCredential(credentials);
-  //       final User? user = userCredential.user;
-  //
-  //       if (user != null) {
-  //
-  //         // Check if the user exists in Firestore
-  //         final userDoc = await _db.collection("Users").doc(AuthRepository.instance.authUser?.uid).get();
-  //         if (userDoc.exists) {
-  //           // User exists, proceed to the app
-  //
-  //
-  //           CM.showSnackBar(message: 'Successfully Login');
-  //           Get.offAllNamed(AppRoutes.navigationMenu);
-  //           return await _auth.signInWithCredential(credentials);
-  //           // Navigate to the main part of your app
-  //         } else {
-  //
-  //           // User does not exist, sign out
-  //           print(1);
-  //           await _auth.signOut();
-  //           print(2);
-  //           await GoogleSignIn().signOut();
-  //
-  //           print(3);
-  //           await FirebaseAuth.instance.signOut();
-  //           print(4);
-  //           // await user.delete();
-  //           //  await _deleteUser(user);
-  //
-  //           CM.showSnackBar(
-  //               message:
-  //               'To proceed, please complete the registration process first');
-  //           // Once signed in return the UserCredential
-  //
-  //         }
-  //       }
-  //
-  //     }
-  //
-  //
-  //
-  //
-  //   } on FirebaseAuthException catch (e) {
-  //     throw AppFirebaseAuthException(e.code).message;
-  //   } on FirebaseException catch (e) {
-  //     throw AppFirebaseException(e.code).message;
-  //   } on FormatException catch (_) {
-  //     throw const FormatExceptionHandler();
-  //   } on PlatformException catch (e) {
-  //     throw PlatformExceptionHandler(e.code).message;
-  //   } catch (e) {
-  //     throw 'An unknown error occurred: $e';
-  //   }
-  // }
-
-  // Future<UserCredential?> signInWIthGoogle() async {
-  //   try {
-  //     // Trigger the Google sign-in process
-  //     final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
-  //
-  //     if (googleUser == null) {
-  //       // The user canceled the sign-in
-  //       CM.showSnackBar(message: "Please register first to proceed");
-  //       return null;
-  //     }
-  //
-  //     // Obtain the auth details from the request
-  //     final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
-  //
-  //     // Create a new credential
-  //     final OAuthCredential credential = GoogleAuthProvider.credential(
-  //       accessToken: googleAuth.accessToken,
-  //       idToken: googleAuth.idToken,
-  //     );
-  //
-  //     // Sign in the user with the credential
-  //     final UserCredential userCredential = await _auth.signInWithCredential(credential);
-  //     final User? user = userCredential.user;
-  //
-  //     if (user != null) {
-  //       // Check if the user exists in Firestore
-  //       final userDoc = await _db.collection("Users").doc(user.uid).get();
-  //
-  //       if (userDoc.exists) {
-  //         // User exists, proceed with login
-  //         CM.showSnackBar(message: 'Successfully Logged In');
-  //         Get.offAllNamed(AppRoutes.navigationMenu);
-  //         return userCredential;
-  //       } else {
-  //         // User does not exist, sign out and prompt registration
-  //         await _auth.signOut();
-  //         await GoogleSignIn().signOut();
-  //
-  //         CM.showSnackBar(
-  //           message: 'To proceed, please complete the registration process first',
-  //         );
-  //       }
-  //     }else{
-  //       await _auth.signOut();
-  //       await GoogleSignIn().signOut();
-  //     }
-  //   } on FirebaseAuthException catch (e) {
-  //     throw AppFirebaseAuthException(e.code).message;
-  //   } on FirebaseException catch (e) {
-  //     throw AppFirebaseException(e.code).message;
-  //   } on FormatException catch (_) {
-  //     throw const FormatExceptionHandler();
-  //   } on PlatformException catch (e) {
-  //     throw PlatformExceptionHandler(e.code).message;
-  //   } catch (e) {
-  //     throw 'An unknown error occurred: $e';
-  //   }
-  //   return null;
-  // }
   Future<UserCredential?> signInWIthGoogle(GoRouter router) async {
     try {
       // Trigger the Google sign-in process
@@ -700,6 +414,139 @@ class AuthRepository extends GetxController {
           //   message:
           //   'To proceed, please complete the registration process first',
           // );
+        }
+      }
+    } on FirebaseAuthException catch (e) {
+      // Handle FirebaseAuth-specific exceptions
+      //CM.showSnackBar(message: 'Authentication error: ${e.message}');
+    } on FirebaseException catch (e) {
+      // Handle Firestore-specific exceptions
+     // CM.showSnackBar(message: 'Firestore error: ${e.message}');
+    } catch (e,stackTrace) {
+      // Handle any other generic errors
+      print('google sigin error ${e} and $stackTrace ');
+     // CM.showSnackBar(message: 'An error occurred: $e');
+    }
+
+    // Return null if the login process fails
+    return null;
+  }
+  Future<UserCredential?> signInWIthApple(GoRouter router, BuildContext context) async {
+    try {
+      final privateRelayRegex = RegExp(r".*@privaterelay\.appleid\.com$");
+      print(1);
+      final appleCredential = await SignInWithApple.getAppleIDCredential(
+        scopes: [
+          AppleIDAuthorizationScopes.email,
+          AppleIDAuthorizationScopes.fullName,
+        ],
+      );
+
+      if (appleCredential == null) {
+        // The user canceled the sign-in
+        //RegistrationController.showSnackBar(context, "Accept Privacy Policy & Terms of Use", isError: true);
+        print(2);
+
+        SnackBar(content: Text("Please register first to proceed"),);
+        print(2);
+
+        return null;
+      }
+      print(3);
+
+      // Obtain the auth details from the request
+
+      print(4);
+      // Create a new credential
+      // Create OAuth credential for Firebase
+      final oauthCredential = OAuthProvider("apple.com").credential(
+        idToken: appleCredential.identityToken,
+        accessToken: appleCredential.authorizationCode,
+      );
+      print(5);
+      // Sign in the user with the credential
+      // Sign in to Firebase
+      final userCredential =
+      await FirebaseAuth.instance.signInWithCredential(oauthCredential);
+      print(6);
+      final User? user = userCredential.user;
+
+      print(' --------${user?.email} and ${user?.displayName} , ${user?.phoneNumber}');
+      print(7);
+      if (user != null) {
+        // Fetch the FCM device token
+        String? deviceToken = await FirebaseMessaging.instance.getToken();
+
+        // Check if the user exists in Firestore
+        final userDoc = await _db.collection("Users").doc(user.uid).get();
+        print(8);
+        if (userDoc.exists) {
+          // User exists in Firestore
+          // Check if the device token already exists
+        //  List<dynamic> deviceTokens = userDoc['device_token'] ?? [];
+          bool status = userDoc['status'] ?? true;
+         //  if (status == true) {
+         //    if (deviceToken != null && !deviceTokens.contains(deviceToken)) {
+         //      // Store the new device token if it doesn't exist
+         //      await _db.collection("Users").doc(user.uid).update({
+         //        'device_token': FieldValue.arrayUnion([deviceToken]),
+         //      });
+         //    }
+         //    print(9);
+         //    // Navigate to the home screen only on successful login
+         //    //CM.showSnackBar(message: 'Successfully Logged In');
+         //    AppSnackBar.showSuccess(context, title: 'Successfully Logged In');
+         // //   RegistrationController.showSnackBar(context, "Successfully Logged In", isError: false);
+         //
+         //  //  router.goNamed(RouteConstants.bottomNavigation);
+         //    return userCredential;
+         //  }else{
+         //
+         //    // CM.showSnackBar(
+         //    //     message:
+         //    //     'Your account has been blocked. For support, kindly reach out to the Mostly Event Team.',
+         //    //     duration: Duration(seconds: 4));
+         //
+         //
+         //  }
+             AppSnackBar.showSuccess( context,title: 'Successfully Logged In');
+
+
+          if(privateRelayRegex.hasMatch(userDoc['email'])) {
+            router.goNamed(RouteConstants.editProfileScreen,extra: false);
+          }else{
+            router.goNamed(RouteConstants.bottomNavigation);
+          }
+        } else {
+          final newUser = UserModal(
+            status: true,
+            id: userCredential.user!.uid.toString(),
+            firstName: user.displayName??'',
+            lastName: '',
+            email: user.email??'',
+            phoneNumber: user.phoneNumber??'',
+            dob: '',
+            address: '',
+            createdAt: DateTime.now().toString(),
+            updatedAt: DateTime.now().toString(),
+
+          );
+          await userRepository.saveUserRecord(newUser);
+
+          await _db.collection("Users").doc(newUser.id).set(
+              newUser.toJson());
+          print(5);
+          if(privateRelayRegex.hasMatch(userDoc['email'])) {
+            router.goNamed(RouteConstants.editProfileScreen,extra: false);
+          }else{
+            router.goNamed(RouteConstants.bottomNavigation);
+          }
+          AppSnackBar.showSuccess(context, title: 'Successfully Logged In');
+
+          // User does not exist in Firestore, sign out and prompt registration
+
+
+
         }
       }
     } on FirebaseAuthException catch (e) {

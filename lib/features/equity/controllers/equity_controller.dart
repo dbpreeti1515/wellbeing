@@ -53,7 +53,8 @@ class EquityController extends GetxController {
 // Remove Loader
         isLoading.value = false;
         AppSnackBar.showError(
-            title: "Accept Privacy Policy & Terms of Use", context);
+          context,
+            title: "Accept Privacy Policy & Terms of Use");
 
         return;
       }
@@ -74,7 +75,7 @@ class EquityController extends GetxController {
 
       // clearFormFields();
 // Show Success Message
-      AppSnackBar.showSuccess(title: "Form submitted successfully", context);
+      AppSnackBar.showSuccess(context, title: "Form submitted successfully",);
     } catch (e) {
       print("Error submitting form: $e");
     } finally {
