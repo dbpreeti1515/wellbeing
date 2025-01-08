@@ -1,4 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -12,7 +11,6 @@ class EquityController extends GetxController {
   var isLoading = false.obs;
   final morgageController = MortgageFormController.instance;
   final formKey = GlobalKey<FormState>();
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   // TextEditingController for each field
   final totalPropertiesValueController = TextEditingController();
@@ -26,113 +24,63 @@ class EquityController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    loadEquityData();
     // Initialize controllers or other logic if needed
   }
 
-  void onSubmitted(BuildContext context, String? formid) async {
+
+  void onSubmitted(BuildContext context) async{
     try {
-      // Start Loading
+// Start Loading
       isLoading.value = true;
 
-      // Form Validation
+// Check Internet connectivity
+//       final isConnected = await NetworkManager.instance.isConnected();
+//       if (!isConnected) {
+//         AppSnackBar.showNoInternetSnackbar(context);
+// // Remove Loader
+//         isLoading.value = false;
+//         return;
+//       }
+
+// Form Validation
       if (!formKey.currentState!.validate()) {
-        isLoading.value = false; // Remove Loader
+// Remove Loader
+        isLoading.value = false;
         return;
       }
 
-      // Privacy Policy Check
+// Privacy Policy Check
       if (!isEstimateEnabled.value && !isConsentGiven.value) {
-        isLoading.value = false; // Remove Loader
+// Remove Loader
+        isLoading.value = false;
         AppSnackBar.showError(
           context,
-          title: "Accept Privacy Policy & Terms of Use",
-        );
+            title: "Accept Privacy Policy & Terms of Use");
+
         return;
       }
-
-      // Populate EquityModel with form data
-      EquityModel model = EquityModel();
-      model.FormType = "Equity Form";
+      MortgageModel model = MortgageModel();
       model.propertyValue = int.tryParse(totalPropertiesValueController.text);
-      model.assetValue = int.tryParse(totalOtherAssetsValueController.text);
-      model.currentlyEmployed = employmentStatusController.text == 'Yes';
-      model.creditScore = double.tryParse(creditScoreController.text);
-      model.reportedAnnualHousehold = int.tryParse(annualHouseholdIncomeController.text);
-      model.approximateHomeValue = int.tryParse(homeValueController.text);
-      // model.isRequired = isEstimateEnabled.value;
-
-
-      // Convert model to a map for Firestore
-      final data = model.toJson();
-      data['createdAt'] = DateTime.now(); // Add server timestamp
-
-      // Reference to the Equity collection
-      final equityCollection = _firestore.collection('Equity');
-
-      if (formid != null && formid.isNotEmpty) {
-        // Update existing document if formId is provided
-        await equityCollection.doc(formid).set(data, SetOptions(merge: true));
-        print("${model.FormType} updated successfully. Document ID: $formid");
-      } else {
-        // Create a new document if formId is not provided
-        DocumentReference formRef = await equityCollection.add(data);
-        formid = formRef.id; // Set formid to the newly generated document ID
-        print("${model.FormType} data saved successfully. Document ID: ${formRef.id}");
-      }
-
-      // Clear form fields
-
-
-
-      clearFormFields();
+            model.assetValue = int.tryParse(totalOtherAssetsValueController.text);
+            model.currentlyEmployed =
+                employmentStatusController.text== 'Yes' ? true : false;
+            model.creditScore = double.tryParse(creditScoreController.text);
+            model.reportedAnnualHouseHold =
+            int.tryParse(annualHouseholdIncomeController.text);
+            model.appoximateHomeValue = int.tryParse(homeValueController.text);
+            model.isRequired == 'Yes' ? true : false;
 
 
 
       // await morgageController.saveMortgageData(model);
 
-
-      // Show Success Message
-      AppSnackBar.showSuccess(context, title: "Form submitted successfully");
-
-
-
-
+      // clearFormFields();
+// Show Success Message
+      AppSnackBar.showSuccess(context, title: "Form submitted successfully",);
     } catch (e) {
       print("Error submitting form: $e");
-      AppSnackBar.showError(context, title: "Error submitting form");
     } finally {
-      // Remove Loader
-      isLoading.value = false;
-    }
-  }
-
-  Future<void> loadEquityData() async {
-    try {
-      isLoading.value = true;
-      final doc = await _firestore.collection('Equity').doc().get();
-
-      if (doc.exists) {
-        // Map data to EquityModel
-        EquityModel model = EquityModel.fromJson(doc.data()!);
-
-        // Populate controllers
-        totalPropertiesValueController.text = model.propertyValue?.toString() ?? '';
-        totalOtherAssetsValueController.text = model.assetValue?.toString() ?? '';
-        employmentStatusController.text = model.currentlyEmployed == true ? 'Yes' : 'No';
-        creditScoreController.text = model.creditScore?.toString() ?? '';
-        annualHouseholdIncomeController.text = model.reportedAnnualHousehold?.toString() ?? '';
-        homeValueController.text = model.approximateHomeValue?.toString() ?? '';
-        isEstimateEnabled.value = model.isRequired ?? false;
-
-        print("Equity data loaded successfully.");
-      } else {
-        print("No equity data found");
-      }
-    } catch (e) {
-      print("Error loading equity data: $e");
-      AppSnackBar.showError(Get.context!, title: "Error loading equity data");
-    } finally {
+// Remove Loader
       isLoading.value = false;
     }
   }
@@ -147,18 +95,5 @@ class EquityController extends GetxController {
     annualHouseholdIncomeController.dispose();
     homeValueController.dispose();
     super.onClose();
-  }
-
-  void clearFormFields() {
-    // Equity-related fields
-    totalPropertiesValueController.clear();
-    totalOtherAssetsValueController.clear();
-    employmentStatusController.clear();
-    creditScoreController.clear();
-    annualHouseholdIncomeController.clear();
-    homeValueController.clear();
-    isEstimateEnabled.value = false;
-    isConsentGiven.value = false;
-    print("All form fields and state variables have been cleared.");
   }
 }
