@@ -9,16 +9,13 @@ class EquityController extends GetxController {
   var isEstimateEnabled = false.obs;
   var isConsentGiven = false.obs;
   var isLoading = false.obs;
-  RxString yesorno = ''.obs;
-
   final morgageController = MortgageFormController.instance;
-  // final formKey = GlobalKey<FormState>();
-  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  final formKey = GlobalKey<FormState>();
 
   // TextEditingController for each field
   final totalPropertiesValueController = TextEditingController();
   final totalOtherAssetsValueController = TextEditingController();
-  // final employmentStatusController = TextEditingController();
+  final employmentStatusController = TextEditingController();
   final creditScoreController = TextEditingController();
   final annualHouseholdIncomeController = TextEditingController();
   final homeValueController = TextEditingController();
@@ -29,7 +26,8 @@ class EquityController extends GetxController {
     // Initialize controllers or other logic if needed
   }
 
-  void onSubmitted(BuildContext context) async {
+
+  void onSubmitted(BuildContext context) async{
     try {
 // Start Loading
       isLoading.value = true;
@@ -61,32 +59,23 @@ class EquityController extends GetxController {
         return;
       }
       MortgageModel model = MortgageModel();
-      model.FormType = "Equity Assesment";
       model.propertyValue = int.tryParse(totalPropertiesValueController.text);
-      model.assetValue = int.tryParse(totalOtherAssetsValueController.text);
-      model.currentlyEmployed = yesorno == 'yes' ? true : false;
-      model.creditScore = double.tryParse(creditScoreController.text);
-      model.reportedAnnualHouseHold =
-          int.tryParse(annualHouseholdIncomeController.text);
-      model.appoximateHomeValue = int.tryParse(homeValueController.text);
-      model.isRequired == 'Yes' ? true : false;
-      print([
-        model.propertyValue,
-        model.assetValue,
-        model.currentlyEmployed,
-        model.creditScore,
-        model.reportedAnnualHouseHold
-      ]);
+            model.assetValue = int.tryParse(totalOtherAssetsValueController.text);
+            model.currentlyEmployed =
+                employmentStatusController.text== 'Yes' ? true : false;
+            model.creditScore = double.tryParse(creditScoreController.text);
+            model.reportedAnnualHouseHold =
+            int.tryParse(annualHouseholdIncomeController.text);
+            model.appoximateHomeValue = int.tryParse(homeValueController.text);
+            model.isRequired == 'Yes' ? true : false;
 
 
-      // await morgageController.saveMortgageData(model,formid);
+
+       await morgageController.saveMortgageData(model);
 
       // clearFormFields();
 // Show Success Message
-//       AppSnackBar.showSuccess(title: "Form submitted successfully",);
-
-
-
+      AppSnackBar.showSuccess(context, title: "Form submitted successfully",);
     } catch (e) {
       print("Error submitting form: $e");
     } finally {
@@ -100,7 +89,7 @@ class EquityController extends GetxController {
     // Dispose of controllers to prevent memory leaks
     totalPropertiesValueController.dispose();
     totalOtherAssetsValueController.dispose();
-    // employmentStatusController.dispose();
+    employmentStatusController.dispose();
     creditScoreController.dispose();
     annualHouseholdIncomeController.dispose();
     homeValueController.dispose();
