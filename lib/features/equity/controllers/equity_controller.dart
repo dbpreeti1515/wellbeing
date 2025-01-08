@@ -19,6 +19,7 @@ class EquityController extends GetxController {
   final creditScoreController = TextEditingController();
   final annualHouseholdIncomeController = TextEditingController();
   final homeValueController = TextEditingController();
+  RxString yesorno = ''.obs;
 
   @override
   void onInit() {
@@ -71,7 +72,7 @@ class EquityController extends GetxController {
 
 
 
-       await morgageController.saveMortgageData(model);
+      // await morgageController.saveMortgageData(model);
 
       // clearFormFields();
 // Show Success Message
