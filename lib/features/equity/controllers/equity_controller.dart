@@ -55,7 +55,8 @@ class EquityController extends GetxController {
 // Remove Loader
         isLoading.value = false;
         AppSnackBar.showError(
-            title: "Accept Privacy Policy & Terms of Use", context);
+          context,
+            title: "Accept Privacy Policy & Terms of Use");
 
         return;
       }
@@ -77,11 +78,15 @@ class EquityController extends GetxController {
         model.reportedAnnualHouseHold
       ]);
 
+
       // await morgageController.saveMortgageData(model,formid);
 
       // clearFormFields();
 // Show Success Message
 //       AppSnackBar.showSuccess(title: "Form submitted successfully",);
+
+
+
     } catch (e) {
       print("Error submitting form: $e");
     } finally {

@@ -1,15 +1,17 @@
+import 'package:financial_wellbeing/core/components/snackbar/app_snackbar.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/routes/route_constant.dart';
+import '../../../data/repositories/auth/auth_repository.dart';
 
 class ForgetPasswordController extends GetxController {
   TextEditingController emailController = TextEditingController();
   final formKey = GlobalKey<FormState>();
 
   RxBool isLoading = false.obs;
-  void clickOnSubmit(BuildContext context) async {
+  void clickOnSubmit(GoRouter goRouter,BuildContext context) async {
     try {
       isLoading.value = true;
 
@@ -33,15 +35,19 @@ class ForgetPasswordController extends GetxController {
       }
 
       // Signin user using Email & Password Authenticaton
-      // await AuthRepository.instance.sendPasswordResetEmail(
-      //   emailController.text.trim(),
-      // );
+      await AuthRepository.instance.sendPasswordResetEmail(
+        emailController.text.trim(),
+      );
 
       // Remove Loader
       isLoading.value = false;
 
-      context.pushReplacementNamed(RouteConstants.resetPassword,
-          extra: emailController.text);
+
+
+
+      AppSnackBar.showSuccess(context, title: 'Password reset link has been sent to your email address');
+      emailController.clear();
+      goRouter.goNamed(RouteConstants.signinScreen);
 
       // CM.showSnackBar(
       //   context: context,

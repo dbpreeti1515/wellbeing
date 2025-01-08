@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../main.dart';
 import '../../constant/app_colors.dart';
 
 class AppSnackBar {
@@ -56,51 +57,84 @@ class AppSnackBar {
     );
   }
 
-  static void showNoInternetSnackbar(BuildContext context) {
-    final snackBar = SnackBar(
-      content: Text(
-        'No Internet Connection',
-        style: TextStyle(color: Colors.white),
-      ),
-      backgroundColor: Colors.red,
-      duration: Duration(seconds: 3),
-      action: SnackBarAction(
-        label: 'Retry',
-        textColor: Colors.yellow,
-        onPressed: () {
-          // Add your retry logic here
-          ScaffoldMessenger.of(context).hideCurrentSnackBar();
-        },
-      ),
-    );
 
-    ScaffoldMessenger.of(context).showSnackBar(snackBar);
-  }
+
+
   static void showError(BuildContext context, {required title, message = ''}) {
 
+
     final snackBar = SnackBar(
       content: Text(
-        message,
+        title,
         style: TextStyle(color: Colors.white),
       ),
-      backgroundColor: AppColor.errorColor,
+      backgroundColor: AppColor.grey,
+      duration: Duration(seconds: 4),
+    );
+    ScaffoldMessenger.of(context).showSnackBar(snackBar);
+  }
 
 
-      duration: Duration(seconds: 3),
+
+
+  static void show({
+    required BuildContext context,
+    required String title,
+    String message = '',
+  }) {
+    if (context.mounted) {
+    final snackBar = SnackBar(
+      content: Row(
+        children: [
+          Icon(
+            Icons.check, // Make sure to import Iconsax from the relevant package
+            color: AppColor.white,
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                if (message.isNotEmpty)
+                  Text(
+                    message,
+                    style: const TextStyle(color: Colors.white),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+      backgroundColor: Colors.green,
+      duration: const Duration(seconds: 3),
+      behavior: SnackBarBehavior.floating,
+      margin: const EdgeInsets.all(20),
+    );
+
+    ScaffoldMessenger.of(context).showSnackBar(snackBar);
+    }
+  }
+
+  static void showSuccess(BuildContext context, {required title,}) {
+    final snackBar = SnackBar(
+      content: Text(
+        title,
+        style: TextStyle(color: Colors.white),
+      ),
+      backgroundColor: AppColor.grey,
+      duration: Duration(seconds: 4),
     );
     ScaffoldMessenger.of(context).showSnackBar(snackBar);
 
   }
 
-  static void showSuccess(BuildContext context, {required title, message = ''}) {
-    final snackBar = SnackBar(
-      content: Text(
-        message,
-        style: TextStyle(color: Colors.white),
-      ),
-      backgroundColor: AppColor.successColor,
-      duration: Duration(seconds: 3),
-    );
-    ScaffoldMessenger.of(context).showSnackBar(snackBar);
-  }
 }
+

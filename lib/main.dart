@@ -15,6 +15,7 @@ import 'theme/theme_helper.dart';
 
 import 'dart:io';
 
+final GlobalKey<ScaffoldMessengerState> scaffoldMessengerKey = GlobalKey<ScaffoldMessengerState>();
 
 void main() async {
 
@@ -100,6 +101,8 @@ void main() async {
   Get.lazyPut(() => MortgageFormController());
 
   getAPNSToken();
+
+  scaffoldMessengerKey: scaffoldMessengerKey;
   runApp(const MyApp());
 }
 

@@ -2,6 +2,7 @@ import 'package:financial_wellbeing/core/routes/route_constant.dart';
 import 'package:financial_wellbeing/features/equity/views/equity_screen.dart';
 import 'package:financial_wellbeing/features/equity_details/views/equity_details_screen.dart';
 import 'package:financial_wellbeing/features/financial_education/controllers/financial_education_screen.dart';
+import 'package:financial_wellbeing/features/forget_password/view/forget_password_screen.dart';
 import 'package:financial_wellbeing/features/mortgage_assesstment/views/mortgage_assessment_screen.dart';
 import 'package:financial_wellbeing/features/mortgage_details/controllers/mortgage_details_controller.dart';
 import 'package:financial_wellbeing/features/mortgage_details/views/screen/mortgage_details_screen.dart';
@@ -104,6 +105,11 @@ class AppRouter {
       builder: (context, state) => const AuthenticateScreen(),
     ),
     GoRoute(
+      name: RouteConstants.forgetPassword,
+      path: AppRoutes.forgetPassword,
+      builder: (context, state) =>  ForgetPasswordScreen(),
+    ),
+    GoRoute(
       name: RouteConstants.homescreen,
       path: AppRoutes.homescreen,
       builder: (context, state) => Homescreen(),
@@ -187,7 +193,10 @@ class AppRouter {
     GoRoute(
       path: AppRoutes.editProfileScreen,
       name: RouteConstants.editProfileScreen,
-      builder: (context, state) => EditProfileScreen(),
+      builder: (context, state){
+        final bool? isEmailExits = state.extra as bool?;
+        return EditProfileScreen(isEmailExist: isEmailExits??false,);
+      },
     ),
     GoRoute(
       path: AppRoutes.historyScreen,

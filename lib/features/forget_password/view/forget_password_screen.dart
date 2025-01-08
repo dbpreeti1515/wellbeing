@@ -1,5 +1,7 @@
+import 'package:financial_wellbeing/features/sign_up/views/widgets/textfeild.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/common/common_widget.dart';
 import '../../../core/components/appbar/inner_app_bar.dart';
@@ -19,6 +21,7 @@ class ForgetPasswordScreen extends GetView<ForgetPasswordController> {
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
+    final goRouter = GoRouter.of(context);
     return Obx(() {
       return Scaffold(
           backgroundColor: theme.colorScheme.surface,
@@ -56,76 +59,37 @@ class ForgetPasswordScreen extends GetView<ForgetPasswordController> {
                       SizedBox(
                         height: height * 0.1,
                       ),
-                      CW.commonTextField(
+                      CustomeTextFeild(
                         controller: controller.emailController,
-                        lableText: 'Email Address',
-                        onTap: () {
-                          //controller.togglePasswordFieldVisibility();
-                        },
-                        prefixIcon: const Padding(
-                          padding:
-                              EdgeInsets.all(12.0), // Adjust padding if needed
-                          // child: SvgPicture.asset(
-                          //   AppSvg.email,
-                          //   color: AppColor.black,
-                          //   height: 20,
-                          //   width: 20,
-                          // ),
-                        ),
-                        lableStyle: theme.textTheme.titleMedium?.copyWith(
-                          color: Colors.black,
-                          fontSize: width * 0.046,
-                          fontWeight: FontWeight.w400,
-                        ),
-                        hintStyle: theme.textTheme.titleMedium?.copyWith(
-                          color: Colors.black,
-                          fontSize: width * 0.046,
-                          fontWeight: FontWeight.w400,
-                        ),
-
-                        onChanged: (value) {
-                          // controller.email.value = value;
-                          // controller.isPasswordVisible.value = true;
-                        },
-
-                        wantBorder: true,
-
-                        hintText: 'Email Address',
-
-                        // filled: true,
-                        fillColor: Colors.white,
-                        style: theme.textTheme.bodyMedium
-                            ?.copyWith(fontSize: width * 0.036),
-                        borderRadius: 10,
-                        validator: (value) =>
-                            Validator.isEmailValid(value: value),
-                        //   border: OutlineInputBorder(
-                        //     borderRadius: BorderRadius.circular(8.0),
-                        //     borderSide: BorderSide.none,
-                        //
-                        // ),
+                        label: 'Email',
+                        hintText: 'Enter your Email Address',
+                        onChanged: (value) => () {},
+                        validator: (value) => Validator.isEmailValid(value: value),
                       ),
+
                       SizedBox(
                         height: height * 0.03,
                       ),
                       controller.isLoading.value
-                          ? const Center(
-                              child: CircularProgressIndicator(),
+                          ? Center(
+                              child: CircularProgressIndicator(color: AppColor.white,),
                             )
-                          : CW.commonElevatedButton(
-                              width: width,
-                              height: height * 0.05,
-                              onPressed: () {
-                                controller.clickOnSubmit(context);
-                              },
-                              child: Text(
-                                AppText.resetPassword,
-                                style: theme.textTheme.titleMedium?.copyWith(
-                                  color: Colors.white,
-                                  fontSize: width * 0.046,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              )),
+                          :   CW.commonElevatedButton(
+                          onPressed: () {
+                            controller.clickOnSubmit(goRouter,context);
+                           // controller.clickOnSignIn(goRouter);
+                          },
+                          height: height * 0.065,
+                          width: width,
+                          child: Text(
+                            'Sign In',
+                            style: theme.textTheme.bodyLarge?.copyWith(
+                              color: theme.primaryColor,
+                              fontWeight: FontWeight.w600,
+                              fontSize: width * 0.046,
+                            ),
+                          ))
+
                     ],
                   ),
                 )

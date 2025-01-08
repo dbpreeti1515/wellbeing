@@ -174,7 +174,9 @@ class MortgageFormController extends GetxController {
 // Remove Loader
         isLoading.value = false;
         AppSnackBar.showError(
-            title: "Accept Privacy Policy & Terms of Use", context);
+          context,
+             title:
+             "Accept Privacy Policy & Terms of Use",);
 
         return;
       }
@@ -258,6 +260,7 @@ class MortgageFormController extends GetxController {
         }
       }
 
+
       await saveMortgageData(model,formid);
 
       // clearFormFields();
@@ -266,6 +269,7 @@ class MortgageFormController extends GetxController {
 //           title: 'Form Submitted',
 //           message: 'Your mortgage form has been successfully submitted!'
 //       );
+
     } catch (e) {
       print("Error submitting form: $e");
     } finally {
@@ -277,7 +281,9 @@ class MortgageFormController extends GetxController {
 
 
 
+
   Future<void> saveMortgageData(MortgageModel model, String? formid) async {
+
     try {
       isLoading.value = true;
 
@@ -312,10 +318,13 @@ class MortgageFormController extends GetxController {
         });
         print("Form reference added to user's main document.");
 
+
         // Optional: Show success message if needed
         // AppSnackBar.showSuccess(
         //   message: 'Your mortgage form has been successfully submitted!',
         // );
+
+
       } else {
         print("No user is logged in. Cannot update user data with form reference.");
       }

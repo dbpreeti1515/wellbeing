@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:financial_wellbeing/core/components/text/heading_text.dart';
 import 'package:financial_wellbeing/core/routes/route_constant.dart';
 import 'package:financial_wellbeing/features/mortgage_form/controllers/mortgage_form_controller.dart';
+import 'package:financial_wellbeing/features/mortgage_form/views/widgets/orText.dart';
 import 'package:financial_wellbeing/features/sign_up/views/widgets/textfeild.dart';
 import 'package:financial_wellbeing/features/upload_document/views/upload_document_screen.dart';
 import 'package:flutter/material.dart';
