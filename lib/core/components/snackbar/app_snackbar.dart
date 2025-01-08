@@ -56,6 +56,26 @@ class AppSnackBar {
     );
   }
 
+  static void showNoInternetSnackbar(BuildContext context) {
+    final snackBar = SnackBar(
+      content: Text(
+        'No Internet Connection',
+        style: TextStyle(color: Colors.white),
+      ),
+      backgroundColor: Colors.red,
+      duration: Duration(seconds: 3),
+      action: SnackBarAction(
+        label: 'Retry',
+        textColor: Colors.yellow,
+        onPressed: () {
+          // Add your retry logic here
+          ScaffoldMessenger.of(context).hideCurrentSnackBar();
+        },
+      ),
+    );
+
+    ScaffoldMessenger.of(context).showSnackBar(snackBar);
+  }
   static void showError(BuildContext context, {required title, message = ''}) {
 
     final snackBar = SnackBar(
@@ -71,21 +91,16 @@ class AppSnackBar {
     ScaffoldMessenger.of(context).showSnackBar(snackBar);
 
   }
-  static void showSuccess({required title, message = ''}) {
-    Get.snackbar(
-      title,
-      message,
-      isDismissible: true,
-      shouldIconPulse: true,
-      colorText: Colors.white,
-      backgroundColor: Colors.green,
-      snackPosition: SnackPosition.BOTTOM,
-      duration: const Duration(seconds: 3),
-      margin: const EdgeInsets.all(20),
-      icon: Icon(
-        Icons.done,
-        color: AppColor.white,
+
+  static void showSuccess(BuildContext context, {required title, message = ''}) {
+    final snackBar = SnackBar(
+      content: Text(
+        message,
+        style: TextStyle(color: Colors.white),
       ),
+      backgroundColor: AppColor.successColor,
+      duration: Duration(seconds: 3),
     );
+    ScaffoldMessenger.of(context).showSnackBar(snackBar);
   }
 }

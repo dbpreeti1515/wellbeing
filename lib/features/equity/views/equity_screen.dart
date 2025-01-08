@@ -6,8 +6,11 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/common/common_widget.dart';
 import '../../../core/components/appbar/inner_app_bar.dart';
+import '../../../core/components/dropdown/customDropdown.dart';
 import '../../../core/components/text/heading_text.dart';
+import '../../../core/constant/app_list.dart';
 import '../../../core/routes/route_constant.dart';
+import '../../../core/validator/validator.dart';
 import '../../../theme/theme_helper.dart';
 import '../../sign_up/views/widgets/textfeild.dart';
 
@@ -45,18 +48,22 @@ class EquityScreen extends StatelessWidget {
                 label: "Total Value of all Properties Owned",
                 hintText: "Enter total value of all properties owned",
                 controller: controller.totalPropertiesValueController,
+                keyboardType: TextInputType.number,
+                validator: (value) => Validator.isValid(value: value,title: "Total Value of all Properties Owned"),
               ),
               SizedBox(height: height * 0.025),
               CustomeTextFeild(
                 label: "Total Value of Other Assets",
                 hintText: "Enter the total value of other assets",
                 controller: controller.totalOtherAssetsValueController,
+                keyboardType: TextInputType.number,
+                validator: (value) => Validator.isValid(value: value, title: 'Total Value of Other Assets'),
               ),
               SizedBox(height: height * 0.025),
-              CustomeTextFeild(
-                label: "Are You Currently Employed?",
-                hintText: "Select",
-                controller: controller.employmentStatusController,
+              CustomDropDown(
+                label: "Are you Currently Employed",
+                options: AppList.yesNo,
+                selected: controller.yesorno,
               ),
               SizedBox(height: height * 0.025),
               CustomeTextFeild(
@@ -64,6 +71,8 @@ class EquityScreen extends StatelessWidget {
                 hintText: "Enter credit score",
                 keyboardType: TextInputType.number,
                 controller: controller.creditScoreController,
+                validator: (value) => Validator.isValid(value: value, title: 'Credit Score'),
+
               ),
               SizedBox(height: height * 0.025),
               CustomeTextFeild(
@@ -71,13 +80,18 @@ class EquityScreen extends StatelessWidget {
                 hintText: "Enter Reported Annual Household Income",
                 keyboardType: TextInputType.number,
                 controller: controller.annualHouseholdIncomeController,
+                validator: (value) => Validator.isValid(value: value, title: 'Reported Annual Household Income'),
+
               ),
               SizedBox(height: height * 0.025),
               CustomeTextFeild(
                 label: "Approximate Value Of Your Home",
                 hintText: "Enter Reported Approximate Home Value",
-                keyboardType: TextInputType.number,
+                keyboardType: TextInputType.phone,
                 controller: controller.homeValueController,
+                validator: (value) => Validator.isValid(value: value, title: 'Approximate Value Of Your Home'),
+
+
               ),
               SizedBox(height: height * 0.025),
               Row(
@@ -146,7 +160,8 @@ class EquityScreen extends StatelessWidget {
                         ),
                       ),
                       onPressed: () {
-                        context.pushNamed(RouteConstants.equityDetailsScreen);
+                        controller.onSubmitted(context);
+                        // context.pushNamed(RouteConstants.equityDetailsScreen);
                       },
                     )),
               SizedBox(height: height * 0.05),

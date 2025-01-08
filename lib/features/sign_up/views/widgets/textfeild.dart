@@ -8,22 +8,25 @@ import '../../../../theme/theme_helper.dart';
 class CustomeTextFeild extends StatelessWidget {
   CustomeTextFeild(
       {super.key,
-      required this.label,
-      required this.hintText,
-      this.suffixIcon,
-      this.focusNode,
-      this.inputFormatters,
-      this.onChanged,
-      this.keyboardType,
-      this.maxLines,
-      this.obscureText,
-      this.validator,
-      this.controller,
-      this.readOnly,
-      this.textInputAction,
-      this.onFieldSubmitted,
-      this.onTap});
+        required this.label,
+        required this.hintText,
+        this.suffixIcon,
+        this.focusNode,
+        this.inputFormatters,
+        this.onChanged,
+        this.keyboardType,
+        this.maxLines,
+        this.obscureText,
+        this.validator,
+        this.controller,
+        this.readOnly,
+        this.textInputAction,
+        this.onFieldSubmitted,
+        this.onTap,
+        this.initialValue}); // Add initialValue parameter
+
   final String label, hintText;
+  final String? initialValue; // Optional initial value
   Widget? suffixIcon;
   FormFieldValidator<String>? validator;
   bool? obscureText;
@@ -42,6 +45,10 @@ class CustomeTextFeild extends StatelessWidget {
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
+
+    // If controller is not passed, initialize it with the initial value
+    final TextEditingController effectiveController = controller ?? TextEditingController(text: initialValue);
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -60,10 +67,9 @@ class CustomeTextFeild extends StatelessWidget {
             maxLines: maxLines,
             obscureText: obscureText,
             readOnly: readOnly ?? false,
-            controller: controller,
+            controller: effectiveController, // Use effective controller
             suffixIcon: suffixIcon,
-            style:
-                theme.textTheme.bodyMedium?.copyWith(fontSize: width * 0.036),
+            style: theme.textTheme.bodyMedium?.copyWith(fontSize: width * 0.036),
             hintText: hintText,
             hintStyle: theme.textTheme.bodyMedium
                 ?.copyWith(fontSize: width * 0.036, color: AppColor.darkGrey),

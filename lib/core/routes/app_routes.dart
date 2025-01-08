@@ -128,9 +128,11 @@ class AppRouter {
       name: RouteConstants.mortgageFormScreen,
       path: AppRoutes.mortgageFormScreen,
       builder: (context, state) {
-        final String? currentForm = state.extra as String?;
+        final List<dynamic> extra = state.extra as List<dynamic>;
+        final String currentForm = extra[0] as String? ?? '';  // First item
+        final String formid = extra[1] as String? ?? '';  // Second item
 
-        return MortgageFormScreen(CurrentForm: currentForm??'',);
+        return MortgageFormScreen(CurrentForm: currentForm??'',formid: formid??"",);
       },
     ),
     GoRoute(
@@ -162,12 +164,18 @@ class AppRouter {
             index: index,
           );
         }),
-
     GoRoute(
       name: RouteConstants.myProductDetailsScreen,
       path: AppRoutes.myProductDetailsScreen,
-      builder: (context, state) => MyProductDetailsScreen(),
+      builder: (context, state) {
+        // Safely extract the productId from the state.extra
+        final String? productId = state.extra as String?;
+
+        // Pass it to the screen with proper null handling
+        return MyProductDetailsScreen(productId: productId);
+      },
     ),
+
 
     GoRoute(
       name: RouteConstants.equityDetailsScreen,

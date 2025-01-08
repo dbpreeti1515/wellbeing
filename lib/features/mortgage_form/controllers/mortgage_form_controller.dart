@@ -148,7 +148,7 @@ class MortgageFormController extends GetxController {
     print("clear");
   }
 
-  void submitForm(String formType, BuildContext context) async {
+  void submitForm(String formType, BuildContext context,formid) async {
     try {
 // Start Loading
       isLoading.value = true;
@@ -258,14 +258,14 @@ class MortgageFormController extends GetxController {
         }
       }
 
-      await saveMortgageData(model);
+      await saveMortgageData(model,formid);
 
       // clearFormFields();
 // Show Success Message
-      AppSnackBar.showSuccess(
-          title: 'Form Submitted',
-          message: 'Your mortgage form has been successfully submitted!'
-      );
+//       AppSnackBar.showSuccess(
+//           title: 'Form Submitted',
+//           message: 'Your mortgage form has been successfully submitted!'
+//       );
     } catch (e) {
       print("Error submitting form: $e");
     } finally {
@@ -277,17 +277,26 @@ class MortgageFormController extends GetxController {
 
 
 
-  Future<void> saveMortgageData(MortgageModel model) async {
+  Future<void> saveMortgageData(MortgageModel model, String? formid) async {
     try {
       isLoading.value = true;
 
       // Convert model to JSON and add timestamp
       Map<String, dynamic> data = model.toJson();
-      data['createdAt'] = FieldValue.serverTimestamp(); // Add server timestamp
+      data['createdAt'] = DateTime.now(); // Add server timestamp
 
-      // Save the form data to the "Assessments" collection
-      DocumentReference formRef = await _firestore.collection('Assessments').add(data);
-      print("Mortgage data saved successfully. Document ID: ${formRef.id}");
+      DocumentReference formRef;
+
+      if (formid != null && formid.isNotEmpty) {
+        // If formid is provided, update the existing document
+        await _firestore.collection('Assessments').doc(formid).update(data);
+        formRef = _firestore.collection('Assessments').doc(formid); // Use the provided formid to get the reference
+        print("Mortgage data updated successfully. Document ID: $formid");
+      } else {
+        // If formid is null or empty, create a new document
+        formRef = await _firestore.collection('Assessments').add(data);
+        print("Mortgage data saved successfully. Document ID: ${formRef.id}");
+      }
 
       // Get the current user's UID
       final user = FirebaseAuth.instance.currentUser;
@@ -297,22 +306,24 @@ class MortgageFormController extends GetxController {
           'forms': FieldValue.arrayUnion([
             {
               'formId': formRef.id,
-              'createdAt': FieldValue.serverTimestamp(), // Add timestamp here too
+              'createdAt': DateTime.now(), // Add timestamp here too
             }
           ]),
         });
         print("Form reference added to user's main document.");
-        AppSnackBar.showSuccess(
-          title: 'Form Submitted',
-          message: 'Your mortgage form has been successfully submitted!',
-        );
-        isLoading.value = false;
+
+        // Optional: Show success message if needed
+        // AppSnackBar.showSuccess(
+        //   message: 'Your mortgage form has been successfully submitted!',
+        // );
       } else {
         print("No user is logged in. Cannot update user data with form reference.");
       }
+
     } catch (e) {
       print("Error saving mortgage data: $e");
-      isLoading.value = false; // Ensure loading state is reset
+    } finally {
+      isLoading.value = false; // Ensure loading state is reset after operation
     }
   }
 

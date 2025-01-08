@@ -65,25 +65,6 @@ class UserRepository extends GetxController {
     }
   }
 
-  // // Function to update store data in Firestore.
-  // Future<void> updateUserDetails(UserModal updatedUser) async {
-  //   try {
-  //     await _db
-  //         .collection("Users")
-  //         .doc(updatedUser.userData!.userId)
-  //         .update(updatedUser.toJson());
-  //   } on FirebaseException catch (e) {
-  //     throw AppFirebaseException(e.code).message;
-  //   } on FormatException catch (_) {
-  //     throw const FormatExceptionHandler();
-  //   } on PlatformException catch (e) {
-  //     throw PlatformExceptionHandler(e.code).message;
-  //   } catch (e) {
-  //     print(e);
-  //     throw 'Something wen wrong. Please try again';
-  //   }
-  // }
-
   // Update any field in specific Store Collections
   Future<void> updateSingleField(Map<String, dynamic> json) async {
     try {

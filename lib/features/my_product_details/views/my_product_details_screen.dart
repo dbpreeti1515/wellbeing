@@ -1,181 +1,207 @@
-import 'package:financial_wellbeing/core/components/appbar/filter_appbar.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:financial_wellbeing/core/components/appbar/inner_app_bar.dart';
 import 'package:financial_wellbeing/core/routes/route_constant.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import '../../../core/common/common_widget.dart';
-import '../../../core/components/appbar/inner_app_bar.dart';
-import '../../../core/components/dialog/bottomsheets.dart';
 import '../../../core/components/divider/common_divider.dart';
 import '../../../core/components/text/heading_text.dart';
 import '../../../core/constant/app_colors.dart';
-import '../../../core/constant/app_list.dart';
 import '../../../theme/theme_helper.dart';
 import '../../mortgage_details/views/widgets/details_row.dart';
-import '../../product_details/views/widgets/benifit_widget.dart';
-class MyProductDetailsScreen extends StatelessWidget {
-  const MyProductDetailsScreen({super.key});
+import '../../product/controllers/product_controller.dart';
 
+class MyProductDetailsScreen extends StatefulWidget {
+  final String? productId;
 
+  const MyProductDetailsScreen({super.key, this.productId});
 
+  @override
+  _MyProductDetailsScreenState createState() => _MyProductDetailsScreenState();
+}
+
+class _MyProductDetailsScreenState extends State<MyProductDetailsScreen> {
+  late Future<Product> productFuture;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (widget.productId != null) {
+      productFuture = fetchProductDetails(widget.productId!);
+    }
+  }
+
+  // Fetch product details method
+  Future<Product> fetchProductDetails(String id) async {
+    try {
+      final productDoc = await FirebaseFirestore.instance
+          .collection('Assessments')
+          .doc(id)
+          .get();
+
+      if (productDoc.exists) {
+        final productData = productDoc.data();
+        return Product(
+          id: id,
+          name: productData?['name'] ?? 'Unknown',
+          approximateFees: _convertToDouble(productData?['ApproximateFees']),
+          formType: productData?['FormType'],
+          institution: productData?['Institution'],
+          annualFees: _convertToDouble(productData?['annualFees']),
+          appoximateHomeValue: _convertToDouble(productData?['appoximateHomeValue']),
+          assetValue: productData?['assetValue'],
+          createdAt: (productData?['createdAt'] as Timestamp?)?.toDate(),
+          creditLimit: productData?['creditLimit'],
+          creditScore: productData?['creditScore'],
+          currentlyEmployed: productData?['currentlyEmployed'],
+          insurancePremium: _convertToDouble(productData?['insurancePremium']),
+          interestRate: _convertToDouble(productData?['interestRate']),
+          isFixed: productData?['isFixed'],
+          isOpen: productData?['isOpen'],
+          isRequired: productData?['isRequired'],
+          otherRecord: productData?['otherRecord'],
+          pointEarnedSpent: productData?['pointEarnedSpent'],
+          prestige: productData?['prestige'],
+          programName: productData?['programName'],
+          propertyValue: productData?['propertyValue'],
+          remaingAmortizationPeriod: productData?['remaingAmortizationPeriod'],
+          remainingBalance: _convertToDouble(productData?['remainingBalance']),
+          remainingTerm: productData?['remainingTerm'],
+          reportedAnnualHouseHold: productData?['reportedAnnualHouseHold'],
+          travelPoint: productData?['travelPoint'],
+          renewalDate: (productData?['createdAt'] != null)
+              ? DateFormat('dd MMM yyyy')
+              .format((productData?['createdAt'] as Timestamp).toDate())
+              : 'N/A',
+          renewalStatus: productData?['isOpen'] == true ? 'Open' : 'Closed',
+        );
+      } else {
+        throw 'Product not found';
+      }
+    } catch (e) {
+      throw 'Error fetching product: $e';
+    }
+  }
+
+  // Helper function to handle both int and double values
+  double? _convertToDouble(dynamic value) {
+    if (value is int) {
+      return value.toDouble();
+    } else if (value is double) {
+      return value;
+    }
+    return null;
+  }
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.of(context).size.height;
     final width = MediaQuery.of(context).size.width;
-    final product = AppList.products;
+
     return Scaffold(
-      backgroundColor: theme.primaryColor, // Dark background color
+      backgroundColor: theme.primaryColor,
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(height * 0.06),
-        child: InnerAppBar(),
+        child:  InnerAppBar(),
       ),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: width * 0.05),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(height: height * 0.015),
-            HeadingText(
-              text: 'Current \nProduct Details',
-            ),
-            SizedBox(height: height * 0.025),
-            Container(
-              padding: EdgeInsets.all(width * 0.05),
-              decoration: BoxDecoration(
-                  color: AppColor.secondary,
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: AppColor.borderColor)),
+      body: widget.productId == null
+          ? const Center(child: Text('Product ID not provided.'))
+          : FutureBuilder<Product>(
+        future: productFuture,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(child: CircularProgressIndicator());
+          } else if (snapshot.hasError) {
+            return Center(child: Text('Error: ${snapshot.error}'));
+          } else if (snapshot.hasData) {
+            final product = snapshot.data!;
+
+            // Map to store only non-null fields
+            final Map<String, String?> productDetails = {
+              'Form Type': product.formType,
+              'Name': product.name,
+              'Institution': product.institution,
+              'Approximate Fees': product.approximateFees?.toString(),
+              'Annual Fees': product.annualFees?.toString(),
+              'Approximate Home Value':
+              product.appoximateHomeValue?.toString(),
+              'Credit Limit': product.creditLimit?.toString(),
+              'Credit Score': product.creditScore?.toString(),
+              'Currently Employed':
+              product.currentlyEmployed == true ? 'Yes' : 'No',
+              'Insurance Premium': product.insurancePremium?.toString(),
+              'Interest Rate': product.interestRate?.toString(),
+              'Remaining Balance': product.remainingBalance?.toString(),
+              'Remaining Term': product.remainingTerm,
+              'Remaining Amortization Period':
+              product.remaingAmortizationPeriod,
+              'Renewal Date': product.renewalDate,
+              'Renewal Status': product.renewalStatus,
+            };
+
+            // Filter out null or empty fields
+            final filteredDetails = productDetails.entries
+                .where((entry) =>
+            entry.value != null && entry.value!.isNotEmpty)
+                .toList();
+
+            return SingleChildScrollView(
+              padding: EdgeInsets.symmetric(horizontal: width * 0.05),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Mortgage Assessment \nHome Mortgage',
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                        fontWeight: FontWeight.w600, fontSize: width * 0.041),
+                  SizedBox(height: height * 0.015),
+                  HeadingText(text: '${product.formType} Details'),
+                  SizedBox(height: height * 0.025),
+                  Container(
+                    padding: EdgeInsets.all(width * 0.05),
+                    decoration: BoxDecoration(
+                      color: AppColor.secondary,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: AppColor.borderColor),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: filteredDetails.map((entry) {
+                        return Padding(
+                          padding: EdgeInsets.only(bottom: height * 0.01),
+                          child: DetailsRow(
+                            label: entry.key,
+                            value: entry.value!,
+                            fontWeight: FontWeight.w300,
+                            color: AppColor.white,
+                          ),
+                        );
+                      }).toList(),
+                    ),
                   ),
-                  SizedBox(height: height * 0.01),
-                  DetailsRow(
-                    color: AppColor.white,
-                      label: 'Date Filled:',
-                      value: 'June 15, 2024',
-                  fontWeight: FontWeight.w300,),
-                  SizedBox(height: height * 0.01),
-                  CommonDivider(
-                    color: AppColor.borderColor,
+                  SizedBox(height: height * 0.03),
+                  CW.commonElevatedButton(
+                    height: height * 0.06,
+                    width: width * 0.9,
+                    onPressed: () {
+                      context.pushNamed(RouteConstants.mortgageFormScreen , extra: [product.formType, product.id],);
+                    },
+                    child: Text(
+                      'Edit Details',
+                      style: theme.textTheme.bodyLarge?.copyWith(
+                        fontSize: width * 0.041,
+                        color: AppColor.primary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                   ),
-                  SizedBox(height: height * 0.005),
-                  DetailsRow(
-                      label: 'Loan Institution:',
-                      value: product[0].institution,
-                    fontWeight: FontWeight.w300,
-                    color: Colors.white,
-                  ),
-
-                  DetailsRow(
-                      label: 'Remaining Loan Balance:',
-                      value: product[0].remainingLoanBalance,
-                    fontWeight: FontWeight.w300,
-                    color: Colors.white,
-
-                  ),
-                  DetailsRow(
-                      label: 'Open or Closed:',
-                      value: product[0].openOrClosed,
-                    fontWeight: FontWeight.w300,
-                    color: Colors.white,
-
-                  ),
-                  DetailsRow(
-                      label: 'Remaining  Term:',
-                      value: '20 months',
-                    fontWeight: FontWeight.w300,
-                    color: Colors.white,
-
-                  ),
-                  DetailsRow(
-                      label: 'Fixed or Variable:',
-                      value: product[0].fixedOrVariable,
-                    fontWeight: FontWeight.w300,
-                    color: Colors.white,
-                  ),
-                  DetailsRow(
-                    label: 'Current Interest Rate:',
-                    value: product[0].interestRate,
-                    fontWeight: FontWeight.w300,
-                    color: Colors.white,),
-                  DetailsRow(
-                      label: 'Amortization Period:',
-                      value: product[0].amortizationPeriod,
-                    fontWeight: FontWeight.w300,
-                    color: Colors.white,),
-                  DetailsRow(
-                      label: 'Approximate Fees to Break Mortgage:',
-                      value: product[0].feesToBreakMortgage,
-                    fontWeight: FontWeight.w300,
-                    color: Colors.white,
-                  ),
-
-                  DetailsRow(label: 'Ask the App To Estimate::', value: 'Yes',
-                    fontWeight: FontWeight.w300,
-                    color: Colors.white,),
-                  DetailsRow(
-                      label: 'Consent To Estimate the Value of My Home:',
-                      value: 'Yes',
-                    fontWeight: FontWeight.w300,
-                    color: Colors.white,),
-
-
-                  DetailsRow(
-                      label: 'Credit Score:',
-                      value: '620',
-                    fontWeight: FontWeight.w300,
-                    color: Colors.white,
-                  ),
-
-                  DetailsRow(
-                      label: 'Reported Annual Household Income',
-                      value: '\$60000',
-                    fontWeight: FontWeight.w300,
-                    color: Colors.white,
-                  ),
-                  DetailsRow(
-                      label: 'CMHC Insurance Required:',
-                      value: 'Yes',
-                    fontWeight: FontWeight.w300,
-                    color: Colors.white,
-                  ),  DetailsRow(
-                      label: 'CMHC Insurance Premium:',
-                      value: '5%',
-                    fontWeight: FontWeight.w300,
-                    color: Colors.white,
-                  ),
-
-
+                  SizedBox(height: height * 0.1),
                 ],
               ),
-            ),
-
-            SizedBox(height: height * 0.03),
-
-            CW.commonElevatedButton(
-              height: height * 0.06,
-              width: width * 0.9,
-              onPressed: () {
-              context.pushNamed(RouteConstants.mortgageFormScreen);
-              },
-              child: Text(
-                'Edit Details',
-                style: theme.textTheme.bodyLarge?.copyWith(
-                  fontSize: width * 0.041,
-                  color: AppColor.primary,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-            SizedBox(height: height * 0.1),
-          ],
-        ),
+            );
+          } else {
+            return const Center(
+                child: Text('No product details available.'));
+          }
+        },
       ),
     );
   }

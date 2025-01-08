@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:financial_wellbeing/core/components/text/heading_text.dart';
 import 'package:financial_wellbeing/core/components/text/subheading_text.dart';
 import 'package:flutter/material.dart';
@@ -17,13 +18,39 @@ import '../views/widgets/customMonthYearDropDown.dart';
 import 'mortgage_form_controller.dart';
 
 class MortgageController extends GetxController {
+  String? formid;
+  MortgageController({this.formid});
+  // String FormID = "";
   final controller = MortgageFormController.instance;
-  List<Widget> getFieldsForForm(String formType, BuildContext context) {
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  var isDataFetched = false.obs;  // Track if data has been fetched
+  @override
+  void onInit() {
+    super.onInit();
+
+    // Check if formid is not null before calling the method
+    print(["121212121",formid]);
+    if (formid != null) {
+      // getFormDataById(formid!); // Use the non-null formid by using the '!' operator
+      print("Fetching data for formid: $formid");
+    } else {
+      print("No formid provided");
+    }
+  }
+  @override
+  // void dispose() {
+  //   // TODO: implement dispose
+  //   formid = null;
+  //   super.dispose();
+  // }
+  List<Widget> getFieldsForForm(String formType, BuildContext context,formid) {
+    print(formType);
     final height = MediaQuery.of(context).size.height;
     final width = MediaQuery.of(context).size.width;
     if (formType == 'Loan Assessment' || formType == 'Auto Loan Assessment') {
       return [
         CustomeTextFeild(
+
           controller: controller.mortgageNameController,
           label: "Name of Assessment ",
           hintText: "Enter assessment name(eg My Loan)",

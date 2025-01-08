@@ -10,11 +10,13 @@ class NextButton extends StatelessWidget {
 
 
     required this.CurrentForm,
+    this.formid,
   });
 
 
   final  controller = MortgageFormController.instance;
   final String CurrentForm;
+  final String? formid;
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +35,7 @@ class NextButton extends StatelessWidget {
                 color: theme.primaryColor),
           ),
           onPressed: () {
-            controller.submitForm(CurrentForm,context);
+            controller.submitForm(CurrentForm,context,formid);
             //   context.pushNamed(
             //       RouteConstants.mortgageDetailsScreen);
           },

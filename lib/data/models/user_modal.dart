@@ -1,5 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
+
 class UserModal {
   bool? status;
   String? id;
@@ -11,6 +13,7 @@ class UserModal {
   String? dob;
   String? createdAt;
   String? updatedAt;
+  List<Map<String, dynamic>>? forms; // New optional field for forms
 
   UserModal(
       {this.status,
@@ -22,7 +25,8 @@ class UserModal {
         this.address,
         this.dob,
         this.createdAt,
-        this.updatedAt});
+        this.updatedAt,
+        this.forms});
 
   UserModal.fromJson(Map<String, dynamic> json) {
     status = json['status'];
@@ -35,6 +39,9 @@ class UserModal {
     dob = json['dob'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
+    if (json['forms'] != null) {
+      forms = List<Map<String, dynamic>>.from(json['forms']);
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -49,6 +56,9 @@ class UserModal {
     data['dob'] = dob;
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
+    if (forms != null) {
+      data['forms'] = forms;
+    }
     return data;
   }
 
@@ -63,6 +73,7 @@ class UserModal {
     id: '',
     createdAt: '',
     updatedAt: '',
+    forms: [],
   );
 
   factory UserModal.fromSnapshot(DocumentSnapshot<Map<String, dynamic>> document) {
@@ -80,6 +91,9 @@ class UserModal {
           dob: data['dob'] ?? '',
           createdAt: data['created_at'] ?? '',
           updatedAt: data['updated_at'] ?? '',
+          forms: data['forms'] != null
+              ? List<Map<String, dynamic>>.from(data['forms'])
+              : [],
         );
       }
     } catch (e, stackTrace) {
