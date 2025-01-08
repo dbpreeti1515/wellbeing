@@ -19,6 +19,7 @@ class EquityController extends GetxController {
   final creditScoreController = TextEditingController();
   final annualHouseholdIncomeController = TextEditingController();
   final homeValueController = TextEditingController();
+  RxString yesorno = ''.obs;
 
   @override
   void onInit() {
@@ -27,7 +28,7 @@ class EquityController extends GetxController {
   }
 
 
-  void onSubmitted(BuildContext context) async{
+  void onSubmitted(BuildContext context,formid) async{
     try {
 // Start Loading
       isLoading.value = true;
@@ -59,6 +60,7 @@ class EquityController extends GetxController {
         return;
       }
       MortgageModel model = MortgageModel();
+      model.FormType = "Equity Form";
       model.propertyValue = int.tryParse(totalPropertiesValueController.text);
             model.assetValue = int.tryParse(totalOtherAssetsValueController.text);
             model.currentlyEmployed =
@@ -71,7 +73,7 @@ class EquityController extends GetxController {
 
 
 
-       await morgageController.saveMortgageData(model);
+       await morgageController.saveMortgageData(model,formid);
 
       // clearFormFields();
 // Show Success Message

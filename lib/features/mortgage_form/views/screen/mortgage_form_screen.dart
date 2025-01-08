@@ -51,6 +51,7 @@ class _MortgageFormScreenState extends State<MortgageFormScreen> {
     super.initState();
     if (widget.formid != null) {
       getFormDataById(widget.formid!);
+      controller.formid.value = widget.formid!;
     }
   }
 
@@ -78,17 +79,18 @@ class _MortgageFormScreenState extends State<MortgageFormScreen> {
         controller.selectedPeriodYear.text = formData['remaingAmortizationPeriod']?.split('/').last ?? '1';  // 'remaingAmortizationPeriod' -> selectedPeriodYear
 
         // Loan Assessment & Auto Loan Assessment specific fields
-        if (formData['FormType'] == 'Loan Assessment' || formData['FormType'] == 'Auto Loan Assessment') {
-          controller.isOpenOrClosed = formData['isOpen'] ?? true;  // 'isOpen' -> isOpenOrClosed
-          controller.isFixedVariable.value = formData['isFixed']?.toString() ?? '';  // 'isFixed' -> isFixedVariable
-        }
+        // if (formData['FormType'] == 'Loan Assessment' || formData['FormType'] == 'Auto Loan Assessment') {
+        controller.isOpenOrClosed.value = (formData['isOpen'] == true) ? 'Open' : 'Closed';
+        controller.isFixedVariable.value = (formData['isFixed'] == true) ? 'Fixed' : 'Variable';
+
+        // }
 
         // Mortgage Assessment specific fields
         if (formData['FormType'] == 'Mortgage Assessment') {
           controller.homeValueController.text = formData['appoximateHomeValue']?.toString() ?? '';  // 'appoximateHomeValue' -> homeValueController
           controller.isInsuranceRequired.value = formData['isRequired'] ?? 'No';  // 'isRequired' -> isInsuranceRequired
           controller.insurancePremiumController.text = formData['insurancePremium']?.toString() ?? '';  // 'insurancePremium' -> insurancePremiumController
-          controller.isCurrentlyEmployed.value = formData['currentlyEmployed']?.toString() ?? 'No';  // 'currentlyEmployed' -> isCurrentlyEmployed
+          controller.isCurrentlyEmployed.value = (formData['currentlyEmployed'] == true) ? 'Yes' : 'No';
         }
 
         // Credit Card Assessment specific fields
@@ -113,7 +115,6 @@ class _MortgageFormScreenState extends State<MortgageFormScreen> {
       print('Error fetching form data: $e');
     }
   }
-
   @override
   Widget build(BuildContext context) {
     final mortgageController = Get.put(MortgageController(formid: widget.formid));
@@ -149,7 +150,12 @@ class _MortgageFormScreenState extends State<MortgageFormScreen> {
           backgroundColor: theme.primaryColor,
           appBar: PreferredSize(
             preferredSize: Size.fromHeight(height * 0.08),
-            child: InnerAppBar(),
+            child: InnerAppBar(
+              onTap: (){
+                controller.clearFormFields();
+                GoRouter.of(context).pop();
+              },
+            ),
           ),
           body: SingleChildScrollView(
             padding: EdgeInsets.symmetric(horizontal: width * 0.06),

@@ -11,7 +11,18 @@ import '../../sign_up/views/widgets/textfeild.dart';
 
 class MortgageFormController extends GetxController {
   static MortgageFormController get instance => Get.find();
+  var formid = ''.obs; // Observable for formid
 
+  // void clearFormId() {
+  //   formid.value = ''; // Clear the formid
+  //   print("Form ID cleared");
+  // }
+  // @override
+  // void onClose() {
+  //   clearFormId();
+  //   clearFormFields();// Ensure the formid is cleared on close
+  //   super.onClose();
+  // }
   var isEstimateEnabled = false.obs;
   var isConsentGiven = false.obs;
 // Text controllers for fields
@@ -200,7 +211,7 @@ class MortgageFormController extends GetxController {
         model.approximateFees = int.tryParse(breakFeesController.text);
 
         model.creditScore = double.tryParse(creditScoreController.text);
-        model.annualFees = int.tryParse(annualIncomeController.text);
+        model.reportedAnnualHouseHold = int.tryParse(annualIncomeController.text);
       } else {
         switch (formType) {
           case 'Mortgage Assessment':
@@ -297,11 +308,11 @@ class MortgageFormController extends GetxController {
         // If formid is provided, update the existing document
         await _firestore.collection('Assessments').doc(formid).update(data);
         formRef = _firestore.collection('Assessments').doc(formid); // Use the provided formid to get the reference
-        print("Mortgage data updated successfully. Document ID: $formid");
+        print("${model.FormType} updated successfully. Document ID: $formid");
       } else {
         // If formid is null or empty, create a new document
         formRef = await _firestore.collection('Assessments').add(data);
-        print("Mortgage data saved successfully. Document ID: ${formRef.id}");
+        print("${model.FormType} data saved successfully. Document ID: ${formRef.id}");
       }
 
       // Get the current user's UID
@@ -336,7 +347,64 @@ class MortgageFormController extends GetxController {
     }
   }
 
+  // void clearFormFields() {
+  //   // Mortgage-related fields
+  //   mortgageNameController.clear();
+  //   institutionController.clear();
+  //   remainingBalanceController.clear();
+  //   insurancePremiumController.clear();
+  //   interestRateController.clear();
+  //   breakFeesController.clear();
+  //   creditScoreController.clear();
+  //   annualIncomeController.clear();
+  //   homeValueController.clear();
+  //   selectedTermMonth.clear();
+  //   selectedTermYear.clear();
+  //   selectedPeriodMonth.clear();
+  //   selectedPeriodYear.clear();
+  //
+  //   // Credit-related fields
+  //   programNameController.clear();
+  //   creditLimitController.clear();
+  //   annualFeesController.clear();
+  //   pointSpentController.clear();
+  //   pointEarnedController.clear();
+  //   otherRewardController.clear();
+  //
+  //   // Reset dropdown and observable fields
+  //   isCurrentlyEmployed.value = '';
+  //   isOpenOrClosed.value = '';
+  //   isFixedVariable.value = '';
+  //   isInsuranceRequired.value = '';
+  //   travelPoints.value = '';
+  //   selectedRating.value = 0; // Reset rating to default
+  //   uploadDoc.value = ''; // Clear uploaded document path
+  //
+  //   // Optional: Reset other state variables if needed
+  //   isEstimateEnabled.value = false;
+  //   isConsentGiven.value = false;
+  //   isPopupVisible.value = false;
+  //
+  //   print("All form fields have been cleared.");
+  // }
+  //
+  // @override
+  // void dispose() {
+  //   mortgageNameController.dispose();
+  //   institutionController.dispose();
+  //   remainingBalanceController.dispose();
+  //   insurancePremiumController.dispose();
+  //   interestRateController.dispose();
+  //   breakFeesController.dispose();
+  //   creditScoreController.dispose();
+  //   annualIncomeController.dispose();
+  //   homeValueController.dispose();
+  //
+  //   super.dispose();
+  // }
+// Clear all fields
   void clearFormFields() {
+    // Mortgage-related fields
     mortgageNameController.clear();
     institutionController.clear();
     remainingBalanceController.clear();
@@ -346,10 +414,50 @@ class MortgageFormController extends GetxController {
     creditScoreController.clear();
     annualIncomeController.clear();
     homeValueController.clear();
+    selectedTermMonth.clear();
+    selectedTermYear.clear();
+    selectedPeriodMonth.clear();
+    selectedPeriodYear.clear();
+
+    // Credit-related fields
+    programNameController.clear();
+    creditLimitController.clear();
+    annualFeesController.clear();
+    pointSpentController.clear();
+    pointEarnedController.clear();
+    otherRewardController.clear();
+
+    // Reset observables
+    isCurrentlyEmployed.value = '';
+    isOpenOrClosed.value = '';
+    isFixedVariable.value = '';
+    isInsuranceRequired.value = '';
+    travelPoints.value = '';
+    selectedRating.value = 0; // Reset rating
+    uploadDoc.value = ''; // Clear uploaded document path
+    isEstimateEnabled.value = false;
+    isConsentGiven.value = false;
+    isPopupVisible.value = false;
+
+    print("All form fields and state variables have been cleared.");
+  }
+
+  // Clear form ID
+  void clearFormId() {
+    formid.value = '';
+    print("Form ID cleared.");
+  }
+
+  @override
+  void onClose() {
+    clearFormFields(); // Clear fields
+    clearFormId(); // Clear form ID
+    super.onClose();
   }
 
   @override
   void dispose() {
+    // Dispose text controllers
     mortgageNameController.dispose();
     institutionController.dispose();
     remainingBalanceController.dispose();
@@ -359,6 +467,16 @@ class MortgageFormController extends GetxController {
     creditScoreController.dispose();
     annualIncomeController.dispose();
     homeValueController.dispose();
+    selectedTermMonth.dispose();
+    selectedTermYear.dispose();
+    selectedPeriodMonth.dispose();
+    selectedPeriodYear.dispose();
+    programNameController.dispose();
+    creditLimitController.dispose();
+    annualFeesController.dispose();
+    pointSpentController.dispose();
+    pointEarnedController.dispose();
+    otherRewardController.dispose();
     super.dispose();
   }
 }

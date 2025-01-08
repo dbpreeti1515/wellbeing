@@ -373,7 +373,7 @@ class Homescreen extends StatelessWidget {
                             child: CW.commonElevatedButton(
                                 onPressed: () {
                                   if(controller.currentAssessment.value=='Equity Assessment'){
-                                    context.pushNamed(RouteConstants.equityDetailsScreen);
+                                    context.pushNamed(RouteConstants.equityDetailsScreen,);
                                   }else{
                                     context.pushNamed(
                                         RouteConstants.mortgageFormScreen,extra:[controller.currentAssessment.value,""]);

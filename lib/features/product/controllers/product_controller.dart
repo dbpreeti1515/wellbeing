@@ -129,18 +129,25 @@ class ProductController extends GetxController {
         return;
       }
 
-      // Query Assessments collection for matching form IDs
-      QuerySnapshot<Map<String, dynamic>> snapshot = await _firestore
-          .collection('Assessments')
-          .where(FieldPath.documentId, whereIn: formIds)
-          .get();
+      // Split formIds into chunks of 30
+      List<List<String>> chunks = chunkList(formIds, 30);
 
-      List<MortgageModel> assessments = snapshot.docs
-          .map((doc) => MortgageModel.fromSnapshot(doc))
-          .toList();
+      List<MortgageModel> allAssessments = [];
+
+      for (var chunk in chunks) {
+        // Query Assessments collection for each chunk
+        QuerySnapshot<Map<String, dynamic>> snapshot = await _firestore
+            .collection('Assessments')
+            .where(FieldPath.documentId, whereIn: chunk)
+            .get();
+
+        allAssessments.addAll(
+          snapshot.docs.map((doc) => MortgageModel.fromSnapshot(doc)).toList(),
+        );
+      }
 
       // Map the fetched assessments to Product objects
-      products.value = assessments.map((assessment) {
+      products.value = allAssessments.map((assessment) {
         // Format renewalDate if available
         String formattedDate = 'N/A'; // Default value if renewalDate is null
         if (assessment.renewalDate != null) {
@@ -152,7 +159,7 @@ class ProductController extends GetxController {
           name: assessment.FormType ?? 'Unknown Form',
           renewalDate: formattedDate, // Pass the formatted date string
           renewalStatus: assessment.isOpen == true ? 'Open' : 'Closed',
-          id: assessment.docid??""
+          id: assessment.docid ?? "",
         );
       }).toList();
 
@@ -161,5 +168,17 @@ class ProductController extends GetxController {
       print('Error fetching assessments: $e');
     }
   }
+
+  List<List<String>> chunkList(List<String> list, int chunkSize) {
+    List<List<String>> chunks = [];
+    for (var i = 0; i < list.length; i += chunkSize) {
+      chunks.add(list.sublist(
+        i,
+        i + chunkSize > list.length ? list.length : i + chunkSize,
+      ));
+    }
+    return chunks;
+  }
+
 
 }

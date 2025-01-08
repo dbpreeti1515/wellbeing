@@ -107,7 +107,7 @@ class AppRouter {
     GoRoute(
       name: RouteConstants.forgetPassword,
       path: AppRoutes.forgetPassword,
-      builder: (context, state) =>  ForgetPasswordScreen(),
+      builder: (context, state) => ForgetPasswordScreen(),
     ),
     GoRoute(
       name: RouteConstants.homescreen,
@@ -135,10 +135,13 @@ class AppRouter {
       path: AppRoutes.mortgageFormScreen,
       builder: (context, state) {
         final List<dynamic> extra = state.extra as List<dynamic>;
-        final String currentForm = extra[0] as String? ?? '';  // First item
-        final String formid = extra[1] as String? ?? '';  // Second item
+        final String currentForm = extra[0] as String? ?? ''; // First item
+        final String formid = extra[1] as String? ?? ''; // Second item
 
-        return MortgageFormScreen(CurrentForm: currentForm??'',formid: formid??"",);
+        return MortgageFormScreen(
+          CurrentForm: currentForm ?? '',
+          formid: formid ?? "",
+        );
       },
     ),
     GoRoute(
@@ -151,7 +154,7 @@ class AppRouter {
       name: RouteConstants.mortgageDetailsScreen,
       path: AppRoutes.mortgageDetailsScreen,
       builder: (context, state) {
-       return MortgageDetailsScreen();
+        return MortgageDetailsScreen();
       },
     ),
     GoRoute(
@@ -182,20 +185,27 @@ class AppRouter {
       },
     ),
 
-
     GoRoute(
       name: RouteConstants.equityDetailsScreen,
       path: AppRoutes.equityDetailsScreen,
-      builder: (context, state) => EquityScreen(),
+      builder: (context, state) {
+        // Safely extract the productId from the state.extra
+        final String? formid = state.extra as String?;
+
+        // Pass it to the screen with proper null handling
+        return EquityScreen(formid: formid);
+      },
     ),
 
     //-------------
     GoRoute(
       path: AppRoutes.editProfileScreen,
       name: RouteConstants.editProfileScreen,
-      builder: (context, state){
+      builder: (context, state) {
         final bool? isEmailExits = state.extra as bool?;
-        return EditProfileScreen(isEmailExist: isEmailExits??false,);
+        return EditProfileScreen(
+          isEmailExist: isEmailExits ?? false,
+        );
       },
     ),
     GoRoute(

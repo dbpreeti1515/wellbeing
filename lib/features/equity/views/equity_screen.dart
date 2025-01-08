@@ -14,9 +14,15 @@ import '../../../core/validator/validator.dart';
 import '../../../theme/theme_helper.dart';
 import '../../sign_up/views/widgets/textfeild.dart';
 
-class EquityScreen extends StatelessWidget {
-  EquityScreen({super.key});
+class EquityScreen extends StatefulWidget {
+  EquityScreen({super.key,this.formid});
+  final String? formid;
 
+  @override
+  State<EquityScreen> createState() => _EquityScreenState();
+}
+
+class _EquityScreenState extends State<EquityScreen> {
   final controller = Get.put(EquityController());
 
   @override
@@ -160,7 +166,7 @@ class EquityScreen extends StatelessWidget {
                         ),
                       ),
                       onPressed: () {
-                        controller.onSubmitted(context);
+                        controller.onSubmitted(context,widget.formid);
                         // context.pushNamed(RouteConstants.equityDetailsScreen);
                       },
                     )),
