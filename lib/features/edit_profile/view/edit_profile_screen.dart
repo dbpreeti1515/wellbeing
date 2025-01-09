@@ -33,7 +33,7 @@ class EditProfileScreen extends StatelessWidget {
           onTap:   (){
             context.go('/home_screen?index=3');
           }
-        ):SizedBox(),
+        ):SizedBox(height: height * 0.08,),
 
       ),
       body: SingleChildScrollView(

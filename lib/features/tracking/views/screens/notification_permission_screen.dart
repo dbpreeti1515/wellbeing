@@ -22,13 +22,67 @@ class NotificationPermissionScreen extends StatelessWidget {
         children: [
           // Notification background image
           Positioned(
-            top: height * 0.35,
+            top: height * 0.335,
             left: 0,
             right: 0,
             child: Image.asset(
               AppImage.notificationImage,
-              fit: BoxFit.values[05],
+              fit: BoxFit.values[04],
               height: height * 0.45,
+            ),
+          ),
+          Positioned(
+            
+            top: height * 0.435,
+            left: 0,
+            right: 0,
+            child: Container(
+              margin: EdgeInsets.symmetric(horizontal: width * 0.065),
+
+              height:height* 0.1,
+              width: width* 0.8,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+                color: AppColor.borderColor,
+              ),
+
+            ),
+          ),
+          Positioned(
+            top: height * 0.435,
+            left: 0,
+            right: 0,
+            child: Container(
+              height:height* 0.085,
+              width: width* 0.8,
+              margin: EdgeInsets.symmetric(horizontal: width * 0.065),
+              padding: EdgeInsets.symmetric(horizontal: width * 0.03,vertical: height* 0.015),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+                color: AppColor.secondary,
+              ),
+
+
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Image(image: AssetImage(AppImage.logoIcon,),
+                  height: height* 0.065,),
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+
+                      Text('Wellbeing financial',style: theme.textTheme.bodySmall?.copyWith(fontSize: width* 0.036,fontWeight: FontWeight.w500),),
+                      Text('You’ve received 3 new notifications',style: theme.textTheme.bodySmall?.copyWith(fontSize: width* 0.031)),
+
+                    ],
+                  ),
+
+                  Text('now',style: theme.textTheme.bodySmall?.copyWith(fontSize: width* 0.031))
+                ],
+              ),
             ),
           ),
 
