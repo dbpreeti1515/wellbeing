@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:financial_wellbeing/features/equity/controllers/equity_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -24,6 +25,51 @@ class EquityScreen extends StatefulWidget {
 
 class _EquityScreenState extends State<EquityScreen> {
   final controller = Get.put(EquityController());
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  @override
+  void initState() {
+    super.initState();
+    if (widget.formid != null) {
+      getFormDataById(widget.formid!);
+      // controller.formid.value = widget.formid!;
+    }
+  }
+  void getFormDataById(String formid) async {
+    try {
+      // Fetch the document data for the given formid
+      DocumentSnapshot snapshot = await _firestore.collection('Assessments').doc(formid).get();
+
+      if (snapshot.exists) {
+        // Map the fetched data into your form fields
+        var formData = snapshot.data() as Map<String, dynamic>;
+        print('Fetched Data: $formData');
+        controller.creditScoreController.text = formData['creditScore']?.toString() ?? '';  // 'creditScore' -> creditScoreController
+        controller.totalOtherAssetsValueController.text = formData['assetValue']?.toString() ?? '';  // 'creditScore' -> creditScoreController
+        controller.totalPropertiesValueController.text = formData['propertyValue']?.toString() ?? '';  // 'creditScore' -> creditScoreController
+        controller.annualHouseholdIncomeController.text = formData['reportedAnnualHouseHold']?.toString() ?? '';  // 'creditScore' -> creditScoreController
+        controller.homeValueController.text = formData['appoximateHomeValue']?.toString() ?? '';  // 'creditScore' -> creditScoreController
+        controller.yesorno.value = (formData['currentlyEmployed'] == true) ? 'Yes' : 'No';
+
+
+        // }
+
+
+
+
+
+        // isDataFetched.value = true; // Mark data as fetched
+
+        // update();
+        // To refresh any reactive variables if using GetX
+      } else {
+        // Handle the case where the document is not found
+        print('No document found with the given form id: $formid');
+      }
+    } catch (e) {
+      // Handle any errors
+      print('Error fetching form data: $e');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,6 +81,7 @@ class _EquityScreenState extends State<EquityScreen> {
         preferredSize: Size.fromHeight(height * 0.06),
         child: InnerAppBar(
           onTap: () {
+           controller.clearFormFields();
             context.go('/home_screen?index=2');
           },
         ),

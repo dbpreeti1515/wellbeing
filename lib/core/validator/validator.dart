@@ -50,12 +50,14 @@ class Validator {
       return 'Please enter a year';
     }
     final year = int.tryParse(value);
-    if (year == null || year < 1900 || year > DateTime.now().year) {
-      return 'Enter a valid year (1900-${DateTime.now().year})';
+    final maxYear = DateTime.now().year + 50; // Allow up to the next 50 years
+
+    if (year == null || year < 1900 || year > maxYear) {
+      return 'Enter a valid year (1900-$maxYear)';
     }
     return null;
-
   }
+
 
   static String? isPasswordValid({required String? value}) {
     if (value == null || value.trim().toString().isEmpty) {

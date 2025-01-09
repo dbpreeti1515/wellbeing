@@ -17,8 +17,6 @@ import '../../mortgage_details/views/widgets/details_row.dart';
 class EquityDetailsScreen extends StatelessWidget {
    EquityDetailsScreen({super.key});
 
-
-  
   final controller = Get.put(EquityDetailsController());
   @override
   Widget build(BuildContext context) {
@@ -40,7 +38,7 @@ class EquityDetailsScreen extends StatelessWidget {
                 horizontal: width * 0.06,
                 vertical: height* 0.01
             ),
-            child:controller.isEquityAvailable.value==false?
+            child:controller.isEquityAvailable.value==true?
             Container(
               width: width,
               height: height,

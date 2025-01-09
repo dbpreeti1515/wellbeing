@@ -233,6 +233,7 @@ class Homescreen extends StatelessWidget {
                                             0) {
                                           Dialogs.showAlertDialog(context, AppList.listdata[index]
                                           ["name"]);
+                                          print(AppList.listdata[index]["name"]);
                                         } else {
                                           context.pushNamed(RouteConstants
                                               .mortgageDetailsScreen,extra:  AppList.listdata[index]

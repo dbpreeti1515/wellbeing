@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/common/common_widget.dart';
+import '../../../../core/routes/route_constant.dart';
 import '../../../../theme/theme_helper.dart';
 import '../../controllers/mortgage_form_controller.dart';
 
@@ -35,9 +37,17 @@ class NextButton extends StatelessWidget {
                 color: theme.primaryColor),
           ),
           onPressed: () {
+
             controller.submitForm(CurrentForm,context,formid);
-            //   context.pushNamed(
-            //       RouteConstants.mortgageDetailsScreen);
+            if(formid != null){
+              print(formid);
+              // context.pushNamed(
+              //     RouteConstants.productDetailsScreen,  extra: formid);
+            }else{
+              print("Form Id is null ");
+            }
+
+
           },
         ),
         SizedBox(height: height * 0.1),

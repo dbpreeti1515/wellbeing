@@ -63,7 +63,7 @@ class _MortgageFormScreenState extends State<MortgageFormScreen> {
       if (snapshot.exists) {
         // Map the fetched data into your form fields
         var formData = snapshot.data() as Map<String, dynamic>;
-
+        print('Fetched Data: $formData');
 
         // Common form fields
         controller.mortgageNameController.text = formData['name'] ?? '';  // 'name' -> mortgageNameController
@@ -99,8 +99,10 @@ class _MortgageFormScreenState extends State<MortgageFormScreen> {
           controller.creditLimitController.text = formData['creditLimit']?.toString() ?? '';  // 'creditLimit' -> creditLimitController
           controller.annualFeesController.text = formData['annualFees']?.toString() ?? '';  // 'annualFees' -> annualFeesController
           controller.otherRewardController.text = formData['otherRecord'] ?? '';  // 'otherRecord' -> otherRewardController
-          controller.pointSpentController.text = formData['pointEarnedSpent']?.toString() ?? '';  // 'pointEarnedSpent' -> pointSpentController
+          controller.pointEarnedController.text = formData['pointEarnedSpent']?.toString() ?? '';  // 'pointEarnedSpent' -> pointSpentController
           controller.travelPoints.value = formData['travelPoint'] ?? 'None';  // 'travelPoint' -> travelPoints
+          controller.selectedRating.value = formData['prestige'] ?? 'None';  // 'travelPoint' -> travelPoints
+          // controller.pr
         }
         // isDataFetched.value = true; // Mark data as fetched
 
@@ -126,14 +128,14 @@ class _MortgageFormScreenState extends State<MortgageFormScreen> {
     // Determine the heading based on the current form type
     String headingText;
     switch (widget.CurrentForm) {
-      case 'Credit card Assessment':
+      case 'Credit Card Assessment':
         headingText = 'Your Credit \nCard Details';
         break;
       case 'Loan Assessment':
         headingText = 'Your Bank \nLoan Details';
         break;
       case 'Auto Loan Assessment':
-        headingText = 'Auto Loan Assessment';
+        headingText = 'Auto Loan \nAssessment';
         break;
       default:
         headingText = 'Your Mortgage \nDetails';

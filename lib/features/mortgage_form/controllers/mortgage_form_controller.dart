@@ -1,11 +1,14 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:financial_wellbeing/features/my_product_details/views/my_product_details_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import '../../../core/components/dropdown/customDropdown.dart';
 import '../../../core/components/snackbar/app_snackbar.dart';
 import '../../../core/network/network_manager.dart';
+import '../../../core/routes/route_constant.dart';
 import '../../../data/models/mortgageModel.dart';
 import '../../sign_up/views/widgets/textfeild.dart';
 
@@ -57,14 +60,17 @@ class MortgageFormController extends GetxController {
   final RxString isInsuranceRequired = ''.obs;
   final RxString travelPoints = ''.obs;
   var isLoading = false.obs;
-  final formKey = GlobalKey<FormState>();
+  // final formKey = GlobalKey<FormState>();
+  GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   var selectedRating = 0.obs; // Default rating
 
   void updateRating(int index) {
     selectedRating.value = index; // Update the rating
   }
-
+  void regenerateFormKey() {
+    formKey = GlobalKey<FormState>(); // Create a new instance
+  }
   var uploadDoc = ''.obs;
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
@@ -234,11 +240,11 @@ class MortgageFormController extends GetxController {
             model.currentlyEmployed =
                 isCurrentlyEmployed == 'Yes' ? true : false;
             model.creditScore = double.tryParse(creditScoreController.text);
-            model.annualFees = int.tryParse(annualIncomeController.text);
+            model.reportedAnnualHouseHold = int.tryParse(annualIncomeController.text);
             model.appoximateHomeValue = int.tryParse(homeValueController.text);
             break;
 
-          case 'Credit card Assessment':
+          case 'Credit Card Assessment':
             model.FormType = formType.toString();
             model.name = mortgageNameController.text;
             model.institution = institutionController.text;
@@ -253,6 +259,7 @@ class MortgageFormController extends GetxController {
             model.remainingTerm =
             "${selectedTermMonth.value}+${selectedTermYear.value}";
 
+
 // Use tryParse with a default value
             model.annualFees = int.tryParse(annualFeesController.text) ?? 0;
             model.interestRate = int.tryParse(interestRateController.text) ?? 0;
@@ -265,14 +272,14 @@ class MortgageFormController extends GetxController {
 
             break;
 
+
           default:
             print("Unknown form type.");
             return;
         }
       }
 
-
-      await saveMortgageData(model,formid);
+      await saveMortgageData(model,formid,context);
 
       // clearFormFields();
 // Show Success Message
@@ -284,7 +291,7 @@ class MortgageFormController extends GetxController {
     } catch (e) {
       print("Error submitting form: $e");
     } finally {
-      clearFormFields();
+
 // Remove Loader
 //       isLoading.value = false;
     }
@@ -293,25 +300,25 @@ class MortgageFormController extends GetxController {
 
 
 
-  Future<void> saveMortgageData(MortgageModel model, String? formid) async {
-
+  Future<void> saveMortgageData(MortgageModel model, String? formid, BuildContext context) async {
     try {
       isLoading.value = true;
 
-      // Convert model to JSON and add timestamp
+      // Convert model to JSON and add a timestamp
       Map<String, dynamic> data = model.toJson();
       data['createdAt'] = DateTime.now(); // Add server timestamp
 
       DocumentReference formRef;
 
       if (formid != null && formid.isNotEmpty) {
-        // If formid is provided, update the existing document
+        // Update existing document if formId is provided
         await _firestore.collection('Assessments').doc(formid).update(data);
-        formRef = _firestore.collection('Assessments').doc(formid); // Use the provided formid to get the reference
+        formRef = _firestore.collection('Assessments').doc(formid); // Reference the existing document
         print("${model.FormType} updated successfully. Document ID: $formid");
       } else {
-        // If formid is null or empty, create a new document
+        // Create a new document if formId is not provided
         formRef = await _firestore.collection('Assessments').add(data);
+        formid = formRef.id; // Set formid to the newly generated document ID
         print("${model.FormType} data saved successfully. Document ID: ${formRef.id}");
       }
 
@@ -327,19 +334,25 @@ class MortgageFormController extends GetxController {
             }
           ]),
         });
-        print("Form reference added to user's main document.");
+        print("Form reference added to user's main document.$formid");
 
+        // Navigate to the product details screen with the correct form ID
+        // MortgageFormController.instance.regenerateFormKey();
+        context.pushReplacementNamed(
+          RouteConstants.myProductDetailsScreen,
+          extra: formid, // Use the formid (either provided or newly generated)
+        );
 
-        // Optional: Show success message if needed
+        // Clear form fields
+        clearFormFields();
+
+        // Optional: Show success message
         // AppSnackBar.showSuccess(
         //   message: 'Your mortgage form has been successfully submitted!',
         // );
-
-
       } else {
         print("No user is logged in. Cannot update user data with form reference.");
       }
-
     } catch (e) {
       print("Error saving mortgage data: $e");
     } finally {
@@ -347,62 +360,6 @@ class MortgageFormController extends GetxController {
     }
   }
 
-  // void clearFormFields() {
-  //   // Mortgage-related fields
-  //   mortgageNameController.clear();
-  //   institutionController.clear();
-  //   remainingBalanceController.clear();
-  //   insurancePremiumController.clear();
-  //   interestRateController.clear();
-  //   breakFeesController.clear();
-  //   creditScoreController.clear();
-  //   annualIncomeController.clear();
-  //   homeValueController.clear();
-  //   selectedTermMonth.clear();
-  //   selectedTermYear.clear();
-  //   selectedPeriodMonth.clear();
-  //   selectedPeriodYear.clear();
-  //
-  //   // Credit-related fields
-  //   programNameController.clear();
-  //   creditLimitController.clear();
-  //   annualFeesController.clear();
-  //   pointSpentController.clear();
-  //   pointEarnedController.clear();
-  //   otherRewardController.clear();
-  //
-  //   // Reset dropdown and observable fields
-  //   isCurrentlyEmployed.value = '';
-  //   isOpenOrClosed.value = '';
-  //   isFixedVariable.value = '';
-  //   isInsuranceRequired.value = '';
-  //   travelPoints.value = '';
-  //   selectedRating.value = 0; // Reset rating to default
-  //   uploadDoc.value = ''; // Clear uploaded document path
-  //
-  //   // Optional: Reset other state variables if needed
-  //   isEstimateEnabled.value = false;
-  //   isConsentGiven.value = false;
-  //   isPopupVisible.value = false;
-  //
-  //   print("All form fields have been cleared.");
-  // }
-  //
-  // @override
-  // void dispose() {
-  //   mortgageNameController.dispose();
-  //   institutionController.dispose();
-  //   remainingBalanceController.dispose();
-  //   insurancePremiumController.dispose();
-  //   interestRateController.dispose();
-  //   breakFeesController.dispose();
-  //   creditScoreController.dispose();
-  //   annualIncomeController.dispose();
-  //   homeValueController.dispose();
-  //
-  //   super.dispose();
-  // }
-// Clear all fields
   void clearFormFields() {
     // Mortgage-related fields
     mortgageNameController.clear();

@@ -298,7 +298,7 @@ class MortgageController extends GetxController {
           ),
         ];
 
-      case 'Credit card Assessment':
+      case 'Credit Card Assessment':
         return [
           CustomeTextFeild(
             controller: controller.mortgageNameController,
@@ -355,6 +355,7 @@ class MortgageController extends GetxController {
             options2: AppList.yearList,
             selected2: controller.selectedTermYear,
             selected1: controller.selectedTermMonth,
+
           ),
           SizedBox(height: height * 0.025),
           CustomeTextFeild(
@@ -450,7 +451,7 @@ class MortgageController extends GetxController {
           ),
           SizedBox(height: height * 0.025),
           CustomeTextFeild(
-            controller: controller.pointSpentController,
+            controller: controller.pointEarnedController,
             label: "Points Earned Per Dollar Spent",
             hintText: "Enter points (eg . 1, 1.5, 2 etc.)",
             keyboardType: TextInputType.numberWithOptions(decimal: true),

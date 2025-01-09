@@ -46,7 +46,7 @@ class AppList {
     },
     {
       "heading": "Potential Saving Opportunity",
-      "name": "Loan Assisment",
+      "name": "Loan Assessment",
       "details":
           "For personalized AI analysis and better insights, share a few details.  In the meantime, check out these product options.",
     },
@@ -162,7 +162,13 @@ class AppList {
     '2021',
     '2022',
     '2023',
-    '2024'
+    '2024',
+    '2025',
+    '2026',
+    '2027',
+    '2028',
+    '2029',
+    '2030'
   ];
 
   static List FEImages = [
@@ -219,7 +225,7 @@ class AppList {
   ];
   static List<String> assessmentList = [
     "Mortgage Assessment",
-    "Credit card Assessment",
+    "Credit Card Assessment",
     "Loan Assessment",
     "Auto Loan Assessment",
     "Equity Assessment",

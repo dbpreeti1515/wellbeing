@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:financial_wellbeing/core/components/appbar/inner_app_bar.dart';
 import 'package:financial_wellbeing/core/routes/route_constant.dart';
+import 'package:financial_wellbeing/features/settings/setting_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -104,7 +105,11 @@ class _MyProductDetailsScreenState extends State<MyProductDetailsScreen> {
       backgroundColor: theme.primaryColor,
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(height * 0.06),
-        child:  InnerAppBar(),
+        child:  InnerAppBar(
+          onTap: (){
+            context.go('/home_screen?index=1');
+          },
+        ),
       ),
       body: widget.productId == null
           ? const Center(child: Text('Product ID not provided.'))
@@ -182,8 +187,18 @@ class _MyProductDetailsScreenState extends State<MyProductDetailsScreen> {
                     height: height * 0.06,
                     width: width * 0.9,
                     onPressed: () {
+                      if(product.formType =="Equity Form"){
+                        context.pushNamed(RouteConstants.equityDetailsScreen,extra:  product.id);
+                      }else
                       context.pushNamed(RouteConstants.mortgageFormScreen , extra: [product.formType, product.id],);
                     },
+
+            //           if(controller.currentAssessment.value=='Equity Assessment'){
+            // context.pushNamed(RouteConstants.equityDetailsScreen,);
+            // }else{
+            // context.pushNamed(
+            // RouteConstants.mortgageFormScreen,extra:[controller.currentAssessment.value,""]);
+            // }
                     child: Text(
                       'Edit Details',
                       style: theme.textTheme.bodyLarge?.copyWith(

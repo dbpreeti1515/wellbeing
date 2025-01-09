@@ -42,7 +42,7 @@ class Dialogs {
 
                 SizedBox(height: MediaQuery.sizeOf(context).height * 0.015),
                 Text(
-                  'For personalized AI analysis and better insights, share a few details.  IN the meantime, check out these product options.',
+                  'For personalized AI analysis and better insights, share a few details.  In the meantime, check out these product options.',
                   textAlign: TextAlign.start,
                   style: theme.textTheme.bodyMedium!.copyWith(
 
@@ -54,9 +54,9 @@ class Dialogs {
 
                 
                 Align(
-                  alignment: Alignment.bottomRight,
+                  alignment: Alignment.center,
                     child: Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         SideOutlineButton(title: 'Cancel',onPressed: (){context.pop();},
                         buttonWidth: width* 0.05,buttonHeight: height* 0.031,
@@ -73,7 +73,8 @@ class Dialogs {
                             buttonColor: AppColor.borderColor,
 
                             onPressed: (){
-                            context.pushNamed(RouteConstants.mortgageDetailsScreen,extra: currentAssessment);
+                            context.pushNamed(RouteConstants.mortgageFormScreen,extra:[currentAssessment,""]);
+
                             context.pop();
 
 
