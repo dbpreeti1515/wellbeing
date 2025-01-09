@@ -79,7 +79,7 @@ class OtpController extends GetxController {
         // Get.toNamed(AppRoutes.emailVerification, arguments: {
         //   'email': agr['email'],
         // });
-        goRouter.pushReplacementNamed(RouteConstants.bottomNavigation);
+        goRouter.pushReplacementNamed(RouteConstants.notificationPermissionScreen);
 
       }
     } catch (e,stackTrace) {

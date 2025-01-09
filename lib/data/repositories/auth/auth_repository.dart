@@ -315,7 +315,7 @@ class AuthRepository extends GetxController {
   Future<UserCredential?> signInWIthGoogle(GoRouter router) async {
     try {
       // Trigger the Google sign-in process
-      print(1);
+
       final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
 
       if (googleUser == null) {
@@ -326,52 +326,52 @@ class AuthRepository extends GetxController {
 
         return null;
       }
-      print(3);
+
 
       // Obtain the auth details from the request
       final GoogleSignInAuthentication googleAuth =
       await googleUser.authentication;
-      print(4);
+
       // Create a new credential
       final OAuthCredential credential = GoogleAuthProvider.credential(
         accessToken: googleAuth.accessToken,
         idToken: googleAuth.idToken,
       );
-      print(5);
+
       // Sign in the user with the credential
       final UserCredential userCredential =
       await _auth.signInWithCredential(credential);
-      print(6);
+
       final User? user = userCredential.user;
 
-      print(' --------${user?.email} and ${user?.displayName} , ${user?.phoneNumber}');
-      print(7);
+
+
       if (user != null) {
         // Fetch the FCM device token
         String? deviceToken = await FirebaseMessaging.instance.getToken();
 
         // Check if the user exists in Firestore
         final userDoc = await _db.collection("Users").doc(user.uid).get();
-        print(8);
+
         if (userDoc.exists) {
           // User exists in Firestore
           // Check if the device token already exists
-          List<dynamic> deviceTokens = userDoc['device_token'] ?? [];
+        //  List<dynamic> deviceTokens = userDoc['device_token'] ?? [];
           bool status = userDoc['status'] ?? true;
           if (status == true) {
-            if (deviceToken != null && !deviceTokens.contains(deviceToken)) {
-              // Store the new device token if it doesn't exist
-              await _db.collection("Users").doc(user.uid).update({
-                'device_token': FieldValue.arrayUnion([deviceToken]),
-              });
-            }
-            print(9);
+            // if (deviceToken != null && !deviceTokens.contains(deviceToken)) {
+            //   // Store the new device token if it doesn't exist
+            //   await _db.collection("Users").doc(user.uid).update({
+            //     'device_token': FieldValue.arrayUnion([deviceToken]),
+            //   });
+            // }
+
             // Navigate to the home screen only on successful login
             //CM.showSnackBar(message: 'Successfully Logged In');
             SnackBar(content: Text("Successfully Logged In"),);
          //   RegistrationController.showSnackBar(context, "Successfully Logged In", isError: false);
 
-          //  router.goNamed(RouteConstants.bottomNavigation);
+            router.goNamed(RouteConstants.bottomNavigation);
             return userCredential;
           }else{
 
@@ -383,30 +383,32 @@ class AuthRepository extends GetxController {
 
           }
         } else {
-          // final newUser = UserModal(
-          //   status: true,
-          //   userData: UserData(
-          //     userId: userCredential.user!.uid.toString(),
-          //     name: user.displayName??'',
-          //     email: user.email??'',
-          //     phone: 0,
-          //     userImage: user.photoURL??'',
-          //     address: '',
-          //     createdAt: DateTime.now(),
-          //
-          //
-          //   ),
-          //
-          //   deviceToken: <String>[],
-          //
-          //
-          // );
-          // await userRepository.saveUserRecord(newUser);
-          //
-          // await _db.collection("Users").doc(newUser.userData.userId).set(
-          //     newUser.toJson());
-          print(5);
-          router.goNamed(RouteConstants.bottomNavigation);
+          final newUser = UserModal(
+            status: true,
+
+
+
+              id: userCredential.user!.uid.toString(),
+              firstName: user.displayName??'',
+              email: user.email??'',
+              phoneNumber: user.phoneNumber??'',
+              userImage: user.photoURL,
+              address: '',
+              createdAt: DateTime.now().toString(),
+
+
+
+
+
+
+
+          );
+          await userRepository.saveUserRecord(newUser);
+
+          await _db.collection("Users").doc(newUser.id).set(
+              newUser.toJson());
+
+          router.goNamed(RouteConstants.notificationPermissionScreen);
           // User does not exist in Firestore, sign out and prompt registration
 
 
@@ -527,6 +529,7 @@ class AuthRepository extends GetxController {
             phoneNumber: user.phoneNumber??'',
             dob: '',
             address: '',
+            userImage: user.photoURL,
             createdAt: DateTime.now().toString(),
             updatedAt: DateTime.now().toString(),
 
@@ -539,7 +542,7 @@ class AuthRepository extends GetxController {
           if(privateRelayRegex.hasMatch(userDoc['email'])) {
             router.goNamed(RouteConstants.editProfileScreen,extra: false);
           }else{
-            router.goNamed(RouteConstants.bottomNavigation);
+            router.goNamed(RouteConstants.notificationPermissionScreen);
           }
           AppSnackBar.showSuccess(context, title: 'Successfully Logged In');
 
