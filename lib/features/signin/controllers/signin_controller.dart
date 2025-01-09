@@ -169,7 +169,7 @@ class SignInController extends GetxController {
         isLoading.value = false;
         return;
       }
-      AppSnackBar.showSuccess( context,title:  'ou are logged In ');
+      AppSnackBar.showSuccess( context,title:  'you are logged In ');
 
 
       // Sign in the user using Email & Password Authentication
@@ -191,7 +191,7 @@ class SignInController extends GetxController {
               .doc(user.uid)
               .get();
          // goRouter.goNamed(RouteConstants.bottomNavigation);
-          AppSnackBar.showSuccess( context,title:  'ou are logged In successfully');
+          AppSnackBar.showSuccess( context,title:  'you are logged In successfully');
        //   AppSnackBar.show( message: 'Success',title:  'You are logged In successfully', context: context);
           emailController.text='';
           passwordController.text='';

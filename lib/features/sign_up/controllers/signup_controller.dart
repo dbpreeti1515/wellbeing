@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
@@ -5,8 +7,9 @@ import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
+import 'package:http/http.dart'as http;
 
-
+import '../../../core/components/snackbar/app_snackbar.dart';
 import '../../../core/network/network_manager.dart';
 import '../../../core/routes/route_constant.dart';
 import '../../../data/models/user_modal.dart';
@@ -31,10 +34,11 @@ class SignUpController extends GetxController {
   final TextEditingController phoneNumberController = TextEditingController();
   final TextEditingController dobController = TextEditingController();
 
+
   RxString confirmPasswordError = ''.obs;
   RxBool isPasswordMatching = false.obs;
 
-  void clickOnSignUp(GoRouter goRouter) async {
+  void clickOnSignUp(GoRouter goRouter,BuildContext context) async {
     try {
       // Start Loading
       isLoading.value = true;
@@ -87,6 +91,7 @@ class SignUpController extends GetxController {
         email: emailController.text.trim(),
         phoneNumber: phoneNumberController.text.trim(),
         dob: dobController.text.toString(),
+        userImage: '',
         address: '',
         createdAt: DateTime.now().toString(),
         updatedAt: DateTime.now().toString(),
@@ -142,7 +147,9 @@ class SignUpController extends GetxController {
       //CM.showSnackBar(message: e.toString());
       print(e.toString());
       print("Stacktrace: $stacktrace");
-      SnackBar(
+
+      AppSnackBar.showError(context, title: e.toString())
+;      SnackBar(
         content: Text(e.toString()),
       );
       //  showSnackBar(context, e.toString(), isError: true);
@@ -334,7 +341,8 @@ class SignUpController extends GetxController {
 
 
       // Handle Facebook login result
-      print('access toekn ${result.accessToken?.tokenString}');
+   //   print('access toekn ${result.accessToken?.tokenString}');
+
       if (result.status == LoginStatus.success) {
         print('Facebook login successful.');
 
@@ -355,7 +363,9 @@ class SignUpController extends GetxController {
         print(3);
         // Get the Firebase user
         final User? user = userCredential.user;
+
         print(4);
+        print(user?.email);
         if (user == null) {
           throw Exception("Firebase user is null");
         }
@@ -427,4 +437,35 @@ class SignUpController extends GetxController {
     isLoading.value = false;
   }
 
+  Future<void> authenticateWithLinkedIn(
+      String linkedInUid, String email, String name) async
+  {
+    final String backendUrl =
+        'https://<your-region>-<your-project>.cloudfunctions.net/generateCustomToken';
+
+    try {
+      // Send LinkedIn details to the backend to generate a custom token
+      final response = await http.post(
+        Uri.parse(backendUrl),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'uid': linkedInUid,
+          'email': email,
+          'name': name,
+        }),
+      );
+
+      if (response.statusCode == 200) {
+        final customToken = jsonDecode(response.body)['customToken'];
+
+        // Sign in with the custom token
+        await FirebaseAuth.instance.signInWithCustomToken(customToken);
+        print('User authenticated successfully!');
+      } else {
+        print('Failed to authenticate: ${response.body}');
+      }
+    } catch (e) {
+      print('Error: $e');
+    }
+  }
 }

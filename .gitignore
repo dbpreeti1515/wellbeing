@@ -47,4 +47,8 @@ app.*.map.json
 
 
 ios/Runner/GoogleService-Info.plist
-android/app/GoogleService-Info.plist
+android/app/google-services.json
+functions/package.json
+package.json
+package-lock.json
+functions/package-lock.json

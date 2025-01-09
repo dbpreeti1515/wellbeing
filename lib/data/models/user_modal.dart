@@ -1,7 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-import 'package:cloud_firestore/cloud_firestore.dart';
-
 class UserModal {
   bool? status;
   String? id;
@@ -13,20 +11,23 @@ class UserModal {
   String? dob;
   String? createdAt;
   String? updatedAt;
-  List<Map<String, dynamic>>? forms; // New optional field for forms
+  String? userImage; // New field for user image
+  List<Map<String, dynamic>>? forms; // Optional field for forms
 
-  UserModal(
-      {this.status,
-        this.id,
-        this.firstName,
-        this.lastName,
-        this.email,
-        this.phoneNumber,
-        this.address,
-        this.dob,
-        this.createdAt,
-        this.updatedAt,
-        this.forms});
+  UserModal({
+    this.status,
+    this.id,
+    this.firstName,
+    this.lastName,
+    this.email,
+    this.phoneNumber,
+    this.address,
+    this.dob,
+    this.createdAt,
+    this.updatedAt,
+    this.userImage,
+    this.forms,
+  });
 
   UserModal.fromJson(Map<String, dynamic> json) {
     status = json['status'];
@@ -39,6 +40,7 @@ class UserModal {
     dob = json['dob'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
+    userImage = json['user_image']; // Deserialize userImage
     if (json['forms'] != null) {
       forms = List<Map<String, dynamic>>.from(json['forms']);
     }
@@ -56,6 +58,7 @@ class UserModal {
     data['dob'] = dob;
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
+    data['user_image'] = userImage; // Serialize userImage
     if (forms != null) {
       data['forms'] = forms;
     }
@@ -73,6 +76,7 @@ class UserModal {
     id: '',
     createdAt: '',
     updatedAt: '',
+    userImage: '', // Initialize with an empty string
     forms: [],
   );
 
@@ -91,6 +95,7 @@ class UserModal {
           dob: data['dob'] ?? '',
           createdAt: data['created_at'] ?? '',
           updatedAt: data['updated_at'] ?? '',
+          userImage: data['user_image'] ?? '', // Extract userImage
           forms: data['forms'] != null
               ? List<Map<String, dynamic>>.from(data['forms'])
               : [],

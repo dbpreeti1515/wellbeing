@@ -15,7 +15,7 @@
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
-    <string>financial_wellbeing</string>
+    <string>Wellbeing Financial</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
@@ -105,5 +105,10 @@
     <array>
         <string>com.app.wellbeingFinancial</string>
     </array>
+    <key>LSApplicationQueriesSchemes</key>
+    <array>
+        <string>linkedin</string>
+    </array>
+
 </dict>
 </plist>

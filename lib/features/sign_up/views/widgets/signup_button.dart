@@ -24,7 +24,7 @@ class SignUpButton extends StatelessWidget {
       children: [
         CW.commonElevatedButton(
             onPressed: () {
-              controller.clickOnSignUp(goRouter);
+              controller.clickOnSignUp(goRouter,context);
             },
             height: height * 0.06,
             width: width,
