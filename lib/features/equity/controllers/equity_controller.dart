@@ -28,7 +28,7 @@ class EquityController extends GetxController {
   }
 
 
-  void onSubmitted(BuildContext context) async{
+  void onSubmitted(BuildContext context,String? formid) async{
     try {
 // Start Loading
       isLoading.value = true;
@@ -95,5 +95,17 @@ class EquityController extends GetxController {
     annualHouseholdIncomeController.dispose();
     homeValueController.dispose();
     super.onClose();
+  }
+  void clearFormFields() {
+    // Equity-related fields
+    totalPropertiesValueController.clear();
+    totalOtherAssetsValueController.clear();
+    employmentStatusController.clear();
+    creditScoreController.clear();
+    annualHouseholdIncomeController.clear();
+    homeValueController.clear();
+    isEstimateEnabled.value = false;
+    isConsentGiven.value = false;
+    print("All form fields and state variables have been cleared.");
   }
 }
