@@ -71,8 +71,12 @@ class EquityController extends GetxController {
             model.isRequired == 'Yes' ? true : false;
 
 
+       await morgageController.saveMortgageData(model,formid,context);
+      clearFormFields();
+
 
       // await morgageController.saveMortgageData(model);
+
 
       // clearFormFields();
 // Show Success Message
