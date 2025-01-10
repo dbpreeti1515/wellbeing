@@ -31,6 +31,7 @@ class RouteConstants {
   static const String financialEducationScreen = 'financial_education_screen';
   static const String articlesScreen = 'articles_screen';
   static const String videosScreen = 'videos_screen';
+  static const String linkedInScreen = 'linkedInScreen';
 
   ///
 }
@@ -72,6 +73,7 @@ class AppRoutes {
       '/financial_education_screen.dart';
   static const String articlesScreen = '/articles_screen.dart';
   static const String videosScreen = '/videos_screen.dart';
+  static const String linkedInScreen = '/linkedInScreen.dart';
 
   //
 }

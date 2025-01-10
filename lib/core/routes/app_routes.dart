@@ -34,6 +34,7 @@ import '../../features/notification_setting/views/notification_setting_screen.da
 import '../../features/onboarding/views/create_account.dart';
 import '../../features/onboarding/views/onboarding_screen.dart';
 import '../../features/otp/view/otp_screen.dart';
+import '../../features/sign_up/views/screen/linkedInScreen.dart';
 import '../../features/splashScreen/view/splash_screen.dart';
 import '../../features/tracking/views/screens/authenticate_screen.dart';
 import '../../features/tracking/views/screens/notification_permission_screen.dart';
@@ -248,6 +249,11 @@ class AppRouter {
       path: AppRoutes.videosScreen,
       name: RouteConstants.videosScreen,
       builder: (context, state) => VideosScreen(),
+    ),
+    GoRoute(
+      path: AppRoutes.linkedInScreen,
+      name: RouteConstants.linkedInScreen,
+      builder: (context, state) => LinkedInAuthScreen(),
     ),
   ]);
 }

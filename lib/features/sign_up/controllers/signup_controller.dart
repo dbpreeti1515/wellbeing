@@ -437,35 +437,33 @@ class SignUpController extends GetxController {
     isLoading.value = false;
   }
 
-  Future<void> authenticateWithLinkedIn(
-      String linkedInUid, String email, String name) async
-  {
-    final String backendUrl =
-        'https://<your-region>-<your-project>.cloudfunctions.net/generateCustomToken';
+  Future<void> authenticateWithFirebase(String linkedInUid, String email, String name) async {
+    // Function URL
+    final String functionUrl = 'https://us-central1-eastern-archive-443223-k6.cloudfunctions.net/generateCustomToken';
 
     try {
-      // Send LinkedIn details to the backend to generate a custom token
+      // Call the backend function
       final response = await http.post(
-        Uri.parse(backendUrl),
+        Uri.parse(functionUrl),
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode({
-          'uid': linkedInUid,
-          'email': email,
-          'name': name,
+          'uid': linkedInUid, // LinkedIn UID
+          'email': email,     // User email
+          'name': name,       // Full name
         }),
       );
 
       if (response.statusCode == 200) {
         final customToken = jsonDecode(response.body)['customToken'];
 
-        // Sign in with the custom token
+        // Authenticate with Firebase using the custom token
         await FirebaseAuth.instance.signInWithCustomToken(customToken);
-        print('User authenticated successfully!');
+        print('User authenticated with Firebase!');
       } else {
-        print('Failed to authenticate: ${response.body}');
+        print('Error: ${response.body}');
       }
     } catch (e) {
-      print('Error: $e');
+      print('Error during Firebase authentication: $e');
     }
   }
 }

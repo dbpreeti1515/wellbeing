@@ -12,7 +12,7 @@
     final userRepository = Get.put(UserRepository());
 
     final FirebaseFirestore _db = FirebaseFirestore.instance;
-    UserModal fetchedUser = UserModal.empty();
+    UserModal user = UserModal.empty();
 
     // var assessmentScore = 785.obs;
 
@@ -41,14 +41,14 @@
     Future<void> fetchUserRecord() async {
       try {
         isLoading.value = true;
-         fetchedUser = await userRepository.fetchUserDetails();
+         user = await userRepository.fetchUserDetails();
 
 
         // Only update userImageUrl if it's different to avoid reloading the image unnecessarily
       print(
-        'this user ${fetchedUser.email}'
+        'this user ${user.email}'
       );  print(
-        'this user ${fetchedUser.forms}'
+        'this user ${user.forms}'
       );
 
         isLoading.value = false;

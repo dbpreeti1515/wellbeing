@@ -1,4 +1,5 @@
 import 'package:financial_wellbeing/features/sign_up/controllers/signup_controller.dart';
+import 'package:financial_wellbeing/features/sign_up/views/screen/linkedInScreen.dart';
 import 'package:financial_wellbeing/features/sign_up/views/widgets/socia_media_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -32,7 +33,12 @@ class SocialMedia extends StatelessWidget {
         SocialMediaButton(iconPath: AppSvg.apple,onTap: (){
           controller.clickOnSignInWithApple(goRouter,context);
         }, ),
-        SocialMediaButton(iconPath: AppSvg.linkedin,onTap: (){}, ),
+        SocialMediaButton(iconPath: AppSvg.linkedin,onTap: (){
+         // GoRouter.of(context).
+          //context.push(LinkedInAuthScreen!);
+       //   controller.authenticateWithLinkedIn();
+          context.pushNamed(RouteConstants.linkedInScreen);
+        }, ),
 
 
       ],

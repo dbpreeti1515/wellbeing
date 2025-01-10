@@ -211,7 +211,7 @@ class EditProfileScreen extends StatelessWidget {
                     ),
                     SizedBox(height: height * 0.025),
                     CustomeTextFeild(
-                      controller: controller.usernameController,
+                      controller: controller.streetAddressController,
                       label: 'Street Address',
                       hintText: 'Enter your Address',
                       keyboardType: TextInputType.streetAddress,

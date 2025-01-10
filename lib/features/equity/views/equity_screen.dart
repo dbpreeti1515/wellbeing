@@ -78,7 +78,7 @@ class _EquityScreenState extends State<EquityScreen> {
         child: InnerAppBar(
           onTap: () {
            controller.clearFormFields();
-            context.go('/home_screen?index=2');
+            context.go('/home_screen?index=0');
           },
         ),
       ),

@@ -11,6 +11,7 @@ import 'package:path_provider/path_provider.dart';
 import 'core/routes/app_routes.dart';
 import 'data/repositories/auth/auth_repository.dart';
 import 'features/mortgage_form/controllers/mortgage_form_controller.dart';
+import 'features/sign_up/views/screen/linkedInScreen.dart';
 import 'theme/theme_helper.dart';
 
 import 'dart:io';
@@ -21,6 +22,7 @@ void main() async {
 
 
    WidgetsFlutterBinding.ensureInitialized();
+
   // await AppLocalStorage.init("user_pref");
    //await AppLocalStorage.init("user_pref");
 
@@ -101,6 +103,8 @@ void main() async {
   Get.lazyPut(() => MortgageFormController());
 
   getAPNSToken();
+  Get.put(AuthController());
+
 
   scaffoldMessengerKey: scaffoldMessengerKey;
   runApp(const MyApp());

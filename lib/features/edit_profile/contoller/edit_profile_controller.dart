@@ -10,14 +10,26 @@ class EditProfileController extends GetxController {
   final TextEditingController firstNameController = TextEditingController();
   final TextEditingController lasttNameController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
-  final TextEditingController usernameController = TextEditingController();
+
   final TextEditingController dobController = TextEditingController();
-  final TextEditingController streetaddressController = TextEditingController();
+  final TextEditingController streetAddressController = TextEditingController();
 
 
   var selectedDate = ''.obs;
 
   void setSelectedDate(String date) {
     selectedDate.value = date;
+  }
+  
+  @override
+  void onInit() {
+    print(homeScreenController.user.email);
+    firstNameController.text = homeScreenController.user.firstName??'';
+    lasttNameController.text = homeScreenController.user.lastName??'';
+    emailController.text = homeScreenController.user.email??'';
+    streetAddressController.text = homeScreenController.user.address??'';
+    dobController.text = homeScreenController.user.dob??'';
+
+    super.onInit();
   }
 }
