@@ -28,7 +28,7 @@ class EquityController extends GetxController {
   }
 
 
-  void onSubmitted(BuildContext context,formid) async{
+  void onSubmitted(BuildContext context) async{
     try {
 // Start Loading
       isLoading.value = true;
@@ -60,7 +60,6 @@ class EquityController extends GetxController {
         return;
       }
       MortgageModel model = MortgageModel();
-      model.FormType = "Equity Form";
       model.propertyValue = int.tryParse(totalPropertiesValueController.text);
             model.assetValue = int.tryParse(totalOtherAssetsValueController.text);
             model.currentlyEmployed =
@@ -70,12 +69,10 @@ class EquityController extends GetxController {
             int.tryParse(annualHouseholdIncomeController.text);
             model.appoximateHomeValue = int.tryParse(homeValueController.text);
             model.isRequired == 'Yes' ? true : false;
-            print("${model.toString()} +=======");
 
 
-       await morgageController.saveMortgageData(model,formid,context);
-      clearFormFields();
 
+      // await morgageController.saveMortgageData(model);
 
       // clearFormFields();
 // Show Success Message
@@ -99,18 +96,4 @@ class EquityController extends GetxController {
     homeValueController.dispose();
     super.onClose();
   }
-  void clearFormFields() {
-    // Mortgage-related fields
-    employmentStatusController.clear();
-    totalPropertiesValueController.clear();
-    totalOtherAssetsValueController.clear();
-    annualHouseholdIncomeController.clear();
-    // yesorno.value.clear()
-    creditScoreController.clear();
-    homeValueController.clear();
-    isEstimateEnabled.value = false;
-    isConsentGiven.value = false;
-    print("All form fields and state variables have been cleared.");
-  }
-
 }
