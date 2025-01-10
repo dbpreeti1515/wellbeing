@@ -59,7 +59,7 @@ class OtpScreen extends GetView {
                 height: height * 0.02,
               ),
               Text(
-                'Enter the 6-digit code we sent you on +1 234788657',
+                'Enter the 6-digit code we sent you on $phoneNumber',
                 style: theme.textTheme.headlineSmall?.copyWith(
                     color: AppColor.lightGrey,
                     fontSize: width * 0.051,
