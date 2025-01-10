@@ -62,6 +62,7 @@ class EquityController extends GetxController {
       model.approximateHomeValue = int.tryParse(homeValueController.text);
       // model.isRequired = isEstimateEnabled.value;
 
+
       // Convert model to a map for Firestore
       final data = model.toJson();
       data['createdAt'] = DateTime.now(); // Add server timestamp
@@ -81,7 +82,14 @@ class EquityController extends GetxController {
       }
 
       // Clear form fields
+
+
       clearFormFields();
+
+
+
+      // await morgageController.saveMortgageData(model);
+
 
       // Show Success Message
       AppSnackBar.showSuccess(context, title: "Form submitted successfully");
