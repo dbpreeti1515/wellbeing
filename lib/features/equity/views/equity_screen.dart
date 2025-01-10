@@ -12,6 +12,7 @@ import '../../../core/components/text/heading_text.dart';
 import '../../../core/constant/app_list.dart';
 import '../../../core/routes/route_constant.dart';
 import '../../../core/validator/validator.dart';
+import '../../../data/models/mortgageModel.dart';
 import '../../../theme/theme_helper.dart';
 import '../../sign_up/views/widgets/textfeild.dart';
 
@@ -30,44 +31,39 @@ class _EquityScreenState extends State<EquityScreen> {
   void initState() {
     super.initState();
     if (widget.formid != null) {
-      getFormDataById(widget.formid!);
+      fetchEquityDataById(widget.formid!);
       // controller.formid.value = widget.formid!;
     }
   }
-  void getFormDataById(String formid) async {
+  Future<void> fetchEquityDataById(String formid) async {
     try {
       // Fetch the document data for the given formid
-      DocumentSnapshot snapshot = await _firestore.collection('Assessments').doc(formid).get();
+      DocumentSnapshot<Map<String, dynamic>> snapshot =
+      await _firestore.collection('Equity').doc(formid).get();
 
       if (snapshot.exists) {
-        // Map the fetched data into your form fields
-        var formData = snapshot.data() as Map<String, dynamic>;
-        print('Fetched Data: $formData');
-        controller.creditScoreController.text = formData['creditScore']?.toString() ?? '';  // 'creditScore' -> creditScoreController
-        controller.totalOtherAssetsValueController.text = formData['assetValue']?.toString() ?? '';  // 'creditScore' -> creditScoreController
-        controller.totalPropertiesValueController.text = formData['propertyValue']?.toString() ?? '';  // 'creditScore' -> creditScoreController
-        controller.annualHouseholdIncomeController.text = formData['reportedAnnualHouseHold']?.toString() ?? '';  // 'creditScore' -> creditScoreController
-        controller.homeValueController.text = formData['appoximateHomeValue']?.toString() ?? '';  // 'creditScore' -> creditScoreController
-        controller.yesorno.value = (formData['currentlyEmployed'] == true) ? 'Yes' : 'No';
+        // Map the document data to EquityModel
+        EquityModel model = EquityModel.fromJson(snapshot.data()!);
 
-
-        // }
-
-
-
-
-
-        // isDataFetched.value = true; // Mark data as fetched
-
-        // update();
-        // To refresh any reactive variables if using GetX
+        // Populate the form fields using the controller
+        controller.totalPropertiesValueController.text =
+            model.propertyValue?.toString() ?? '';
+        controller.totalOtherAssetsValueController.text =
+            model.assetValue?.toString() ?? '';
+        controller.employmentStatusController.text =
+        model.currentlyEmployed == true ? 'Yes' : 'No';
+        controller.creditScoreController.text =
+            model.creditScore?.toString() ?? '';
+        controller.annualHouseholdIncomeController.text =
+            model.reportedAnnualHousehold?.toString() ?? '';
+        controller.homeValueController.text =
+            model.approximateHomeValue?.toString() ?? '';
+        controller.isEstimateEnabled.value = model.isRequired ?? false;
       } else {
-        // Handle the case where the document is not found
-        print('No document found with the given form id: $formid');
+        print('No document found with the given form ID: $formid');
       }
     } catch (e) {
-      // Handle any errors
-      print('Error fetching form data: $e');
+      print('Error fetching equity data: $e');
     }
   }
 

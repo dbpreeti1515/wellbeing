@@ -159,3 +159,80 @@ class MortgageModel {
   }
 
 }
+
+
+
+class EquityModel {
+  String? FormType;
+  int? propertyValue;
+  int? assetValue;
+  bool? currentlyEmployed;
+  double? creditScore;
+  int? reportedAnnualHousehold;
+  int? approximateHomeValue;
+  bool? isRequired;
+
+  // Constructor
+  EquityModel({
+    this.FormType,
+    this.propertyValue,
+    this.assetValue,
+    this.currentlyEmployed,
+    this.creditScore,
+    this.reportedAnnualHousehold,
+    this.approximateHomeValue,
+    this.isRequired,
+  });
+
+  // Convert from JSON
+  EquityModel.fromJson(Map<String, dynamic> json) {
+    FormType = json['formType'];
+    propertyValue = json['propertyValue']?.toInt();
+    assetValue = json['assetValue']?.toInt();
+    currentlyEmployed = json['currentlyEmployed'];
+    creditScore = json['creditScore']?.toDouble();
+    reportedAnnualHousehold = json['reportedAnnualHousehold']?.toInt();
+    approximateHomeValue = json['approximateHomeValue']?.toInt();
+    isRequired = json['isRequired'];
+  }
+
+  // Convert to JSON
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = {};
+    data['formType'] = FormType;
+    data['propertyValue'] = propertyValue;
+    data['assetValue'] = assetValue;
+    data['currentlyEmployed'] = currentlyEmployed;
+    data['creditScore'] = creditScore;
+    data['reportedAnnualHousehold'] = reportedAnnualHousehold;
+    data['approximateHomeValue'] = approximateHomeValue;
+    data['isRequired'] = isRequired;
+    return data;
+  }
+
+  // Create an empty EquityModel
+  factory EquityModel.empty() => EquityModel(
+    FormType: '',
+    propertyValue: 0,
+    assetValue: 0,
+    currentlyEmployed: false,
+    creditScore: 0.0,
+    reportedAnnualHousehold: 0,
+    approximateHomeValue: 0,
+    isRequired: false,
+  );
+
+  // Convert from Firestore DocumentSnapshot
+  factory EquityModel.fromSnapshot(DocumentSnapshot<Map<String, dynamic>> document) {
+    try {
+      final data = document.data();
+      if (data != null) {
+        return EquityModel.fromJson(data);
+      }
+    } catch (e, stackTrace) {
+      print('Error in EquityModel.fromSnapshot: $e');
+      print('Stack Trace: $stackTrace');
+    }
+    return EquityModel.empty();
+  }
+}

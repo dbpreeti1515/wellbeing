@@ -20,6 +20,7 @@ class EquityDetailsScreen extends StatelessWidget {
   final controller = Get.put(EquityDetailsController());
   @override
   Widget build(BuildContext context) {
+    controller.fetchEquityData();
     final height = MediaQuery.of(context).size.height;
     final width = MediaQuery.of(context).size.width;
     return Scaffold(
@@ -38,7 +39,7 @@ class EquityDetailsScreen extends StatelessWidget {
                 horizontal: width * 0.06,
                 vertical: height* 0.01
             ),
-            child:controller.isEquityAvailable.value==true?
+            child:controller.isEquityAvailable.value==false?
             Container(
               width: width,
               height: height,
@@ -111,25 +112,25 @@ class EquityDetailsScreen extends StatelessWidget {
 
                           DetailsRow(
                             label: 'Total Value of all Properties Owned:',
-                            value: '\$100,000',
+                            value: "\$${controller.propertyValue.toString()}",
                             fontWeight: FontWeight.w300,
                             color: Colors.white,
                           ),
                           DetailsRow(
                             label: 'Total Value of all Other Assests:',
-                            value: '\$65,000',
+                            value: "\$${controller.assetValue.toString()}",
                             fontWeight: FontWeight.w300,
                             color: Colors.white,
                           ),
                           DetailsRow(
                             label: 'Credit Score:',
-                            value: '670',
+                            value: "\$${controller.creditScore.toString()}",
                             fontWeight: FontWeight.w300,
                             color: Colors.white,
                           ),
                           DetailsRow(
                             label: 'Annual Household Income:',
-                            value: '\$225,000',
+                            value: "\$${controller.reportedAnnualHousehold.toString()}",
                             fontWeight: FontWeight.w300,
                             color: Colors.white,
                           ),
@@ -147,7 +148,7 @@ class EquityDetailsScreen extends StatelessWidget {
                   height: height * 0.06,
                   width: width * 0.9,
                   onPressed: () {
-                    context.pushReplacementNamed(RouteConstants.equityDetailsScreen);
+                    context.pushReplacementNamed(RouteConstants.equityDetailsScreen,extra: controller.formId);
                   },
                   child: Text(
                     'Edit Equity Details',
