@@ -1,0 +1,27 @@
+{
+  "name": "financial_wellbeing",
+  "version": "1.0.0",
+  "description": "A new Flutter project.",
+  "main": "index.js",
+  "directories": {
+    "lib": "lib",
+    "test": "test"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://dbpreeti1515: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@github.com/developerbazaar1/financial-jake-app.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/developerbazaar1/financial-jake-app/issues"
+  },
+  "homepage": "https://github.com/developerbazaar1/financial-jake-app#readme",
+  "dependencies": {
+    "firebase-admin": "^13.0.2"
+  }
+}
