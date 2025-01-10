@@ -15,7 +15,11 @@
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
+<<<<<<< HEAD
     <string>Wellbeing Financial</string>
+=======
+    <string>financial_wellbeing</string>
+>>>>>>> c97436d (10/01)
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
@@ -104,11 +108,13 @@
     <key>BGTaskSchedulerPermittedIdentifiers</key>
     <array>
         <string>com.app.wellbeingFinancial</string>
+<<<<<<< HEAD
     </array>
     <key>LSApplicationQueriesSchemes</key>
     <array>
         <string>linkedin</string>
+=======
+>>>>>>> c97436d (10/01)
     </array>
-
 </dict>
 </plist>
