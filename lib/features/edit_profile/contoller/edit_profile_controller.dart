@@ -8,7 +8,7 @@ class EditProfileController extends GetxController {
   final homeScreenController = HomeScreenController.instance;
 
   final TextEditingController firstNameController = TextEditingController();
-  final TextEditingController lasttNameController = TextEditingController();
+  final TextEditingController lastNameController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
 
   final TextEditingController dobController = TextEditingController();
@@ -25,7 +25,7 @@ class EditProfileController extends GetxController {
   void onInit() {
     print(homeScreenController.user.email);
     firstNameController.text = homeScreenController.user.firstName??'';
-    lasttNameController.text = homeScreenController.user.lastName??'';
+    lastNameController.text = homeScreenController.user.lastName??'';
     emailController.text = homeScreenController.user.email??'';
     streetAddressController.text = homeScreenController.user.address??'';
     dobController.text = homeScreenController.user.dob??'';
