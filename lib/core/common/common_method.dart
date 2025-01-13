@@ -36,17 +36,24 @@ class CM {
   }
 
   ///FOR SHOW SNACKBAR required flutter pub add responsive_sizer
-  static void showSnackBar(
-      {required BuildContext context,
-      required String message,
-      Duration? duration}) {
-    var snackBar = SnackBar(
+  static void showSnackBar({
+    required BuildContext context,
+    required String message,
+    Duration? duration,
+  }) {
+    final textTheme = Theme.of(context).textTheme;
+    final snackBar = SnackBar(
       elevation: .4,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       content: Text(
         message,
-        style: textTheme.bodyMedium!
-            .copyWith(color: AppColor.white, fontWeight: FontWeight.bold),
+        style: textTheme.bodyMedium?.copyWith(
+          color: AppColor.white,
+          fontWeight: FontWeight.bold,
+        ) ?? TextStyle(
+          color: AppColor.white,
+          fontWeight: FontWeight.bold,
+        ),
       ),
       backgroundColor: AppColor.darkGrey,
       margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
@@ -55,6 +62,8 @@ class CM {
     );
     ScaffoldMessenger.of(context).showSnackBar(snackBar);
   }
+
+
 
   ///flutter pub add shared_preferences --For Local DataBase
   // static Future<String?> getString({required String key}) async {
