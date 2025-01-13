@@ -1,8 +1,11 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/components/snackbar/app_snackbar.dart';
+import '../../../core/routes/route_constant.dart';
 import '../../../data/models/mortgageModel.dart';
 import '../../mortgage_form/controllers/mortgage_form_controller.dart';
 
@@ -22,15 +25,25 @@ class EquityController extends GetxController {
   final annualHouseholdIncomeController = TextEditingController();
   final homeValueController = TextEditingController();
   RxString yesorno = ''.obs;
+  String? currentUserId;
+  final FirebaseAuth _auth = FirebaseAuth.instance; // Firebase Auth instance
 
   @override
   void onInit() {
     super.onInit();
     loadEquityData();
+    fetchCurrentUser(); // Fetch current user ID during initialization
+
     // Initialize controllers or other logic if needed
   }
 
-
+  Future<void> fetchCurrentUser() async {
+    currentUserId = _auth.currentUser?.uid;
+    print("Current User ID: $currentUserId");
+    if (currentUserId == null) {
+      // AppSnackBar.showError(Get.context!, title: "User not logged in");
+    }
+  }
   void onSubmitted(BuildContext context, String? formid) async {
 
     try {
@@ -56,6 +69,7 @@ class EquityController extends GetxController {
 
       // Populate EquityModel with form data
       EquityModel model = EquityModel();
+      model.Userid =currentUserId;
       model.FormType = "Equity Form";
       model.propertyValue = int.tryParse(totalPropertiesValueController.text);
       model.assetValue = int.tryParse(totalOtherAssetsValueController.text);
@@ -82,9 +96,38 @@ class EquityController extends GetxController {
         formid = formRef.id; // Set formid to the newly generated document ID
         print("${model.FormType} data saved successfully. Document ID: ${formRef.id}");
       }
+      final user = FirebaseAuth.instance.currentUser;
+
+      if (user != null) {
+        // Update the user's document with the form details in the `forms` array
+        await _firestore.collection('Users').doc(user.uid).update({
+          'Equity Form': {
+            'formId': formid,
+            'createdAt': DateTime.now(), // Add a timestamp for the latest update
+          },
+        });
+        print("Form reference added to user's main document.$formid");
+
+        // Navigate to the product details screen with the correct form ID
+        // MortgageFormController.instance.regenerateFormKey();
+        context.pushReplacementNamed(
+          RouteConstants.bottomNavigation,
+           // Use the formid (either provided or newly generated)
+        );
+
+        // Clear form fields
+        clearFormFields();
+
+        // Optional: Show success message
+        // AppSnackBar.showSuccess(
+        //   message: 'Your mortgage form has been successfully submitted!',
+        // );
+      } else {
+        print("No user is logged in. Cannot update user data with form reference.");
+      }
 
       // Clear form fields
-      clearFormFields();
+      // clearFormFields();
 
 
       // Show Success Message

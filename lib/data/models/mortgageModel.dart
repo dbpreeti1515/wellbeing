@@ -164,6 +164,7 @@ class MortgageModel {
 
 class EquityModel {
   String? FormType;
+  String? Userid;
   int? propertyValue;
   int? assetValue;
   bool? currentlyEmployed;
@@ -175,6 +176,7 @@ class EquityModel {
   // Constructor
   EquityModel({
     this.FormType,
+    this.Userid,
     this.propertyValue,
     this.assetValue,
     this.currentlyEmployed,
@@ -186,6 +188,7 @@ class EquityModel {
 
   // Convert from JSON
   EquityModel.fromJson(Map<String, dynamic> json) {
+    Userid = json['Userid'];
     FormType = json['formType'];
     propertyValue = json['propertyValue']?.toInt();
     assetValue = json['assetValue']?.toInt();
@@ -199,6 +202,7 @@ class EquityModel {
   // Convert to JSON
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = {};
+    data['Userid'] = Userid;
     data['formType'] = FormType;
     data['propertyValue'] = propertyValue;
     data['assetValue'] = assetValue;
@@ -212,6 +216,7 @@ class EquityModel {
 
   // Create an empty EquityModel
   factory EquityModel.empty() => EquityModel(
+    Userid: '',
     FormType: '',
     propertyValue: 0,
     assetValue: 0,

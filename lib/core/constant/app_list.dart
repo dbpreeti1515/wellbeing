@@ -228,7 +228,6 @@ class AppList {
     "Credit Card Assessment",
     "Loan Assessment",
     "Auto Loan Assessment",
-    "Equity Assessment",
 
   ];
 }

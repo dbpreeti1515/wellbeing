@@ -12,6 +12,7 @@ class UserModal {
   String? createdAt;
   String? updatedAt;
   String? userImage; // New field for user image
+  Map<String, dynamic>? equityForm; // New field for equity form
   List<Map<String, dynamic>>? forms; // Optional field for forms
 
   UserModal({
@@ -26,9 +27,11 @@ class UserModal {
     this.createdAt,
     this.updatedAt,
     this.userImage,
+    this.equityForm, // Initialize equityForm
     this.forms,
   });
 
+  // Constructor to create an instance from JSON
   UserModal.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     id = json['id'];
@@ -41,11 +44,13 @@ class UserModal {
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     userImage = json['user_image']; // Deserialize userImage
+    equityForm = json['Equity Form']; // Deserialize Equity Form
     if (json['forms'] != null) {
       forms = List<Map<String, dynamic>>.from(json['forms']);
     }
   }
 
+  // Method to convert an instance to JSON
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = {};
     data['status'] = status;
@@ -59,12 +64,14 @@ class UserModal {
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
     data['user_image'] = userImage; // Serialize userImage
+    data['Equity Form'] = equityForm; // Serialize Equity Form
     if (forms != null) {
       data['forms'] = forms;
     }
     return data;
   }
 
+  // Factory method to create an empty instance
   factory UserModal.empty() => UserModal(
     status: true,
     firstName: '',
@@ -77,9 +84,11 @@ class UserModal {
     createdAt: '',
     updatedAt: '',
     userImage: '', // Initialize with an empty string
+    equityForm: null, // Initialize as null
     forms: [],
   );
 
+  // Factory method to create an instance from a Firestore document
   factory UserModal.fromSnapshot(DocumentSnapshot<Map<String, dynamic>> document) {
     try {
       final data = document.data();
@@ -96,6 +105,7 @@ class UserModal {
           createdAt: data['created_at'] ?? '',
           updatedAt: data['updated_at'] ?? '',
           userImage: data['user_image'] ?? '', // Extract userImage
+          equityForm: data['Equity Form'], // Extract Equity Form
           forms: data['forms'] != null
               ? List<Map<String, dynamic>>.from(data['forms'])
               : [],

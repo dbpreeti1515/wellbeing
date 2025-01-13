@@ -2,7 +2,9 @@
   import 'package:financial_wellbeing/data/repositories/auth/auth_repository.dart';
   import 'package:get/get.dart';
 
-  import '../../../data/models/user_modal.dart';
+  import '../../../core/components/snackbar/app_snackbar.dart';
+import '../../../data/models/mortgageModel.dart';
+import '../../../data/models/user_modal.dart';
   import '../../../data/repositories/auth/user_repository.dart';
 
   class HomeScreenController extends GetxController {
@@ -10,6 +12,7 @@
     var currentAssessment = ''.obs;
     RxBool isLoading = false.obs;
     final userRepository = Get.put(UserRepository());
+    var hasEquityForm = false.obs; // Observable for Equity Form presence
 
     final FirebaseFirestore _db = FirebaseFirestore.instance;
     UserModal user = UserModal.empty();
@@ -41,20 +44,16 @@
     Future<void> fetchUserRecord() async {
       try {
         isLoading.value = true;
-         user = await userRepository.fetchUserDetails();
+        user = await userRepository.fetchUserDetails();
 
+        // Check if Equity Form is present
+        hasEquityForm.value = user.equityForm != null && user.equityForm!.isNotEmpty;
 
-        // Only update userImageUrl if it's different to avoid reloading the image unnecessarily
-      print(
-        'this user ${user.email}'
-      );  print(
-        'this user ${user.forms}'
-      );
-
-        isLoading.value = false;
+        print('User email: ${user.email}');
+        print('User Equity Form: ${user.equityForm}');
+        print('Equity Form presence: ${hasEquityForm.value}');
       } catch (e) {
-        print(e.toString());
-
+        print("Error fetching user record: $e");
       } finally {
         isLoading.value = false;
       }

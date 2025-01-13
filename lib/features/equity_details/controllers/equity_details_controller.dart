@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:financial_wellbeing/core/components/snackbar/app_snackbar.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
@@ -22,13 +23,25 @@ class EquityDetailsController extends GetxController {
   RxInt reportedAnnualHousehold = 0.obs;
   RxInt approximateHomeValue = 0.obs;
   RxBool isRequired = false.obs;
+  String? currentUserId;
+  final FirebaseAuth _auth = FirebaseAuth.instance; // Firebase Auth instance
+
 // Variable to store the form ID
   String formId = '';
 
   @override
   void onInit() {
     super.onInit();
+    fetchCurrentUser(); // Fetch current user ID during initialization
     fetchEquityData(); // Fetch data when the controller is initialized
+  }
+
+  Future<void> fetchCurrentUser() async {
+    currentUserId = _auth.currentUser?.uid;
+    print("Current User ID: $currentUserId");
+    if (currentUserId == null) {
+      // AppSnackBar.showError(Get.context!, title: "User not logged in");
+    }
   }
 
   Future<void> fetchEquityData() async {
@@ -36,7 +49,10 @@ class EquityDetailsController extends GetxController {
       isLoading.value = true;
 
       // Query the Equity collection and get the first document
-      final querySnapshot = await _firestore.collection('Equity').get();
+      final querySnapshot = await _firestore
+          .collection('Equity')
+          .where('Userid', isEqualTo: currentUserId)
+          .get();
 
       if (querySnapshot.docs.isNotEmpty) {
         // Get the first document
@@ -54,7 +70,6 @@ class EquityDetailsController extends GetxController {
         reportedAnnualHousehold.value = model.reportedAnnualHousehold ?? 0;
         approximateHomeValue.value = model.approximateHomeValue ?? 0;
         isRequired.value = model.isRequired ?? false;
-
 
         isEquityAvailable.value = true;
         print("Equity data loaded successfully.");
