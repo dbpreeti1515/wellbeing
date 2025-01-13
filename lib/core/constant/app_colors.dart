@@ -33,5 +33,7 @@ class AppColor {
   // State colors
   static const Color warningColor = Color(0xFFB8BB13); // Yellow
   static const Color errorColor = Color(0xFFBB1313); // Red
-  static const Color successColor = Color(0xFF16BB13); // Green
+  static const Color successColor = Color(0xFF16BB13);
+
+  static const transparent= Colors.transparent; // Green
 }

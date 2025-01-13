@@ -1,5 +1,6 @@
 import 'package:financial_wellbeing/core/common/common_widget.dart';
 import 'package:financial_wellbeing/core/constant/app_images.dart';
+import 'package:financial_wellbeing/features/settings/controllers/settingController.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -12,6 +13,7 @@ class SettingsScreen extends StatelessWidget {
   // ignore: use_super_parameters
   SettingsScreen({Key? key}) : super(key: key);
   final switchController = Get.put(SwitchController());
+ final controller = Get.put(SettingController());
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +21,9 @@ class SettingsScreen extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
 
     return Obx((){
-      return controller.isLoading.value?Center(child: CircularProgressIndicator(),):Scaffold(
+      return controller.isLoading.value
+          ?Center(child: CircularProgressIndicator(),)
+          :Scaffold(
           backgroundColor: theme.primaryColor,
           body: SingleChildScrollView(
               child: Padding(

@@ -8,7 +8,9 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:path_provider/path_provider.dart';
+import 'core/network/network_manager.dart';
 import 'core/routes/app_routes.dart';
+import 'core/utils/initial_bindings.dart';
 import 'data/repositories/auth/auth_repository.dart';
 import 'features/mortgage_form/controllers/mortgage_form_controller.dart';
 import 'features/sign_up/views/screen/linkedInScreen.dart';
@@ -22,9 +24,9 @@ void main() async {
 
 
    WidgetsFlutterBinding.ensureInitialized();
+//  await Get.put(NetworkManager()); // Registers the NetworkManager immediately
+ // await InitialBindings().dependencies();
 
-  // await AppLocalStorage.init("user_pref");
-   //await AppLocalStorage.init("user_pref");
 
 
    // try {
@@ -120,6 +122,7 @@ class MyApp extends StatelessWidget {
       routeInformationParser: AppRouter.router.routeInformationParser,
       routerDelegate: AppRouter.router.routerDelegate,
       routeInformationProvider: AppRouter.router.routeInformationProvider,
+
 
       title: 'Financial Wellbeing App',
       theme: theme,
