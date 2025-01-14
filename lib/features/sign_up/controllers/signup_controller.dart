@@ -92,6 +92,8 @@ class SignUpController extends GetxController {
         phoneNumber: phoneNumberController.text.trim(),
         dob: dobController.text.toString(),
         userImage: '',
+        equityForm: Map(),
+        forms: [],
         address: '',
         createdAt: DateTime.now().toString(),
         updatedAt: DateTime.now().toString(),

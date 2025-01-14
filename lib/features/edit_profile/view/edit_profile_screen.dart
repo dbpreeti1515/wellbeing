@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:financial_wellbeing/core/constant/app_colors.dart';
 import 'package:financial_wellbeing/core/constant/app_images.dart';
 import 'package:financial_wellbeing/features/edit_profile/contoller/edit_profile_controller.dart';
@@ -9,9 +11,11 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/get_instance.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:shimmer/shimmer.dart';
 
 import '../../../core/common/common_widget.dart';
 import '../../../core/components/appbar/inner_app_bar.dart';
+import '../../../core/components/image/custom_image_view.dart';
 import '../../../core/constant/app_svg.dart';
 import '../../../core/validator/validator.dart';
 import '../../../theme/theme_helper.dart';
@@ -19,9 +23,11 @@ import '../../sign_up/views/widgets/textfeild.dart';
 
 class EditProfileScreen extends StatelessWidget {
   EditProfileScreen({super.key, required this.isEmailExist});
-  final bool  isEmailExist;
+
+  final bool isEmailExist;
 
   final controller = Get.put(EditProfileController());
+
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
@@ -30,15 +36,15 @@ class EditProfileScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: theme.primaryColor,
-
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(height * 0.08),
-        child: isEmailExist?InnerAppBar(
-          onTap:   (){
-            context.go('/home_screen?index=3');
-          }
-        ):SizedBox(height: height * 0.08,),
-
+        child: isEmailExist
+            ? InnerAppBar(onTap: () {
+                context.go('/home_screen?index=3');
+              })
+            : SizedBox(
+                height: height * 0.08,
+              ),
       ),
       body: SingleChildScrollView(
         child: Padding(
@@ -49,7 +55,7 @@ class EditProfileScreen extends StatelessWidget {
               children: [
                 // SizedBox(height: height * 0.10),
                 Text(
-                  'Edit Profile '+'$isEmailExist',
+                  'Edit Profile ',
                   style: theme.textTheme.headlineLarge?.copyWith(
                     fontSize: width * 0.081,
                     color: Colors.white,
@@ -57,24 +63,73 @@ class EditProfileScreen extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: height * 0.04),
-                Stack(
-                  children: [
-                    Center(
-                      child: Container(
-                        height: 180,
-                        width: 180,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(200),
-                          border: Border.all(color: AppColor.white, width: 5),
+                SizedBox(
+                  height: height * 0.2,
+                  child: Stack(
+                    children: [
+                      // Profile Image with Border
+                      Center(
+                        child: Container(
+                          width: width * 0.4,
+                          height: height * 0.185,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: Colors.white,
+                              // Adjust the border color as per your theme
+                              width: 4, // Border width
+                            ),
+                          ),
+                          child: ClipOval(
+                            child: Obx(() {
+                              if (controller.isProfileImageLoading.value) {
+                                return Shimmer.fromColors(
+                                  baseColor: Colors.grey[300]!,
+                                  highlightColor: Colors.grey[100]!,
+                                  child: Container(
+                                    width: width * 0.4,
+                                    height: height * 0.185,
+                                    color: Colors.white,
+                                  ),
+                                );
+                              } else if (controller.pickedImagePath.value !=
+                                  null) {
+                                // Display the picked image
+                                return Image.file(
+                                  File(controller.pickedImagePath.value!),
+                                  fit: BoxFit.cover,
+                                  width: width * 0.4,
+                                  height: height * 0.185,
+                                );
+                              } else {
+                                // Display the default or existing image
+                                return CustomImageView(
+                                  imagePath: controller.homeScreenController
+                                          .user.userImage!.isNotEmpty
+                                      ? controller
+                                          .homeScreenController.user.userImage
+                                      : AppImage.profileImage1,
+                                  fit: BoxFit.cover,
+                                  width: width * 0.4,
+                                  height: height * 0.185,
+                                );
+                              }
+                            }),
+                          ),
                         ),
-                        child: Image.asset(AppImage.profileImage1),
                       ),
-                    ),
-                    Positioned(
-                        bottom: 9,
-                        right: 90,
-                        child: Image.asset(AppImage.addprofile))
-                  ],
+
+                      // Edit Icon Positioned
+                      Positioned(
+                          bottom: height * 0.015,
+                          right: width * 0.22,
+                          child: InkWell(
+                              onTap: () {
+                                controller.clickEditProfileImage(context);
+                              },
+                              child: Image.asset(AppImage.addprofile)))
+                    ],
+                  ),
                 ),
                 SizedBox(height: height * 0.04),
                 Form(
@@ -102,10 +157,14 @@ class EditProfileScreen extends StatelessWidget {
                         label: 'Email',
                         hintText: 'Enter your Email Address',
                         onChanged: (value) => () {},
-                         validator: (value) => Validator.isEmailValid(value: value),
+                        validator: (value) =>
+                            Validator.isEmailValid(value: value),
                         suffixIcon: Padding(
-                          padding: EdgeInsets.only(right: width* 0.05),
-                          child: Icon(Icons.lock_outline,color: AppColor.white,),
+                          padding: EdgeInsets.only(right: width * 0.05),
+                          child: Icon(
+                            Icons.lock_outline,
+                            color: AppColor.white,
+                          ),
                         ),
                       ),
                       SizedBox(height: height * 0.025),
@@ -114,32 +173,34 @@ class EditProfileScreen extends StatelessWidget {
                         label: 'Mobile Number',
                         hintText: 'Enter your Mobile Number',
                         keyboardType: TextInputType.phone,
-                        validator: (value) => Validator.isNumberValid(value: value),
+                        validator: (value) =>
+                            Validator.isNumberValid(value: value),
                         inputFormatters: [
                           FilteringTextInputFormatter.digitsOnly,
                           LengthLimitingTextInputFormatter(10),
                         ],
-                       // onFieldSubmitted: (_) => focusNodes[3].requestFocus(),
-                      //  focusNode: focusNodes[2],
+                        // onFieldSubmitted: (_) => focusNodes[3].requestFocus(),
+                        //  focusNode: focusNodes[2],
                       ),
                       SizedBox(height: height * 0.025),
-
                       CustomeTextFeild(
                         label: 'Date of Birth',
                         hintText: 'MM/DD/YYYY',
                         controller: controller.dobController,
                         // validator: (value) => Validator.isNameValid(value: value),
                         readOnly: true,
-                        onTap: ()async{
+                        onTap: () async {
                           DateTime? pickedDate = await showDatePicker(
-
                             builder: (BuildContext context, Widget? child) {
                               return Theme(
                                 data: Theme.of(context).copyWith(
                                   colorScheme: ColorScheme.dark(
-                                    primary: AppColor.gold, // Header background color
-                                    onPrimary: Colors.black, // Header text color
-                                    surface: Colors.black, // Dialog background color
+                                    primary: AppColor.gold,
+                                    // Header background color
+                                    onPrimary: Colors.black,
+                                    // Header text color
+                                    surface: Colors.black,
+                                    // Dialog background color
                                     onSurface: Colors.white, // Text color
                                   ),
                                   dialogBackgroundColor: Colors.black,
@@ -147,18 +208,17 @@ class EditProfileScreen extends StatelessWidget {
                                     headlineSmall: TextStyle(
                                       color: AppColor.gold,
                                       fontWeight: FontWeight.bold,
-                                      fontSize: width* 0.051,
+                                      fontSize: width * 0.051,
                                     ), // For the month/year at the top
                                     bodyLarge: TextStyle(
                                       color: Colors.white,
-                                      fontSize: width* 0.041,
+                                      fontSize: width * 0.041,
                                     ), // For the selected date
                                     labelSmall: TextStyle(
                                       color: Colors.white70,
-                                      fontSize: width* 0.036,
+                                      fontSize: width * 0.036,
                                     ), // For the days in the calendar grid
                                   ),
-
                                 ),
                                 child: child!,
                               );
@@ -169,32 +229,30 @@ class EditProfileScreen extends StatelessWidget {
                             lastDate: DateTime(2006),
                           );
 
-
                           if (pickedDate != null) {
                             String formattedDate =
-                            DateFormat('MM/dd/yyyy').format(pickedDate);
+                                DateFormat('MM/dd/yyyy').format(pickedDate);
                             controller.dobController.text = formattedDate;
-
                           }
                         },
 
                         suffixIcon: IconButton(
-
-
-
-                          padding: EdgeInsets.only(right: width* 0.05),
-                          icon: SvgPicture.asset(AppSvg.calendar, ),
-
+                          padding: EdgeInsets.only(right: width * 0.05),
+                          icon: SvgPicture.asset(
+                            AppSvg.calendar,
+                          ),
                           onPressed: () async {
                             DateTime? pickedDate = await showDatePicker(
-
                               builder: (BuildContext context, Widget? child) {
                                 return Theme(
                                   data: Theme.of(context).copyWith(
                                     colorScheme: ColorScheme.dark(
-                                      primary: AppColor.gold, // Header background color
-                                      onPrimary: Colors.black, // Header text color
-                                      surface: Colors.black, // Dialog background color
+                                      primary: AppColor.gold,
+                                      // Header background color
+                                      onPrimary: Colors.black,
+                                      // Header text color
+                                      surface: Colors.black,
+                                      // Dialog background color
                                       onSurface: Colors.white, // Text color
                                     ),
                                     dialogBackgroundColor: Colors.black,
@@ -202,18 +260,17 @@ class EditProfileScreen extends StatelessWidget {
                                       headlineSmall: TextStyle(
                                         color: AppColor.gold,
                                         fontWeight: FontWeight.bold,
-                                        fontSize: width* 0.051,
+                                        fontSize: width * 0.051,
                                       ), // For the month/year at the top
                                       bodyLarge: TextStyle(
                                         color: Colors.white,
-                                        fontSize: width* 0.041,
+                                        fontSize: width * 0.041,
                                       ), // For the selected date
                                       labelSmall: TextStyle(
                                         color: Colors.white70,
-                                        fontSize: width* 0.036,
+                                        fontSize: width * 0.036,
                                       ), // For the days in the calendar grid
                                     ),
-
                                   ),
                                   child: child!,
                                 );
@@ -224,12 +281,10 @@ class EditProfileScreen extends StatelessWidget {
                               lastDate: DateTime(2006),
                             );
 
-
                             if (pickedDate != null) {
                               String formattedDate =
-                              DateFormat('MM/dd/yyyy').format(pickedDate);
+                                  DateFormat('MM/dd/yyyy').format(pickedDate);
                               controller.dobController.text = formattedDate;
-
                             }
                           },
                         ),
@@ -247,22 +302,27 @@ class EditProfileScreen extends StatelessWidget {
                         ],
                       ),
                       SizedBox(height: height * 0.025),
-                      Obx(()=> controller.isLoading.value
-                          ?Center(child: CircularProgressIndicator(),)
-                          :CW.commonElevatedButton(
-                          onPressed: () {
-                             controller.clickOnUpdateProfile(context,goRouter);
-                          },
-                          height: height * 0.06,
-                          width: width,
-                          child: Text(
-                            'Save Changes',
-                            style: theme.textTheme.bodyLarge?.copyWith(
-                              color: theme.primaryColor,
-                              fontWeight: FontWeight.w600,
-                              fontSize: width * 0.041,
-                            ),
-                          ))),
+                      Obx(() => controller.isLoading.value
+                          ? Center(
+                              child: CircularProgressIndicator(
+                                color: Colors.white,
+                              ),
+                            )
+                          : CW.commonElevatedButton(
+                              onPressed: () {
+                                controller.clickOnUpdateProfile(
+                                    context, goRouter);
+                              },
+                              height: height * 0.06,
+                              width: width,
+                              child: Text(
+                                'Save Changes',
+                                style: theme.textTheme.bodyLarge?.copyWith(
+                                  color: theme.primaryColor,
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: width * 0.041,
+                                ),
+                              ))),
                       SizedBox(height: height * 0.1),
                     ],
                   ),
