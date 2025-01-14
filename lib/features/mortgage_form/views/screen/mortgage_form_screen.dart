@@ -41,82 +41,25 @@ class MortgageFormScreen extends StatefulWidget {
   State<MortgageFormScreen> createState() => _MortgageFormScreenState();
 }
 
+
 class _MortgageFormScreenState extends State<MortgageFormScreen> {
-  final controller = Get.put(MortgageFormController());
+  final controller = Get.put(MortgageFormController( ));
 
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
-  @override
-  void initState() {
-    super.initState();
-    if (widget.formid != null) {
-      getFormDataById(widget.formid!);
-      controller.formid.value = widget.formid!;
-    }
+@override
+@override
+void initState() {
+  super.initState(); // Always call super.initState() first
+
+  // Check if formid is not null and not empty
+  if (widget.formid != null && widget.formid!="") {
+    print("Form ID provided: ${widget.formid}");
+    controller.getFormDataById(widget.formid!);
+  } else {
+    print("No Form ID provided.");
   }
-
-  void getFormDataById(String formid) async {
-    try {
-      // Fetch the document data for the given formid
-      DocumentSnapshot snapshot = await _firestore.collection('Assessments').doc(formid).get();
-
-      if (snapshot.exists) {
-        // Map the fetched data into your form fields
-        var formData = snapshot.data() as Map<String, dynamic>;
-        print('Fetched Data: $formData');
-
-        // Common form fields
-        controller.mortgageNameController.text = formData['name'] ?? '';  // 'name' -> mortgageNameController
-        controller.institutionController.text = formData['Institution'] ?? '';  // 'Institution' -> institutionController
-        controller.remainingBalanceController.text = formData['remainingBalance']?.toString() ?? '';  // 'remainingBalance' -> remainingBalanceController
-        controller.creditScoreController.text = formData['creditScore']?.toString() ?? '';  // 'creditScore' -> creditScoreController
-        controller.annualIncomeController.text = formData['reportedAnnualHouseHold']?.toString() ?? '';  // 'reportedAnnualHouseHold' -> annualIncomeController
-        controller.interestRateController.text = formData['interestRate']?.toString() ?? '';  // 'interestRate' -> interestRateController
-        controller.breakFeesController.text = formData['ApproximateFees']?.toString() ?? '';  // 'ApproximateFees' -> breakFeesController
-        controller.selectedTermYear.text = formData['remainingTerm']?.split('/').last ?? '1';  // 'remainingTerm' -> selectedTermYear
-        controller.selectedTermMonth.text = formData['remainingTerm']?.split('/').first ?? '1';  // 'remainingTerm' -> selectedTermMonth
-        controller.selectedPeriodMonth.text = formData['remaingAmortizationPeriod']?.split('/').first ?? '1';  // 'remaingAmortizationPeriod' -> selectedPeriodMonth
-        controller.selectedPeriodYear.text = formData['remaingAmortizationPeriod']?.split('/').last ?? '1';  // 'remaingAmortizationPeriod' -> selectedPeriodYear
-
-        // Loan Assessment & Auto Loan Assessment specific fields
-        // if (formData['FormType'] == 'Loan Assessment' || formData['FormType'] == 'Auto Loan Assessment') {
-        controller.isOpenOrClosed.value = (formData['isOpen'] == true) ? 'Open' : 'Closed';
-        controller.isFixedVariable.value = (formData['isFixed'] == true) ? 'Fixed' : 'Variable';
-
-        // }
-
-        // Mortgage Assessment specific fields
-        if (formData['FormType'] == 'Mortgage Assessment') {
-          controller.homeValueController.text = formData['appoximateHomeValue']?.toString() ?? '';  // 'appoximateHomeValue' -> homeValueController
-          controller.isInsuranceRequired.value = formData['isRequired'] ?? 'No';  // 'isRequired' -> isInsuranceRequired
-          controller.insurancePremiumController.text = formData['insurancePremium']?.toString() ?? '';  // 'insurancePremium' -> insurancePremiumController
-          controller.isCurrentlyEmployed.value = (formData['currentlyEmployed'] == true) ? 'Yes' : 'No';
-        }
-
-        // Credit Card Assessment specific fields
-        if (formData['FormType'] == 'Credit Card Assessment') {
-          controller.programNameController.text = formData['programName'] ?? '';  // 'programName' -> programNameController
-          controller.creditLimitController.text = formData['creditLimit']?.toString() ?? '';  // 'creditLimit' -> creditLimitController
-          controller.annualFeesController.text = formData['annualFees']?.toString() ?? '';  // 'annualFees' -> annualFeesController
-          controller.otherRewardController.text = formData['otherRecord'] ?? '';  // 'otherRecord' -> otherRewardController
-          controller.pointEarnedController.text = formData['pointEarnedSpent']?.toString() ?? '';  // 'pointEarnedSpent' -> pointSpentController
-          controller.travelPoints.value = formData['travelPoint'] ?? 'None';  // 'travelPoint' -> travelPoints
-          controller.selectedRating.value = formData['prestige'] ?? 'None';  // 'travelPoint' -> travelPoints
-          // controller.pr
-        }
-        // isDataFetched.value = true; // Mark data as fetched
-
-        // update();
-        // To refresh any reactive variables if using GetX
-      } else {
-        // Handle the case where the document is not found
-        print('No document found with the given form id: $formid');
-      }
-    } catch (e) {
-      // Handle any errors
-      print('Error fetching form data: $e');
-    }
-  }
+}
   @override
   Widget build(BuildContext context) {
     final mortgageController = Get.put(MortgageController(formid: widget.formid));

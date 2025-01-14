@@ -29,10 +29,10 @@ class MortgageController extends GetxController {
     super.onInit();
 
     // Check if formid is not null before calling the method
-    print(["121212121",formid]);
+    // print(["121212121",formid]);
     if (formid != null) {
       // getFormDataById(formid!); // Use the non-null formid by using the '!' operator
-      print("Fetching data for formid: $formid");
+      // print("Fetching data for formid: $formid");
     } else {
       print("No formid provided");
     }

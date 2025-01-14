@@ -73,22 +73,13 @@ class Dialogs {
                             buttonColor: AppColor.borderColor,
 
                             onPressed: (){
-                          //  print(currentAssessment);
-                            // if(currentAssessment=="Equity Assessment"){
-                            //
-                            //   context.pushNamed(RouteConstants.equityDetailsScreen,);
-                            //   context.pop();
-                            //
-                            // }else {
+
                             print('mortgage screen called');
                               context.pushNamed(
                                   RouteConstants.mortgageFormScreen,
                                   extra: [currentAssessment, ""]);
-                            print('mortgage screen works');
-
                               context.pop();
-                            print('mortgage screen end');
-                         //   }
+
 
 
                         }, child: Text("Proceed",style: theme.textTheme.bodyLarge?.copyWith(fontSize: width* 0.041,

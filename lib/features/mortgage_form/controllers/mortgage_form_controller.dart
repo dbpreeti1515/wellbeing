@@ -13,6 +13,8 @@ import '../../../data/models/mortgageModel.dart';
 import '../../sign_up/views/widgets/textfeild.dart';
 
 class MortgageFormController extends GetxController {
+  MortgageFormController();
+
   static MortgageFormController get instance => Get.find();
   var formid = ''.obs; // Observable for formid
 
@@ -83,6 +85,7 @@ class MortgageFormController extends GetxController {
   void hidePopup() {
     isPopupVisible.value = false;
   }
+@override
 
   void initializeForm(String formType) {
     if (formType == 'Loan Assessment' || formType == 'Auto Loan Assessment') {
@@ -138,6 +141,68 @@ class MortgageFormController extends GetxController {
         isCurrentlyEmployed.value = '';
         pointSpentController.text = '';
         break;
+    }
+  }
+  void getFormDataById(String formid) async {
+    try {
+      // Fetch the document data for the given formid
+      DocumentSnapshot snapshot = await _firestore.collection('Assessments').doc(formid).get();
+
+      if (snapshot.exists) {
+        // Map the fetched data into your form fields
+        var formData = snapshot.data() as Map<String, dynamic>;
+        print('Fetched Data: $formData');
+
+        // Common form fields
+        mortgageNameController.text = formData['name'] ?? '';  // 'name' -> mortgageNameController
+        institutionController.text = formData['Institution'] ?? '';  // 'Institution' -> institutionController
+        remainingBalanceController.text = formData['remainingBalance']?.toString() ?? '';  // 'remainingBalance' -> remainingBalanceController
+        creditScoreController.text = formData['creditScore']?.toString() ?? '';  // 'creditScore' -> creditScoreController
+        annualIncomeController.text = formData['reportedAnnualHouseHold']?.toString() ?? '';  // 'reportedAnnualHouseHold' -> annualIncomeController
+        interestRateController.text = formData['interestRate']?.toString() ?? '';  // 'interestRate' -> interestRateController
+        breakFeesController.text = formData['ApproximateFees']?.toString() ?? '';  // 'ApproximateFees' -> breakFeesController
+        selectedTermYear.text = formData['remainingTerm']?.split('/').last ?? '1';  // 'remainingTerm' -> selectedTermYear
+        selectedTermMonth.text = formData['remainingTerm']?.split('/').first ?? '1';  // 'remainingTerm' -> selectedTermMonth
+        selectedPeriodMonth.text = formData['remaingAmortizationPeriod']?.split('/').first ?? '1';  // 'remaingAmortizationPeriod' -> selectedPeriodMonth
+        selectedPeriodYear.text = formData['remaingAmortizationPeriod']?.split('/').last ?? '1';  // 'remaingAmortizationPeriod' -> selectedPeriodYear
+
+        // Loan Assessment & Auto Loan Assessment specific fields
+        // if (formData['FormType'] == 'Loan Assessment' || formData['FormType'] == 'Auto Loan Assessment') {
+        isOpenOrClosed.value = (formData['isOpen'] == true) ? 'Open' : 'Closed';
+        isFixedVariable.value = (formData['isFixed'] == true) ? 'Fixed' : 'Variable';
+
+        // }
+
+        // Mortgage Assessment specific fields
+        if (formData['FormType'] == 'Mortgage Assessment') {
+          homeValueController.text = formData['appoximateHomeValue']?.toString() ?? '';  // 'appoximateHomeValue' -> homeValueController
+          isInsuranceRequired.value = formData['isRequired'] ?? 'No';  // 'isRequired' -> isInsuranceRequired
+          insurancePremiumController.text = formData['insurancePremium']?.toString() ?? '';  // 'insurancePremium' -> insurancePremiumController
+          isCurrentlyEmployed.value = (formData['currentlyEmployed'] == true) ? 'Yes' : 'No';
+        }
+
+        // Credit Card Assessment specific fields
+        if (formData['FormType'] == 'Credit Card Assessment') {
+          programNameController.text = formData['programName'] ?? '';  // 'programName' -> programNameController
+          creditLimitController.text = formData['creditLimit']?.toString() ?? '';  // 'creditLimit' -> creditLimitController
+          annualFeesController.text = formData['annualFees']?.toString() ?? '';  // 'annualFees' -> annualFeesController
+          otherRewardController.text = formData['otherRecord'] ?? '';  // 'otherRecord' -> otherRewardController
+          pointEarnedController.text = formData['pointEarnedSpent']?.toString() ?? '';  // 'pointEarnedSpent' -> pointSpentController
+          travelPoints.value = formData['travelPoint'] ?? 'None';  // 'travelPoint' -> travelPoints
+          selectedRating.value = formData['prestige'] ?? 'None';  // 'travelPoint' -> travelPoints
+          // controller.pr
+        }
+        // isDataFetched.value = true; // Mark data as fetched
+
+        // update();
+        // To refresh any reactive variables if using GetX
+      } else {
+        // Handle the case where the document is not found
+        print('No document found with the given form id: $formid');
+      }
+    } catch (e) {
+      // Handle any errors
+      print('Error fetching form data: $e');
     }
   }
 
