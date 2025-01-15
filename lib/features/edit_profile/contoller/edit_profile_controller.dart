@@ -53,7 +53,6 @@ class EditProfileController extends GetxController {
     dobController.text = homeScreenController.user.dob??'';
     phoneNumberController.text = homeScreenController.user.phoneNumber??'';
 
-    print('profile image ${homeScreenController.user.userImage}');
 
     super.onInit();
   }
@@ -73,80 +72,64 @@ class EditProfileController extends GetxController {
 
 
 
-  void clickOnUpdateProfile(BuildContext context,GoRouter goRouter) async {
+  void clickOnUpdateProfile(BuildContext context, GoRouter goRouter) async {
     try {
       // Start Loading
       isLoading.value = true;
 
-      print(1);
-      // Check Internet connectivity
-      // final isConnected = await NetworkManager.instance.isConnected();
-      // if (!isConnected) {
-      //   AppSnackBar.showError(context, title: AppText.noInternetMessage);
-      //   CM.showSnackBar(
-      //     message: AppText.noInternetMessage,context: context
-      //   );
-      //   // Remove Loader
-      //   isLoading.value = false;
-      //   return;
-      // }
-      print(2);
-
-      // Form Validation
+      // Validate Form
       if (!formKey.currentState!.validate()) {
-        // Remove Loader
         isLoading.value = false;
         return;
       }
-      print(3);
-      final imageUrl =
-      await userRepository.uploadImage('Users/Images/Profile', pickedFile);
-      Map<String, dynamic> profileDetails = {
-        'first_name': firstNameController.text.trim(),
-        'last_name': lastNameController.text.trim(),
 
-        'phone_number': phoneNumberController.text.trim(),
-        'dob': dobController.text.trim(),
-        'updated_at': DateTime.now().toString(),
-        'address':streetAddressController.text.trim(),
-        'userImage':imageUrl
-        // if(pickedImagePath.value !=
-        //     null)
+      // Check if a new image was picked and upload it
+      String? imageUrl;
+      if (pickedFile != null) {
+        imageUrl = await userRepository.uploadImage('Users/Images/Profile', pickedFile);
+      }
 
-      };
-   
+      // Create an updated UserModal instance
+      UserModal updatedUser = UserModal(
+        id: homeScreenController.user.id,
+        firstName: firstNameController.text.trim(),
+        lastName: lastNameController.text.trim(),
+        email: emailController.text.trim(),
+        phoneNumber: phoneNumberController.text.trim(),
+        dob: dobController.text.trim(),
+        address: streetAddressController.text.trim(),
+        updatedAt: DateTime.now().toString(),
+        userImage: imageUrl ?? homeScreenController.user.userImage,
+      );
+
+      // Convert the updated user to JSON
+      Map<String, dynamic> profileDetails = updatedUser.toJson();
+
+      // Update Firestore document
       await userRepository.updateSingleField(profileDetails);
-      print(4);
-
-      print('file stored');
-  
-
-
-
-      // Remove Loader
-
 
       // Show Success Message
       CM.showSnackBar(
-        message: 'Profile updated successfully', context: context,
+        message: 'Profile updated successfully',
+        context: context,
       );
-      print(5);
+
+      // Update Local User Data
+      homeScreenController.user = updatedUser;
+
+      // Update UI and navigate back
       settingController.updateUserProfile();
       context.go('/home_screen?index=3');
-      print(6);
-      // Move to Verify Email Screen
+
+      // Stop Loading
       isLoading.value = false;
-
-    } catch (e,stackTrace) {
-      // Remove Loader
+    } catch (e, stackTrace) {
+      // Handle Errors
       isLoading.value = false;
-      print(7);
-      // Show some Generic Error to the user'
-      //CM.showSnackBar(message: e.toString());
-      print('error ${e} and ${stackTrace}');
-
-
-      throw Exception(e.toString());
+      print('Error updating profile: $e');
+      print('StackTrace: $stackTrace');
+      CM.showSnackBar(message: 'Error updating profile: ${e.toString()}', context: context);
     }
   }
+
 }

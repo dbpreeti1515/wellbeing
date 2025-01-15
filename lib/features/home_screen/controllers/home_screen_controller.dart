@@ -49,7 +49,7 @@ import '../../../data/models/user_modal.dart';
         // Check if Equity Form is present
         hasEquityForm.value = user.equityForm != null && user.equityForm!.isNotEmpty;
 
-        print('User email: ${user.email}');
+        print('User email: ${user.userImage}');
         print('User Equity Form: ${user.equityForm}');
         print('Equity Form presence: ${hasEquityForm.value}');
       } catch (e) {

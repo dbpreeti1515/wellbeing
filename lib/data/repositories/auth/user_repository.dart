@@ -47,6 +47,8 @@ class UserRepository extends GetxController {
           .doc(AuthRepository.instance.authUser?.uid)
           .get();
 
+
+
       if (documentSnapshot.exists) {
         return UserModal.fromSnapshot(documentSnapshot);
       } else {

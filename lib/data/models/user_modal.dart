@@ -11,8 +11,8 @@ class UserModal {
   String? dob;
   String? createdAt;
   String? updatedAt;
-  String? userImage; // New field for user image
-  Map<String, dynamic>? equityForm; // New field for equity form
+  String? userImage; // Field for user image
+  Map<String, dynamic>? equityForm; // Field for equity form
   List<Map<String, dynamic>>? forms; // Optional field for forms
 
   UserModal({
@@ -27,7 +27,7 @@ class UserModal {
     this.createdAt,
     this.updatedAt,
     this.userImage,
-    this.equityForm, // Initialize equityForm
+    this.equityForm,
     this.forms,
   });
 
@@ -92,7 +92,9 @@ class UserModal {
   factory UserModal.fromSnapshot(DocumentSnapshot<Map<String, dynamic>> document) {
     try {
       final data = document.data();
+      print('Raw Firestore data: $data'); // Debug print
       if (data != null) {
+        print('Extracted userImage: ${data['user_image']}'); // Debug print
         return UserModal(
           status: data['status'] ?? true,
           id: data['id'] ?? '',
@@ -104,7 +106,7 @@ class UserModal {
           dob: data['dob'] ?? '',
           createdAt: data['created_at'] ?? '',
           updatedAt: data['updated_at'] ?? '',
-          userImage: data['user_image'] ?? '', // Extract userImage
+          userImage: data['user_image'] ?? '', // Match field name exactly
           equityForm: data['Equity Form'], // Extract Equity Form
           forms: data['forms'] != null
               ? List<Map<String, dynamic>>.from(data['forms'])
