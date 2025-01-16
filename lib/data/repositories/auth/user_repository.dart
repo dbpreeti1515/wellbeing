@@ -13,7 +13,6 @@ import '../../exceptions/firebase_exception.dart';
 import '../../exceptions/format_exception.dart';
 import '../../exceptions/platform_exception_handler.dart';
 
-
 import '../../models/user_modal.dart';
 import 'auth_repository.dart';
 
@@ -25,8 +24,7 @@ class UserRepository extends GetxController {
   // Function to store user data in Firestore.
   Future<void> saveUserRecord(UserModal user) async {
     try {
-      await _db.collection("Users").doc(user.id).set(
-          user.toJson());
+      await _db.collection("Users").doc(user.id).set(user.toJson());
     } on FirebaseException catch (e) {
       throw AppFirebaseException(e.code).message;
     } on FormatException catch (_) {
@@ -46,8 +44,6 @@ class UserRepository extends GetxController {
           .collection("Users")
           .doc(AuthRepository.instance.authUser?.uid)
           .get();
-
-
 
       if (documentSnapshot.exists) {
         return UserModal.fromSnapshot(documentSnapshot);
@@ -73,7 +69,8 @@ class UserRepository extends GetxController {
       await _db
           .collection("Users")
           .doc(AuthRepository.instance.authUser?.uid)
-          .update(json).then((_) {
+          .update(json)
+          .then((_) {
         print("User data updated successfully");
       });
     } on FirebaseException catch (e) {
@@ -104,35 +101,32 @@ class UserRepository extends GetxController {
     }
   }
 
-
 //Upload any Image
-Future<String> uploadImage(String path, XFile image) async {
-  try {
-    final ref = FirebaseStorage.instance.ref(path).child(image.name);
-    await ref.putFile(File(image.path));
-    final url = await ref.getDownloadURL();
-    return url;
-  } on FirebaseException catch (e) {
-    throw AppFirebaseException(e.code).message;
-  } on FormatException catch (_) {
-    throw const FormatExceptionHandler();
-  } on PlatformException catch (e) {
-    throw PlatformExceptionHandler(e.code).message;
-  } catch (e) {
-    print(e);
-    throw 'Something wen wrong. Please try again';
+  Future<String> uploadImage(String path, XFile image) async {
+    try {
+      final ref = FirebaseStorage.instance.ref(path).child(image.name);
+      await ref.putFile(File(image.path));
+      final url = await ref.getDownloadURL();
+      return url;
+    } on FirebaseException catch (e) {
+      throw AppFirebaseException(e.code).message;
+    } on FormatException catch (_) {
+      throw const FormatExceptionHandler();
+    } on PlatformException catch (e) {
+      throw PlatformExceptionHandler(e.code).message;
+    } catch (e) {
+      print(e);
+      throw 'Something wen wrong. Please try again';
+    }
   }
-}
 
 // Upload List of Images and Give List of downloaded Urls
-Future<List<String>> uploadImages(List<XFile> images) async {
-  List<String> downloadUrls = [];
-  for (int i = 0; i < images.length; i++) {
-    String url = await uploadImage("Users/KYC/Documents/", images[i]);
-    downloadUrls.add(url);
+  Future<List<String>> uploadImages(List<XFile> images) async {
+    List<String> downloadUrls = [];
+    for (int i = 0; i < images.length; i++) {
+      String url = await uploadImage("Users/KYC/Documents/", images[i]);
+      downloadUrls.add(url);
+    }
+    return downloadUrls;
   }
-  return downloadUrls;
 }
-
-}
-
