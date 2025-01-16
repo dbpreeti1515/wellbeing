@@ -98,6 +98,7 @@ void initState() {
             child: InnerAppBar(
               onTap: (){
                 controller.clearFormFields();
+                // context.goNamed('/home_screen?index=0');
                 GoRouter.of(context).pop();
               },
             ),

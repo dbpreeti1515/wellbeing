@@ -75,12 +75,14 @@ class MortgageModel {
   String? docid;  // This should be the product ID or document ID
   bool? isOpen;
   DateTime? renewalDate;
+  DateTime? createdAt;
 
   MortgageModel({
     this.FormType,
     this.isOpen,
     this.renewalDate,
     this.docid,
+    this.createdAt,
   });
 
   static MortgageModel fromSnapshot(DocumentSnapshot<Map<String, dynamic>> doc) {
@@ -89,13 +91,18 @@ class MortgageModel {
       docid: doc.id,  // Store the document ID as the product ID
       isOpen: doc.data()?['isOpen'],
       renewalDate: (doc.data()?['createdAt'] as Timestamp?)?.toDate(),
+      createdAt: (doc.data()?['createdAt'] as Timestamp?)?.toDate(),
     );
   }
 }
 
 class ProductController extends GetxController {
+  static ProductController get instance=> Get.find();
+
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   final products = <Product>[].obs;
+  var currentAssessment = ''.obs;
+
 
   ProductController() {
     fetchAndSetProducts();
@@ -147,7 +154,7 @@ class ProductController extends GetxController {
       }
 
       // Map the fetched assessments to Product objects
-      products.value = allAssessments.map((assessment) {
+      products.value = allAssessments.map(( assessment) {
         // Format renewalDate if available
         String formattedDate = 'N/A'; // Default value if renewalDate is null
         if (assessment.renewalDate != null) {
@@ -160,6 +167,7 @@ class ProductController extends GetxController {
           renewalDate: formattedDate, // Pass the formatted date string
           renewalStatus: assessment.isOpen == true ? 'Open' : 'Closed',
           id: assessment.docid ?? "",
+          createdAt: assessment.createdAt,
         );
       }).toList();
 

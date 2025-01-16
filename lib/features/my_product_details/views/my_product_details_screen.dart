@@ -107,6 +107,7 @@ class _MyProductDetailsScreenState extends State<MyProductDetailsScreen> {
         preferredSize: Size.fromHeight(height * 0.06),
         child:  InnerAppBar(
           onTap: (){
+            // context.pop();
             context.go('/home_screen?index=1');
           },
         ),
@@ -201,6 +202,35 @@ class _MyProductDetailsScreenState extends State<MyProductDetailsScreen> {
             // }
                     child: Text(
                       'Edit Details',
+                      style: theme.textTheme.bodyLarge?.copyWith(
+                        fontSize: width * 0.041,
+                        color: AppColor.primary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: height * 0.03),
+                  CW.commonElevatedButton(
+                    height: height * 0.06,
+                    width: width * 0.9,
+                    onPressed: () {
+                      context.go('/home_screen?index=1');
+                          // context.pushNamed(RouteConstants.bottomNavigation,);
+
+                      //   if(product.formType =="Equity Form"){
+                    //     context.pushNamed(RouteConstants.equityDetailsScreen,extra:  product.id);
+                    //   }else
+                    //     context.pushNamed(RouteConstants.mortgageFormScreen , extra: [product.formType, product.id],);
+                    },
+
+                    //           if(controller.currentAssessment.value=='Equity Assessment'){
+                    // context.pushNamed(RouteConstants.equityDetailsScreen,);
+                    // }else{
+                    // context.pushNamed(
+                    // RouteConstants.mortgageFormScreen,extra:[controller.currentAssessment.value,""]);
+                    // }
+                    child: Text(
+                      'Begin AI Assessment ',
                       style: theme.textTheme.bodyLarge?.copyWith(
                         fontSize: width * 0.041,
                         color: AppColor.primary,

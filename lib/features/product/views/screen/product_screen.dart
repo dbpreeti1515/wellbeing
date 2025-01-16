@@ -3,8 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../core/common/common_widget.dart';
 import '../../../../core/components/divider/common_divider.dart';
+import '../../../../core/components/dropdown/customDropdown.dart';
 import '../../../../core/constant/app_colors.dart';
+import '../../../../core/constant/app_images.dart';
+import '../../../../core/constant/app_list.dart';
 import '../../../../core/routes/route_constant.dart';
 import '../../../../theme/theme_helper.dart';
 import '../../controllers/product_controller.dart';
@@ -28,22 +32,83 @@ class ProductsScreen extends StatelessWidget {
         padding: EdgeInsets.symmetric(
             horizontal: width * 0.07, vertical: height * 0.00),
         child: Obx(
-          () {
+              () {
             if (controller.products.isEmpty) {
-              return Center(
-                child: CircularProgressIndicator(),
+              // Empty state UI
+              return Container(
+                width: width,
+                height: height,
+                decoration: BoxDecoration(
+                  image: DecorationImage(
+                    alignment: Alignment.topCenter,
+                    image: AssetImage(AppImage.no_equity),
+                  ),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Text(
+                      'No Product',
+                      style: theme.textTheme.headlineSmall
+                          ?.copyWith(fontSize: width * 0.051),
+                    ),
+                    SizedBox(height: height * 0.02),
+                    Text(
+                      'You haven\'t added any financial products yet. Add a product to get personalized insights and recommendations.',
+                      style: theme.textTheme.bodyMedium
+                          ?.copyWith(fontSize: width * 0.036),
+                      textAlign: TextAlign.center,
+                    ),
+                    SizedBox(height: height * 0.01),
+                    CustomDropDown(
+                      label: "New Assessments",
+                      options: AppList.assessmentList,
+                      selected: controller.currentAssessment,
+                      labelStyle: theme.textTheme.titleMedium
+                          ?.copyWith(fontSize: width * 0.041),
+                      hintText: 'Select an Assessment',
+                    ),
+                    SizedBox(height: height * 0.02),
+                    Container(
+                      child: CW.commonElevatedButton(
+                        onPressed: () {
+                          context.pushNamed(
+                            RouteConstants.mortgageFormScreen,
+                            extra: [
+                              controller.currentAssessment.value,
+                              ""
+                            ],
+                          );
+                        },
+                        height: height * 0.06,
+                        width: width * 0.90,
+                        child: Text(
+                          'Begin Assessment',
+                          style: theme.textTheme.bodyLarge?.copyWith(
+                            color: theme.primaryColor,
+                            fontWeight: FontWeight.w600,
+                            fontSize: width * 0.041,
+                          ),
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: height * 0.05),
+                  ],
+                ),
+              );
+            } else {
+              // List of products
+              return ListView.builder(
+                itemCount: controller.products.length,
+                itemBuilder: (context, index) {
+                  final product = controller.products[index];
+                  return ProductCard(product: product);
+                },
               );
             }
-
-            return ListView.builder(
-              itemCount: controller.products.length,
-              itemBuilder: (context, index) {
-                final product = controller.products[index];
-                return ProductCard(product: product);
-              },
-            );
           },
-        ),
+        )
+        ,
       ),
     );
   }
