@@ -21,6 +21,8 @@ class EquityDetailsController extends GetxController {
   RxBool currentlyEmployed = false.obs;
   RxDouble creditScore = 0.0.obs;
   RxInt reportedAnnualHousehold = 0.obs;
+  RxInt totalMortagagesValue = 0.obs;
+  RxInt totalEquityValue = 0.obs;
   RxInt approximateHomeValue = 0.obs;
   RxBool isRequired = false.obs;
   String? currentUserId;
@@ -62,6 +64,8 @@ class EquityDetailsController extends GetxController {
         EquityModel model = EquityModel.fromJson(doc.data());
 
         // Update observable fields
+        totalEquityValue.value = model.totalEquityValue ?? 0;
+        totalMortagagesValue.value = model.mortgageValue ?? 0;
         formType.value = model.FormType ?? '';
         propertyValue.value = model.propertyValue ?? 0;
         assetValue.value = model.assetValue ?? 0;

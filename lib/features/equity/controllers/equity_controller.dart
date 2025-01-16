@@ -13,6 +13,7 @@ class EquityController extends GetxController {
   var isEstimateEnabled = false.obs;
   var isConsentGiven = false.obs;
   var isLoading = false.obs;
+  int totalEquity = 0;
   final morgageController = MortgageFormController.instance;
   final formKey = GlobalKey<FormState>();
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
@@ -20,6 +21,7 @@ class EquityController extends GetxController {
   // TextEditingController for each field
   final totalPropertiesValueController = TextEditingController();
   final totalOtherAssetsValueController = TextEditingController();
+  final totalMortagagesValueController = TextEditingController();
   final employmentStatusController = TextEditingController();
   final creditScoreController = TextEditingController();
   final annualHouseholdIncomeController = TextEditingController();
@@ -45,7 +47,6 @@ class EquityController extends GetxController {
     }
   }
   void onSubmitted(BuildContext context, String? formid) async {
-
     try {
       // Start Loading
       isLoading.value = true;
@@ -66,22 +67,32 @@ class EquityController extends GetxController {
         return;
       }
 
-
       // Populate EquityModel with form data
       EquityModel model = EquityModel();
-      model.Userid =currentUserId;
+      model.Userid = currentUserId;
       model.FormType = "Equity Form";
+      model.mortgageValue = int.tryParse(totalMortagagesValueController.text);
       model.propertyValue = int.tryParse(totalPropertiesValueController.text);
       model.assetValue = int.tryParse(totalOtherAssetsValueController.text);
-      model.currentlyEmployed = employmentStatusController.text == 'Yes';
+      model.currentlyEmployed = yesorno.value == 'Yes';
       model.creditScore = double.tryParse(creditScoreController.text);
-      model.reportedAnnualHousehold = int.tryParse(annualHouseholdIncomeController.text);
+      model.reportedAnnualHousehold =
+          int.tryParse(annualHouseholdIncomeController.text);
       model.approximateHomeValue = int.tryParse(homeValueController.text);
-      // model.isRequired = isEstimateEnabled.value;
+
+      // Calculate Total Equity
+      int totalAssets = (model.propertyValue ?? 0) +
+          (model.assetValue ?? 0) +
+          (model.reportedAnnualHousehold ?? 0);
+      totalEquity = totalAssets - (model.mortgageValue ?? 0);
+
+      // Add Total Equity to model
+      model.totalEquityValue = totalEquity;
 
       // Convert model to a map for Firestore
       final data = model.toJson();
       data['createdAt'] = DateTime.now(); // Add server timestamp
+      data['totalEquity'] = totalEquity; // Save calculated equity
 
       // Reference to the Equity collection
       final equityCollection = _firestore.collection('Equity');
@@ -96,6 +107,7 @@ class EquityController extends GetxController {
         formid = formRef.id; // Set formid to the newly generated document ID
         print("${model.FormType} data saved successfully. Document ID: ${formRef.id}");
       }
+
       final user = FirebaseAuth.instance.currentUser;
 
       if (user != null) {
@@ -104,34 +116,22 @@ class EquityController extends GetxController {
           'Equity Form': {
             'formId': formid,
             'createdAt': DateTime.now(), // Add a timestamp for the latest update
+            'totalEquity': totalEquity, // Save total equity in the user's document
           },
         });
-        print("Form reference added to user's main document.$formid");
+        print("Form reference added to user's main document. Form ID: $formid");
 
-        // Navigate to the product details screen with the correct form ID
-        // MortgageFormController.instance.regenerateFormKey();
-        context.pushReplacementNamed(
-          RouteConstants.bottomNavigation,
-           // Use the formid (either provided or newly generated)
-        );
+        // Navigate to the next screen
+        context.pushReplacementNamed(RouteConstants.bottomNavigation);
 
         // Clear form fields
         clearFormFields();
 
         // Optional: Show success message
-        // AppSnackBar.showSuccess(
-        //   message: 'Your mortgage form has been successfully submitted!',
-        // );
+        AppSnackBar.showSuccess(context, title: "Form submitted successfully!");
       } else {
         print("No user is logged in. Cannot update user data with form reference.");
       }
-
-      // Clear form fields
-      // clearFormFields();
-
-
-      // Show Success Message
-      AppSnackBar.showSuccess(context, title: "Form submitted successfully");
     } catch (e) {
       print("Error submitting form: $e");
       AppSnackBar.showError(context, title: "Error submitting form");
@@ -149,17 +149,20 @@ class EquityController extends GetxController {
       if (doc.exists) {
         // Map data to EquityModel
         EquityModel model = EquityModel.fromJson(doc.data()!);
+        print(model.toJson());
 
         // Populate controllers
+        totalEquity = model.totalEquityValue ?? 0;
+        totalMortagagesValueController.text = model.mortgageValue?.toString() ?? '';
         totalPropertiesValueController.text = model.propertyValue?.toString() ?? '';
         totalOtherAssetsValueController.text = model.assetValue?.toString() ?? '';
-        employmentStatusController.text = model.currentlyEmployed == true ? 'Yes' : 'No';
+        yesorno.value = model.currentlyEmployed == true ? 'Yes' : 'No';
         creditScoreController.text = model.creditScore?.toString() ?? '';
         annualHouseholdIncomeController.text = model.reportedAnnualHousehold?.toString() ?? '';
         homeValueController.text = model.approximateHomeValue?.toString() ?? '';
         isEstimateEnabled.value = model.isRequired ?? false;
 
-        print("Equity data loaded successfully.");
+        print("Equity data loaded successfully.model.toJson()");
       } else {
         print("No equity data found");
       }
@@ -172,6 +175,8 @@ class EquityController extends GetxController {
   }
   void clearFormFields() {
     // Equity-related fields
+
+    totalMortagagesValueController.clear();
     totalPropertiesValueController.clear();
     totalOtherAssetsValueController.clear();
     employmentStatusController.clear();
@@ -186,6 +191,7 @@ class EquityController extends GetxController {
   @override
   void onClose() {
     // Dispose of controllers to prevent memory leaks
+    totalMortagagesValueController.dispose();
     totalPropertiesValueController.dispose();
     totalOtherAssetsValueController.dispose();
     employmentStatusController.dispose();

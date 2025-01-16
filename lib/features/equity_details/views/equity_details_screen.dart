@@ -98,7 +98,7 @@ class EquityDetailsScreen extends StatelessWidget {
                             ),),
 
                           Text(
-                            '\$75,000',
+                            '\$${controller.totalEquityValue.toString()}',
                             style: theme.textTheme.headlineSmall?.copyWith(
                                 fontWeight: FontWeight.w600,
                                 fontSize: width * 0.071),
@@ -122,9 +122,15 @@ class EquityDetailsScreen extends StatelessWidget {
                             fontWeight: FontWeight.w300,
                             color: Colors.white,
                           ),
+                          // DetailsRow(
+                          //   label: 'Total Value of all Mortgages:',
+                          //   value: "\$${controller.totalMortagagesValue.toString()}",
+                          //   fontWeight: FontWeight.w300,
+                          //   color: Colors.white,
+                          // ),
                           DetailsRow(
                             label: 'Credit Score:',
-                            value: "\$${controller.creditScore.toString()}",
+                            value: "${controller.creditScore.toString()}",
                             fontWeight: FontWeight.w300,
                             color: Colors.white,
                           ),
@@ -136,7 +142,7 @@ class EquityDetailsScreen extends StatelessWidget {
                           ),
                           DetailsRow(
                             label: 'Total Value of all Mortgages:',
-                            value: '\$25000',
+                            value: '\$${controller.totalMortagagesValue}',
                             fontWeight: FontWeight.w300,
                             color: Colors.white,
                           ),

@@ -46,11 +46,14 @@ class _EquityScreenState extends State<EquityScreen> {
         EquityModel model = EquityModel.fromJson(snapshot.data()!);
 
         // Populate the form fields using the controller
+
         controller.totalPropertiesValueController.text =
             model.propertyValue?.toString() ?? '';
         controller.totalOtherAssetsValueController.text =
             model.assetValue?.toString() ?? '';
-        controller.employmentStatusController.text =
+        controller.totalMortagagesValueController.text =
+            model.mortgageValue?.toString() ?? '';
+        controller.yesorno.value =
         model.currentlyEmployed == true ? 'Yes' : 'No';
         controller.creditScoreController.text =
             model.creditScore?.toString() ?? '';
@@ -109,6 +112,14 @@ class _EquityScreenState extends State<EquityScreen> {
                 validator: (value) => Validator.isValid(value: value, title: 'Total Value of Other Assets'),
               ),
               SizedBox(height: height * 0.025),
+              CustomeTextFeild(
+                label: "Total Value of all Mortagages",
+                hintText: "Enter the total value of all mortagages",
+                controller: controller.totalMortagagesValueController,
+                keyboardType: TextInputType.number,
+                validator: (value) => Validator.isValid(value: value, title: 'Total Value of all Mortagages'),
+              ),
+              SizedBox(height: height * 0.025),
               CustomDropDown(
                 label: "Are you Currently Employed",
                 options: AppList.yesNo,
@@ -133,16 +144,16 @@ class _EquityScreenState extends State<EquityScreen> {
 
               ),
               SizedBox(height: height * 0.025),
-              CustomeTextFeild(
-                label: "Approximate Value Of Your Home",
-                hintText: "Enter Reported Approximate Home Value",
-                keyboardType: TextInputType.phone,
-                controller: controller.homeValueController,
-                validator: (value) => Validator.isValid(value: value, title: 'Approximate Value Of Your Home'),
-
-
-              ),
-              SizedBox(height: height * 0.025),
+              // CustomeTextFeild(
+              //   label: "Approximate Value Of Your Home",
+              //   hintText: "Enter Reported Approximate Home Value",
+              //   keyboardType: TextInputType.phone,
+              //   controller: controller.homeValueController,
+              //   validator: (value) => Validator.isValid(value: value, title: 'Approximate Value Of Your Home'),
+              //
+              //
+              // ),
+              // SizedBox(height: height * 0.025),
               Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,

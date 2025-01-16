@@ -166,6 +166,8 @@ class EquityModel {
   String? FormType;
   String? Userid;
   int? propertyValue;
+  int? totalEquityValue;
+  int? mortgageValue;
   int? assetValue;
   bool? currentlyEmployed;
   double? creditScore;
@@ -177,7 +179,9 @@ class EquityModel {
   EquityModel({
     this.FormType,
     this.Userid,
+    this.totalEquityValue,
     this.propertyValue,
+    this.mortgageValue,
     this.assetValue,
     this.currentlyEmployed,
     this.creditScore,
@@ -190,7 +194,9 @@ class EquityModel {
   EquityModel.fromJson(Map<String, dynamic> json) {
     Userid = json['Userid'];
     FormType = json['formType'];
+    totalEquityValue = json['totalEquityValue']?.toInt();
     propertyValue = json['propertyValue']?.toInt();
+    mortgageValue = json['mortgageValue']?.toInt();
     assetValue = json['assetValue']?.toInt();
     currentlyEmployed = json['currentlyEmployed'];
     creditScore = json['creditScore']?.toDouble();
@@ -204,7 +210,9 @@ class EquityModel {
     final Map<String, dynamic> data = {};
     data['Userid'] = Userid;
     data['formType'] = FormType;
+    data['totalEquityValue'] = totalEquityValue;
     data['propertyValue'] = propertyValue;
+    data['mortgageValue'] = mortgageValue;
     data['assetValue'] = assetValue;
     data['currentlyEmployed'] = currentlyEmployed;
     data['creditScore'] = creditScore;
@@ -218,6 +226,8 @@ class EquityModel {
   factory EquityModel.empty() => EquityModel(
     Userid: '',
     FormType: '',
+    totalEquityValue: 0,
+    mortgageValue: 0,
     propertyValue: 0,
     assetValue: 0,
     currentlyEmployed: false,
