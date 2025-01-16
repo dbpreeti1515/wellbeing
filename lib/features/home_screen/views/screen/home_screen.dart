@@ -18,9 +18,9 @@ import "../../../../theme/theme_helper.dart";
 import "../widgets/drawer.dart";
 
 // ignore: must_be_immutable
-class Homescreen extends StatelessWidget {
-  // Homescreen({super.key});
-  Homescreen({super.key});
+class HomeScreen extends StatelessWidget {
+
+  HomeScreen({super.key});
 
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 //CONTROLLER USING GETX

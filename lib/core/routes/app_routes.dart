@@ -113,7 +113,7 @@ class AppRouter {
     GoRoute(
       name: RouteConstants.homescreen,
       path: AppRoutes.homescreen,
-      builder: (context, state) => Homescreen(),
+      builder: (context, state) => HomeScreen(),
     ),
     GoRoute(
       path: '/',

@@ -3,6 +3,8 @@
   import 'package:get/get.dart';
 
   import '../../../core/components/snackbar/app_snackbar.dart';
+import '../../../core/constant/app_images.dart';
+import '../../../core/constant/app_text.dart';
 import '../../../data/models/mortgageModel.dart';
 import '../../../data/models/user_modal.dart';
   import '../../../data/repositories/auth/user_repository.dart';
@@ -13,9 +15,15 @@ import '../../../data/models/user_modal.dart';
     RxBool isLoading = false.obs;
     final userRepository = Get.put(UserRepository());
     var hasEquityForm = false.obs; // Observable for Equity Form presence
-
+    RxBool isProfileImageLoading = false.obs;
     final FirebaseFirestore _db = FirebaseFirestore.instance;
     UserModal user = UserModal.empty();
+    List<DrawerImageTextModel> drawerList = <DrawerImageTextModel>[
+      DrawerImageTextModel(title: AppText.uploaddoc, image: AppImage.uploadLogo),
+      DrawerImageTextModel(title: AppText.financialeducation, image: AppImage.financial2Logo),
+      DrawerImageTextModel(title: AppText.chat, image: AppImage.chatLogo),
+
+    ];
 
     // var assessmentScore = 785.obs;
 
@@ -49,9 +57,7 @@ import '../../../data/models/user_modal.dart';
         // Check if Equity Form is present
         hasEquityForm.value = user.equityForm != null && user.equityForm!.isNotEmpty;
 
-        print('User email: ${user.userImage}');
-        print('User Equity Form: ${user.equityForm}');
-        print('Equity Form presence: ${hasEquityForm.value}');
+
       } catch (e) {
         print("Error fetching user record: $e");
       } finally {
@@ -60,4 +66,9 @@ import '../../../data/models/user_modal.dart';
     }
 
 
+  }
+  class DrawerImageTextModel{
+    final String title;
+    final String image;
+    DrawerImageTextModel({required this.title,required this.image});
   }

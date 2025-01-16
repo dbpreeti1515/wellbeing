@@ -51,7 +51,7 @@ class NavigationMenuController extends GetxController {
 
   // Screens
   List<Widget> pages = [
-    Homescreen(),
+    HomeScreen(),
     ProductsScreen(),
 
      EquityDetailsScreen(),
