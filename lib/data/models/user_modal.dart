@@ -92,9 +92,9 @@ class UserModal {
   factory UserModal.fromSnapshot(DocumentSnapshot<Map<String, dynamic>> document) {
     try {
       final data = document.data();
-      print('Raw Firestore data: $data'); // Debug print
+       // Debug print
       if (data != null) {
-        print('Extracted userImage: ${data['user_image']}'); // Debug print
+      // Debug print
         return UserModal(
           status: data['status'] ?? true,
           id: data['id'] ?? '',

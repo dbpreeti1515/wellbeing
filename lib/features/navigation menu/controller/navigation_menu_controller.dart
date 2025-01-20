@@ -4,6 +4,7 @@ import 'package:financial_wellbeing/features/product/views/screen/product_screen
 import 'package:financial_wellbeing/features/settings/setting_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 
 import '../../home_screen/views/screen/home_screen.dart';
 
@@ -16,6 +17,9 @@ class NavigationMenuController extends GetxController {
   // Variables
   Rx<int> selectedIndex = 0.obs;
   late PageController pageController;
+  final deviceStorage = GetStorage();
+  static RxBool isFirstTime= false.obs;
+
 
   void updateTabIndex(int index) {
     selectedIndex.value = index;
@@ -30,6 +34,7 @@ class NavigationMenuController extends GetxController {
     super.onInit();
     selectedIndex.value = preferredIndex ?? 0;
     pageController = PageController(initialPage: selectedIndex.value);
+     isFirstTime.value = deviceStorage.read("isFirstTime") ?? true;
   }
 
   @override
@@ -51,6 +56,11 @@ class NavigationMenuController extends GetxController {
 
   // Screens
   List<Widget> pages = [
+
+
+  isFirstTime.value?
+
+    ShowCaseWidard():
     HomeScreen(),
     ProductsScreen(),
 

@@ -1,6 +1,8 @@
   import 'package:cloud_firestore/cloud_firestore.dart';
   import 'package:financial_wellbeing/data/repositories/auth/auth_repository.dart';
+import 'package:flutter/cupertino.dart';
   import 'package:get/get.dart';
+import 'package:showcaseview/showcaseview.dart';
 
   import '../../../core/components/snackbar/app_snackbar.dart';
 import '../../../core/constant/app_images.dart';
@@ -24,8 +26,11 @@ import '../../../data/models/user_modal.dart';
       DrawerImageTextModel(title: AppText.chat, image: AppImage.chatLogo),
 
     ];
+    final GlobalKey two = GlobalKey();
+    final GlobalKey three = GlobalKey();
+    final GlobalKey four = GlobalKey();
 
-    // var assessmentScore = 785.obs;
+    RxString aiShowcase = "AI powered Assessments".obs;// var assessmentScore = 785.obs;
 
     var assessmentScore = <Map<String, int>>[
       {"data1": 0},
@@ -44,6 +49,10 @@ import '../../../data/models/user_modal.dart';
       isPopupVisible.value = false;
     }
     void onInit() async {
+
+
+
+
       await fetchUserRecord();
       // await fetchUserAssessment();
       super.onInit();
