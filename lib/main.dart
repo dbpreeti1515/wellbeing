@@ -25,7 +25,7 @@ void main() async {
 
    WidgetsFlutterBinding.ensureInitialized();
 //  await Get.put(NetworkManager()); // Registers the NetworkManager immediately
- // await InitialBindings().dependencies();
+  await InitialBindings();
 
 
 

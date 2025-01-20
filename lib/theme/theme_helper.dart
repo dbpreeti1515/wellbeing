@@ -36,9 +36,11 @@ class ThemeHelper {
     var colorScheme = ColorSchemes.primaryColorScheme;
     // _supportedColorScheme[_appTheme] ?? ColorSchemes.primaryColorScheme;
     return ThemeData(
+      primaryTextTheme:TextThemes.textTheme(colorScheme, MediaQueryData.fromWindow(WidgetsBinding.instance.window)),
       useMaterial3: true,
       scaffoldBackgroundColor: AppColor.white,
       fontFamily: 'PlusJakartaSans',
+      primaryColorDark: AppColor.white,
       appBarTheme: const AppBarTheme(
         backgroundColor: Color(0XFF0E1026),
       ),
@@ -47,7 +49,7 @@ class ThemeHelper {
       brightness: Brightness.dark,
       primaryColor: const Color(0XFF0E1026),
       primarySwatch: Colors.brown,
-      textTheme: TextThemes.textTheme(colorScheme),
+      textTheme: TextThemes.textTheme(colorScheme,mediaQueryData),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: colorScheme.primary,
@@ -119,7 +121,7 @@ class ThemeHelper {
 
 /// Class containing the supported text theme styles.
 class TextThemes {
-  static TextTheme textTheme(ColorScheme colorScheme) => TextTheme(
+  static TextTheme textTheme(ColorScheme colorScheme, MediaQueryData mediaQueryData) => TextTheme(
         bodyLarge: TextStyle(
           color: AppColor.white,
           fontSize: mediaQueryData.size.width * 0.041, //16
