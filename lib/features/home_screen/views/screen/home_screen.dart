@@ -33,11 +33,13 @@ bool isFirstTime = false;
 class ShowCaseWidard extends StatefulWidget {
   const ShowCaseWidard({super.key});
 
+
   @override
   State<ShowCaseWidard> createState() => _ShowCaseWidardState();
 }
 
 class _ShowCaseWidardState extends State<ShowCaseWidard> {
+
 
   final deviceStorage = GetStorage();
   @override
@@ -45,7 +47,7 @@ class _ShowCaseWidardState extends State<ShowCaseWidard> {
     // TODO: implement initState
     super.initState();
     setState(() {
-      isFirstTime = deviceStorage.read("isFirstTime") ?? true;
+      isFirstTime = deviceStorage.read("isFirstTime") ;
     });
 
 
@@ -152,7 +154,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    if(isFirstTime)
+    if(isFirstTime==false)
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Future.delayed(Duration(milliseconds: 10), () {
         ShowCaseWidget.of(context).startShowCase([
@@ -359,8 +361,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
                       SizedBox(height: height * 0.03),
-                      Obx(()=>
-                    isFirstTime?
+                      Obx(()=> isFirstTime==false?
 
                       Showcase(
                         titleAlignment: Alignment.center,
@@ -455,39 +456,39 @@ class _HomeScreenState extends State<HomeScreen> {
                                 children: [
                                   InkWell(
                                     onTap: () {
-                                      // if (assessmentScore[index]['data1'] ==
-                                      //     0) {
-                                      //   // Check if the assessment type is "Equity Assessment"
-                                      //   if (AppList.listdata[index]['name'] ==
-                                      //       "Equity Assessment") {
-                                      //     if (controller
-                                      //         .hasEquityForm.value) {
-                                      //       // If Equity Form exists, navigate to the navbar screen with index 2
-                                      //       context
-                                      //           .go('/home_screen?index=2');
-                                      //     } else {
-                                      //       // If Equity Form doesn't exist, navigate to the Equity Form details screen
-                                      //       context.pushNamed(RouteConstants
-                                      //           .equityDetailsScreen);
-                                      //     }
-                                      //   } else {
-                                      //     // If the assessment type is not "Equity Assessment", show a dialog
-                                      //     Dialogs.showAlertDialog(
-                                      //         context,
-                                      //         AppList.listdata[index]
-                                      //         ["name"]);
-                                      //     print(AppList.listdata[index]
-                                      //     ["name"]);
-                                      //   }
-                                      // } else {
-                                      //   // If the score is not 0, navigate to the mortgage details screen
-                                      //   context.pushNamed(
-                                      //     RouteConstants
-                                      //         .mortgageDetailsScreen,
-                                      //     extra: AppList.listdata[index]
-                                      //     ["name"],
-                                      //   );
-                                      // }
+                                      if (assessmentScore[index]['data1'] ==
+                                          0) {
+                                        // Check if the assessment type is "Equity Assessment"
+                                        if (AppList.listdata[index]['name'] ==
+                                            "Equity Assessment") {
+                                          if (controller
+                                              .hasEquityForm.value) {
+                                            // If Equity Form exists, navigate to the navbar screen with index 2
+                                            context
+                                                .go('/home_screen?index=2');
+                                          } else {
+                                            // If Equity Form doesn't exist, navigate to the Equity Form details screen
+                                            context.pushNamed(RouteConstants
+                                                .equityDetailsScreen);
+                                          }
+                                        } else {
+                                          // If the assessment type is not "Equity Assessment", show a dialog
+                                          Dialogs.showAlertDialog(
+                                              context,
+                                              AppList.listdata[index]
+                                              ["name"]);
+                                          print(AppList.listdata[index]
+                                          ["name"]);
+                                        }
+                                      } else {
+                                        // If the score is not 0, navigate to the mortgage details screen
+                                        context.pushNamed(
+                                          RouteConstants
+                                              .mortgageDetailsScreen,
+                                          extra: AppList.listdata[index]
+                                          ["name"],
+                                        );
+                                      }
                                     },
                                     child: Container(
                                       padding: const EdgeInsets.symmetric(
@@ -585,7 +586,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                 ],
                                               ),
                                               // if (index != 3)
-                                              isFirstTime?
+                                           //   isFirstTime?
                                               Showcase(
                                                 targetPadding:
                                                 const EdgeInsets.all(10),
@@ -663,13 +664,14 @@ class _HomeScreenState extends State<HomeScreen> {
                                                     assessmentScore: RxInt(0),
                                                   ),
                                                 ),
-                                              ):
-                                                Padding(
-                                                padding: EdgeInsets.only(
-                                                    right: width * 0.015),
-                                                child: ProgessIndicator(
-                                  assessmentScore: RxInt(0),
-                                  )),
+                                              )
+                                  //                 :
+                                  //               Padding(
+                                  //               padding: EdgeInsets.only(
+                                  //                   right: width * 0.015),
+                                  //               child: ProgessIndicator(
+                                  // assessmentScore: RxInt(0),
+                                  // )),
 
 
 
