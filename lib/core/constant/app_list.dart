@@ -13,21 +13,26 @@ class AppList {
       title: "Home",
       selectedIcon: AppSvg.home,
       unselectedIcon: AppSvg.homeActive,
+      description: ''
+
     ),
     BottomBarItemModel(
       title: "My Products",
       selectedIcon: AppSvg.wallet,
       unselectedIcon: AppSvg.walletActive,
+      description: "Explore your products! View the details of the product you're currently using."
     ),
     BottomBarItemModel(
       title: "Equity",
       selectedIcon: AppSvg.chart,
       unselectedIcon: AppSvg.chartActive,
+      description: "Review your equity position! Access detailed information about your assets and liabilities."
     ),
     BottomBarItemModel(
       title: "Settings",
       selectedIcon: AppSvg.setting,
       unselectedIcon: AppSvg.settingActive,
+      description: ''
     ),
   ];
 

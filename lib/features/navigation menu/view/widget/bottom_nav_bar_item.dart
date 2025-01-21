@@ -104,31 +104,15 @@ import '../../../navigation%20menu/controller/navigation_menu_controller.dart';
 // }
 class BottomNavBarItem extends StatefulWidget {
   const BottomNavBarItem({super.key, required this.index, this.showcaseKey});
+
   final int index;
   final GlobalKey? showcaseKey;
+
   @override
   State<BottomNavBarItem> createState() => _BottomNavBarItemState();
 }
-final GlobalKey firstShowcaseKey = GlobalKey();
 
 class _BottomNavBarItemState extends State<BottomNavBarItem> {
-
-  @override
-  void initState() {
-    // TODO: implement initState
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-       Future.delayed(Duration(milliseconds: 100), () {
-
-        ShowCaseWidget.of(context).startShowCase([
-          widget.showcaseKey!
-
-        ]);
-
-
-      });
-    });
-  }
   @override
   Widget build(BuildContext context) {
     final controller = NavigationMenuController.instance;
@@ -137,6 +121,7 @@ class _BottomNavBarItemState extends State<BottomNavBarItem> {
 
     return Obx(() {
       final isSelected = controller.selectedIndex.value == widget.index;
+
       final itemContent = InkWell(
         onTap: () => controller.onItemTapped(widget.index),
         child: Column(
@@ -175,72 +160,40 @@ class _BottomNavBarItemState extends State<BottomNavBarItem> {
       return widget.showcaseKey != null
           ? Showcase(
         key: widget.showcaseKey!,
-        description: AppList.bottomBarItems[widget.index].title,
-
+        description: AppList.bottomBarItems[widget.index].description,
         overlayColor: AppColor.secondary,
-
-        targetPadding:
-        const EdgeInsets.all(10),
-        tooltipBackgroundColor:
-        AppColor.borderColor,
+        targetPadding: const EdgeInsets.all(10),
+        tooltipBackgroundColor: AppColor.borderColor,
         textColor: Colors.white,
-        tooltipActionConfig:
-        const TooltipActionConfig(
-          alignment: MainAxisAlignment
-              .spaceBetween,
-          gapBetweenContentAndAction:
-          10,
-          position:
-          TooltipActionPosition
-              .outside,
-        ),
-        targetShapeBorder:
-        const CircleBorder(),
-        child: itemContent,
-        tooltipActions: [
-          // TooltipActionButton(
-          //   borderRadius: BorderRadius.circular(5),
-          //   backgroundColor:
-          //   AppColor.borderColor,
-          //   type:
-          //   TooltipDefaultActionType
-          //       .previous,
-          //   padding:
-          //   EdgeInsets.symmetric(
-          //       vertical: height* 0.005,
-          //       horizontal: width* 0.05
-          //   ),
-          //
-          //
-          //   textStyle: theme.textTheme.bodyMedium?.copyWith(
-          //       color: Colors.white,
-          //       fontWeight: FontWeight.w600
-          //
-          //   ),
-          // ),
-          TooltipActionButton(
-            borderRadius: BorderRadius.circular(5),
-            padding:
-            EdgeInsets.symmetric(
-                vertical: height* 0.005,
-                horizontal: width* 0.05
-            ),
+        tooltipActionConfig: TooltipActionConfig(
+         alignment: MainAxisAlignment.end
 
-            type:
-            TooltipDefaultActionType
-                .next,
-            backgroundColor:
-            AppColor.gold,
+        ),
+
+        tooltipActions: [
+
+          TooltipActionButton(
+
+            borderRadius: BorderRadius.circular(5),
+
+            padding: EdgeInsets.symmetric(
+                vertical: height * 0.005, horizontal: width * 0.05),
+            type: TooltipDefaultActionType.next,
+            backgroundColor: AppColor.gold,
+
             textStyle: theme.textTheme.bodyMedium?.copyWith(
-                color: AppColor.primary,
-                fontWeight: FontWeight.w600
+              color: AppColor.primary,
+              fontWeight: FontWeight.w600,
 
             ),
           ),
         ],
+        child: itemContent,
       )
           : itemContent;
     });
   }
 }
+
+
 

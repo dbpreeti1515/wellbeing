@@ -58,9 +58,10 @@ class NavigationMenuController extends GetxController {
   List<Widget> pages = [
 
 
-  isFirstTime.value?
+  isFirstTime.value==false?
 
-    ShowCaseWidard():
+    ShowCaseWidard()
+      :
     HomeScreen(),
     ProductsScreen(),
 
