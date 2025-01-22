@@ -21,6 +21,7 @@ import "../../../../core/constant/app_list.dart";
 import "../../../../core/routes/route_constant.dart";
 import "../../../../core/utils/size_utils.dart";
 import "../../../../theme/theme_helper.dart";
+import "../../../navigation menu/view/widget/navigation_menu_widget.dart";
 import "../widgets/drawer.dart";
 
 final GlobalKey _firstShowcaseWidget = GlobalKey();
@@ -28,7 +29,6 @@ final GlobalKey _firstShowcaseWidget = GlobalKey();
 /// Global key for the last showcase widget
 final GlobalKey _lastShowcaseWidget = GlobalKey();
 final List<GlobalKey> listOfShowcaseKeys = <GlobalKey>[];
-bool isFirstTime = false;
 
 class ShowCaseWidard extends StatefulWidget {
   const ShowCaseWidard({super.key});
@@ -46,15 +46,17 @@ class _ShowCaseWidardState extends State<ShowCaseWidard> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    setState(() {
-      isFirstTime = deviceStorage.read("isFirstTime") ;
-    });
+    // setState(() {
+    //   isFirstTime = deviceStorage.read("isFirstTime") ;
+    // });
 
 
   }
   Widget build(BuildContext context) {
     return Scaffold(
-      body: ShowCaseWidget(
+      body: ShowCaseWidget( onFinish: (){
+
+      },
         // autoPlay: true,
         // enableShowcase: true,
 
@@ -84,12 +86,17 @@ class _ShowCaseWidardState extends State<ShowCaseWidard> {
         },
         onComplete: (index, key) {
           log('onComplete: $index, $key');
+          // deviceStorage.write("isFirstTime", false);
+          // isFirstTime = false;
+          // print(["isFirstTimeHomeScreen",deviceStorage.read("isFirstTime"),isFirstTime]);
           if (index == 4) {
+
             SystemChrome.setSystemUIOverlayStyle(
               SystemUiOverlayStyle.light.copyWith(
                 statusBarIconBrightness: Brightness.dark,
                 statusBarColor: Colors.white,
               ),
+
             );
           }
         },
@@ -142,7 +149,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final GlobalKey _two = GlobalKey();
   final GlobalKey _three = GlobalKey();
   final GlobalKey _four = GlobalKey();
-
+  final deviceStorage = GetStorage();
   final scrollController = ScrollController();
   static final assessmentScore = <Map<String, int>>[
     {"data1": 0},
@@ -154,7 +161,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    if(isFirstTime==false)
+    if(isFirstTime){
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Future.delayed(Duration(milliseconds: 10), () {
         ShowCaseWidget.of(context).startShowCase([
@@ -166,7 +173,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
         ]);
       });
-    });
+    });}
+    // deviceStorage.writeIfNull("isFirstTime", false);
+    // print(deviceStorage.read("isFirstTime"));
+
     //Start showcase view after current widget frames are drawn.
   }
 
@@ -361,37 +371,40 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
                       SizedBox(height: height * 0.03),
-                      Obx(()=> isFirstTime==false?
+                      Obx(()=> isFirstTime?
 
                       Showcase(
+                        // disableDefaultTargetGestures:true ,
+                        disableBarrierInteraction: true,
+
                         titleAlignment: Alignment.center,
                         descriptionAlignment: Alignment.center,
 
                         titleTextStyle: TextStyle(color: Colors.white),
                         textColor: Colors.white,
-                        disposeOnTap: true,
+                        // disposeOnTap: false,
                         tooltipBackgroundColor: AppColor.borderColor,
                         overlayColor: AppColor.secondary,
                         key: _firstShowcaseWidget,
 
-                        onTargetClick: () {
-                          setState(() {});
-
-                        },
+                        // onTargetClick: () {
+                        //   setState(() {});
+                        //
+                        // },
                         description:
                         'Get personalized insights with AI-driven assessments to enhance your financial well-being.',
-                        onBarrierClick: () {
-                          debugPrint('Barrier clicked');
-                          debugPrint(
-                            'Floating Action widget for first '
-                                'showcase is now hidden',
-                          );
-                          ShowCaseWidget.of(context)
-                              .hideFloatingActionWidgetForKeys([
-                            _firstShowcaseWidget,
-                            _lastShowcaseWidget
-                          ]);
-                        },
+                        // onBarrierClick: () {
+                        //   debugPrint('Barrier clicked');
+                        //   debugPrint(
+                        //     'Floating Action widget for first '
+                        //         'showcase is now hidden',
+                        //   );
+                        //   ShowCaseWidget.of(context)
+                        //       .hideFloatingActionWidgetForKeys([
+                        //     _firstShowcaseWidget,
+                        //     _lastShowcaseWidget
+                        //   ]);
+                        // },
                         descriptionPadding: EdgeInsets.symmetric(vertical: height * 0.005,horizontal:width* 0.005 ),
                         //  textColor: AppColor.white,
                         tooltipActionConfig: const TooltipActionConfig(
@@ -586,12 +599,14 @@ class _HomeScreenState extends State<HomeScreen> {
                                                 ],
                                               ),
                                               // if (index != 3)
-                                           //   isFirstTime?
+                                             isFirstTime?
                                               Showcase(
                                                 targetPadding:
                                                 const EdgeInsets.all(10),
+
                                                 key: _two,
                                                 overlayColor: AppColor.secondary,
+
 
                                                 description:"Track your progress! This circle shows your assessment score based on your financial data.",
                                                 tooltipBackgroundColor:
@@ -610,43 +625,38 @@ class _HomeScreenState extends State<HomeScreen> {
                                                       .outside,
                                                 ),
                                                 tooltipActions: [
-                                                   TooltipActionButton(
-                                                     borderRadius: BorderRadius.circular(5),
-                                                    backgroundColor:
-                                                    AppColor.borderColor,
-                                                    type:
-                                                    TooltipDefaultActionType
-                                                        .previous,
-                                                    padding:
-                                                    EdgeInsets.symmetric(
-                                                      vertical: height* 0.005,
-                                                      horizontal: width* 0.05
-                                                    ),
-                                                    
-                                                    
-                                                    textStyle: theme.textTheme.bodyMedium?.copyWith(
-                                                      color: Colors.white,
-                                                      fontWeight: FontWeight.w600
-
-                                                    ),
-                                                  ),
+                                                  //  TooltipActionButton(
+                                                  //    borderRadius: BorderRadius.circular(5),
+                                                  //   backgroundColor:
+                                                  //   AppColor.borderColor,
+                                                  //   type:
+                                                  //   TooltipDefaultActionType
+                                                  //       .previous,
+                                                  //   padding:
+                                                  //   EdgeInsets.symmetric(
+                                                  //     vertical: height* 0.005,
+                                                  //     horizontal: width* 0.05
+                                                  //   ),
+                                                  //
+                                                  //
+                                                  //   textStyle: theme.textTheme.bodyMedium?.copyWith(
+                                                  //     color: Colors.white,
+                                                  //     fontWeight: FontWeight.w600
+                                                  //
+                                                  //   ),
+                                                  // ),
                                                   TooltipActionButton(
                                                     borderRadius: BorderRadius.circular(5),
-                                                    padding:
-                                                    EdgeInsets.symmetric(
-                                                        vertical: height* 0.005,
-                                                        horizontal: width* 0.05
+                                                    padding: EdgeInsets.symmetric(
+                                                      vertical: height * 0.005,
+                                                      horizontal: width * 0.05,
                                                     ),
 
-                                                    type:
-                                                    TooltipDefaultActionType
-                                                        .next,
-                                                    backgroundColor:
-                                                    AppColor.gold,
+                                                    type: TooltipDefaultActionType.next, // Default action type (next)
+                                                    backgroundColor: AppColor.gold,
                                                     textStyle: theme.textTheme.bodyMedium?.copyWith(
-                                                        color: AppColor.primary,
-                                                        fontWeight: FontWeight.w600
-
+                                                      color: AppColor.primary,
+                                                      fontWeight: FontWeight.w600,
                                                     ),
                                                   ),
                                                 ],
@@ -665,13 +675,13 @@ class _HomeScreenState extends State<HomeScreen> {
                                                   ),
                                                 ),
                                               )
-                                  //                 :
-                                  //               Padding(
-                                  //               padding: EdgeInsets.only(
-                                  //                   right: width * 0.015),
-                                  //               child: ProgessIndicator(
-                                  // assessmentScore: RxInt(0),
-                                  // )),
+                                                  :
+                                                Padding(
+                                                padding: EdgeInsets.only(
+                                                    right: width * 0.015),
+                                                child: ProgessIndicator(
+                                  assessmentScore: RxInt(0),
+                                  )),
 
 
 

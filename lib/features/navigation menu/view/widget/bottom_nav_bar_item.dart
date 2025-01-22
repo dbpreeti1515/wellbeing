@@ -7,6 +7,7 @@ import '../../../../core/constant/app_colors.dart';
 import '../../../../core/constant/app_list.dart';
 import '../../../../theme/theme_helper.dart';
 import '../../../navigation%20menu/controller/navigation_menu_controller.dart';
+import 'navigation_menu_widget.dart';
 
 // class BottomNavBarItem extends StatelessWidget {
 //   final int index;
@@ -157,43 +158,60 @@ class _BottomNavBarItemState extends State<BottomNavBarItem> {
       );
 
       // Wrap with Showcase if showcaseKey is provided
-      return widget.showcaseKey != null
+      return isFirstTime && widget.showcaseKey != null
           ? Showcase(
-        key: widget.showcaseKey!,
-        description: AppList.bottomBarItems[widget.index].description,
-        overlayColor: AppColor.secondary,
-        targetPadding: const EdgeInsets.all(10),
-        tooltipBackgroundColor: AppColor.borderColor,
-        textColor: Colors.white,
-        tooltipActionConfig: TooltipActionConfig(
-         alignment: MainAxisAlignment.end
+              key: widget.showcaseKey!,
+              description: AppList.bottomBarItems[widget.index].description,
+              overlayColor: AppColor.secondary,
+              targetPadding: const EdgeInsets.all(10),
+              tooltipBackgroundColor: AppColor.borderColor,
+              textColor: Colors.white,
+              tooltipActionConfig:
+                  TooltipActionConfig(alignment: MainAxisAlignment.end),
+              tooltipActions: [
+                TooltipActionButton(
+                  borderRadius: BorderRadius.circular(5),
+                  padding: EdgeInsets.symmetric(
+                    vertical: height * 0.005,
+                    horizontal: width * 0.05,
+                  ),
+                  onTap: widget.showcaseKey == thirdShowcaseKey
+                      ? () {
+                          // Print the current key for debugging
+                          print(["showcase key", widget.showcaseKey]);
 
-        ),
+                          // Hide floating action widgets if necessary
+                          ShowCaseWidget.of(context)
+                              ?.hideFloatingActionWidgetForKeys([]);
 
-        tooltipActions: [
+                          // Update persistent storage and local state
+                          deviceStorage.write("isFirstTime", false);
 
-          TooltipActionButton(
+                          setState(() {
+                            isFirstTime = false;
+                          });
 
-            borderRadius: BorderRadius.circular(5),
+                          print([
+                            "isFirstTimeHomeScreen",
+                            deviceStorage.read("isFirstTime"),
+                            isFirstTime,
+                          ]);
 
-            padding: EdgeInsets.symmetric(
-                vertical: height * 0.005, horizontal: width * 0.05),
-            type: TooltipDefaultActionType.next,
-            backgroundColor: AppColor.gold,
-
-            textStyle: theme.textTheme.bodyMedium?.copyWith(
-              color: AppColor.primary,
-              fontWeight: FontWeight.w600,
-
-            ),
-          ),
-        ],
-        child: itemContent,
-      )
+                          // Proceed to the next showcase
+                          ShowCaseWidget.of(context)?.next();
+                        }
+                      : null, // Disable action for other keys
+                  type: TooltipDefaultActionType.next,
+                  backgroundColor: AppColor.gold,
+                  textStyle: theme.textTheme.bodyMedium?.copyWith(
+                    color: AppColor.primary,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+              child: itemContent,
+            )
           : itemContent;
     });
   }
 }
-
-
-

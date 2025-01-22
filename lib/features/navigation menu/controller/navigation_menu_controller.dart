@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
 import '../../home_screen/views/screen/home_screen.dart';
+import '../view/widget/navigation_menu_widget.dart';
 
 class NavigationMenuController extends GetxController {
   static NavigationMenuController get instance => Get.find();
@@ -17,8 +18,7 @@ class NavigationMenuController extends GetxController {
   // Variables
   Rx<int> selectedIndex = 0.obs;
   late PageController pageController;
-  final deviceStorage = GetStorage();
-  static RxBool isFirstTime= false.obs;
+
 
 
   void updateTabIndex(int index) {
@@ -31,10 +31,11 @@ class NavigationMenuController extends GetxController {
 
   @override
   void onInit() {
+    print(["Navigation Menu Isfirsttimestatus",isFirstTime]);
     super.onInit();
     selectedIndex.value = preferredIndex ?? 0;
     pageController = PageController(initialPage: selectedIndex.value);
-     isFirstTime.value = deviceStorage.read("isFirstTime") ?? true;
+
   }
 
   @override
@@ -58,11 +59,11 @@ class NavigationMenuController extends GetxController {
   List<Widget> pages = [
 
 
-  isFirstTime.value==false?
+  isFirstTime? ShowCaseWidard():HomeScreen(),
 
-    ShowCaseWidard()
-      :
-    HomeScreen(),
+    // ShowCaseWidard()
+    //   :
+    // HomeScreen(),
     ProductsScreen(),
 
      EquityDetailsScreen(),

@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:financial_wellbeing/features/home_screen/views/screen/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get_storage/get_storage.dart';
@@ -67,7 +68,11 @@ import '../../../navigation%20menu/view/widget/bottom_nav_bar_item.dart';
 //     );
 //   }
 // }
-
+final deviceStorage = GetStorage();
+final GlobalKey secondShowcaseKey = GlobalKey();
+final GlobalKey thirdShowcaseKey = GlobalKey();
+bool isFirstTime = deviceStorage.read("isFirstTime") == true ? true : false;
+// bool isFirstTime = true;
 class NavigationMenu extends StatefulWidget {
   const NavigationMenu({super.key});
 
@@ -76,8 +81,7 @@ class NavigationMenu extends StatefulWidget {
 }
 
 class _NavigationMenuState extends State<NavigationMenu> {
-  final GlobalKey secondShowcaseKey = GlobalKey();
-  final GlobalKey thirdShowcaseKey = GlobalKey();
+
   final deviceStorage = GetStorage();
 
   bool isShowcaseStarted = false; // Track if showcase has already started
@@ -89,8 +93,14 @@ class _NavigationMenuState extends State<NavigationMenu> {
     return ShowCaseWidget(
       builder:
       (context) {
-   print('------------------------------${deviceStorage.read("isFirstTime")}');
-          // Trigger showcase only once
+        // isFirstTime = deviceStorage.read("isFirstTime") == true ? true : false;
+        // deviceStorage.read("isFirstTime") == true ? isFirstTime = true : isFirstTime = false ;
+
+   // print('------------------------------$isFirstTime');
+   // print(deviceStorage.read("isFirstTime"));
+
+   //Trigger showcase only once
+
           if (!isShowcaseStarted) {
             WidgetsBinding.instance.addPostFrameCallback((_) {
               Future.delayed(const Duration(milliseconds: 100), () {

@@ -80,7 +80,8 @@ class SplashController extends GetxController {
 
       router.goNamed(RouteConstants.bottomNavigation);
     } else {
-      bool isFirstTime = deviceStorage.read("isFirstTime") ?? true;
+
+       bool isFirstTime = deviceStorage.read("isFirstTime") ?? true;
 
       if (isFirstTime) {
         router.pushReplacementNamed(RouteConstants.onboardingScreen);
@@ -88,7 +89,10 @@ class SplashController extends GetxController {
         router.pushReplacementNamed(RouteConstants.signinScreen);
       }
 
-      deviceStorage.writeIfNull("isFirstTime", false);
+
+      deviceStorage.writeIfNull("isFirstTime", true);
+      // print(["jbjsfjsjkfjksd"]);
+      // print(deviceStorage.read("isFirstTime"));
     }
   }
 }
