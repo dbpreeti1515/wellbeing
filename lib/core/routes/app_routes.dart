@@ -250,10 +250,10 @@ class AppRouter {
       name: RouteConstants.videosScreen,
       builder: (context, state) => VideosScreen(),
     ),
-    GoRoute(
-      path: AppRoutes.linkedInScreen,
-      name: RouteConstants.linkedInScreen,
-      builder: (context, state) => LinkedInAuthScreen(),
-    ),
+    // GoRoute(
+    //   path: AppRoutes.linkedInScreen,
+    //   name: RouteConstants.linkedInScreen,
+    //   builder: (context, state) => LinkedInAuthScreen(),
+    // ),
   ]);
 }

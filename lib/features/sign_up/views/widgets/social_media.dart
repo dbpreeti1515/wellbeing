@@ -33,11 +33,12 @@ class SocialMedia extends StatelessWidget {
         SocialMediaButton(iconPath: AppSvg.apple,onTap: (){
           controller.clickOnSignInWithApple(goRouter,context);
         }, ),
-        SocialMediaButton(iconPath: AppSvg.linkedin,onTap: (){
+        SocialMediaButton(iconPath: AppSvg.linkedin,onTap: ()async{
          // GoRouter.of(context).
           //context.push(LinkedInAuthScreen!);
        //   controller.authenticateWithLinkedIn();
-          context.pushNamed(RouteConstants.linkedInScreen);
+          await LinkedInAuthService().signInWithLinkedIn();
+         // context.pushNamed(RouteConstants.linkedInScreen);
         }, ),
 
 

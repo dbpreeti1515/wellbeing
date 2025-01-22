@@ -40,6 +40,10 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="@string/fb_login_protocol_scheme" />
+                <data
+                    android:scheme="https"
+                    android:host="https://eastern-archive-443223-k6.firebaseapp.com/__/auth/handler" />
+
             </intent-filter>
         </activity>
 

@@ -105,7 +105,7 @@ void main() async {
   Get.lazyPut(() => MortgageFormController());
 
   getAPNSToken();
-  Get.put(AuthController());
+  //Get.put(AuthController());
 
 
   scaffoldMessengerKey: scaffoldMessengerKey;
