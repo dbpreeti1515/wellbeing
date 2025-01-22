@@ -367,6 +367,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         titleAlignment: Alignment.center,
                         descriptionAlignment: Alignment.center,
 
+
                         titleTextStyle: TextStyle(color: Colors.white),
                         textColor: Colors.white,
                         disposeOnTap: true,
@@ -401,6 +402,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         tooltipActions: [
                           TooltipActionButton(
+
                             borderRadius: BorderRadius.circular(5),
                             padding:
                             EdgeInsets.symmetric(

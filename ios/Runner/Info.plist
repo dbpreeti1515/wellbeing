@@ -29,6 +29,7 @@
             <array>
                 <string>fb944643407590107</string>
                 <string>com.googleusercontent.apps.497130151606-ovstb5sdcqufj64fjovo24s8celsjseb</string>
+               <string>https</string>
             </array>
         </dict>
     </array>
@@ -46,6 +47,7 @@
         <string>fbshareextension</string>
         <string>sms</string>
         <string>tel</string>
+        <string>linkedin</string>
     </array>
     <key>NSAppleMusicUsageDescription</key>
     <string>This app uses Sign in with Apple for authentication.</string>
@@ -105,10 +107,7 @@
     <array>
         <string>com.app.wellbeingFinancial</string>
     </array>
-    <key>LSApplicationQueriesSchemes</key>
-    <array>
-        <string>linkedin</string>
-    </array>
+
 
 </dict>
 </plist>
