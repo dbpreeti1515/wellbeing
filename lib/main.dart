@@ -122,8 +122,6 @@ class MyApp extends StatelessWidget {
       routeInformationParser: AppRouter.router.routeInformationParser,
       routerDelegate: AppRouter.router.routerDelegate,
       routeInformationProvider: AppRouter.router.routeInformationProvider,
-
-
       title: 'Financial Wellbeing App',
       theme: theme,
     );
