@@ -70,6 +70,9 @@ dependencies:
   # Loader
   loading_animation_widget: ^1.3.0
 
+  #Widgarts
+  showcaseview: ^4.0.0
+
 
   #Widgarts
   showcaseview: ^4.0.0
