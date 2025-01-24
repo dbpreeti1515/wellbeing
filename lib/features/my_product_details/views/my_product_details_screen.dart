@@ -215,7 +215,7 @@ class _MyProductDetailsScreenState extends State<MyProductDetailsScreen> {
                     height: height * 0.06,
                     width: width * 0.9,
                     onPressed: () {
-                      context.pushReplacementNamed(
+                      context.pushNamed(
                           RouteConstants.mortgageAssessmentScreen);
                       // context.pushNamed(RouteConstants.productDetailsScreen, extra: index);
                     // context.go('/home_screen?index=1');

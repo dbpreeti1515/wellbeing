@@ -29,7 +29,8 @@ class MortgageAssessmentScreen extends StatelessWidget {
         preferredSize: Size.fromHeight(height * 0.06),
         child: InnerAppBar(
           onTap: () {
-            context.go('/home_screen?index=0');
+            context.pop();
+            // context.go('/home_screen?index=0');
           },
         ),
 

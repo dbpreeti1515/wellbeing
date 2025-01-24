@@ -85,13 +85,14 @@ class MortgageController extends GetxController {
           selected: controller.isOpenOrClosed,
         ),
         SizedBox(height: height * 0.025),
-        CustomDropDownmonth(
-          label1: "Remaining Terms",
-          options1: AppList.monthList,
-          options2: AppList.yearList,
-          selected2: controller.selectedTermYear,
-          selected1: controller.selectedTermMonth,
+        CustomDropDownMonth(
+          label1: "Select Year and Month",
+          selected1: TextEditingController(),
+          selected2: TextEditingController(),
+          options1: List.generate(30, (index) => (index + 1).toString()), // Years 1-30
+          options2: List.generate(12, (index) => (index + 1).toString()), // Months 1-12
         ),
+
         SizedBox(height: height * 0.025),
         CustomDropDown(
           label: "Fixed or Variable",
@@ -111,13 +112,14 @@ class MortgageController extends GetxController {
               Validator.isValid(value: value, title: 'enter interest rate'),
         ),
         SizedBox(height: height * 0.025),
-        CustomDropDownmonth(
-          label1: "Remaining Amortization Period",
-          options1: AppList.monthList,
-          options2: AppList.yearList,
-          selected2: controller.selectedPeriodMonth,
-          selected1: controller.selectedPeriodYear,
+        CustomDropDownMonth(
+          label1: "Select Year and Month",
+          selected1: TextEditingController(),
+          selected2: TextEditingController(),
+          options1: List.generate(30, (index) => (index + 1).toString()), // Years 1-30
+          options2: List.generate(12, (index) => (index + 1).toString()), // Months 1-12
         ),
+
         SizedBox(height: height * 0.025),
         CustomeTextFeild(
           controller: controller.breakFeesController,
@@ -194,13 +196,14 @@ class MortgageController extends GetxController {
             selected: controller.isOpenOrClosed,
           ),
           SizedBox(height: height * 0.025),
-          CustomDropDownmonth(
-            label1: "Remaining Mortgage Terms",
-            options1: AppList.monthList,
-            options2: AppList.yearList,
-            selected2: controller.selectedTermYear,
-            selected1: controller.selectedTermMonth,
+          CustomDropDownMonth(
+            label1: "Select Year and Month",
+            selected1: TextEditingController(),
+            selected2: TextEditingController(),
+            options1: List.generate(30, (index) => (index + 1).toString()), // Years 1-30
+            options2: List.generate(12, (index) => (index + 1).toString()), // Months 1-12
           ),
+
           SizedBox(height: height * 0.025),
           CustomDropDown(
             label: "Fixed or Variable",
@@ -232,13 +235,14 @@ class MortgageController extends GetxController {
                 Validator.isValid(value: value, title: 'enter interest rate'),
           ),
           SizedBox(height: height * 0.025),
-          CustomDropDownmonth(
-            label1: "Remaining Amortization Period",
-            options1: AppList.monthList,
-            options2: AppList.yearList,
-            selected2: controller.selectedPeriodMonth,
-            selected1: controller.selectedPeriodYear,
+          CustomDropDownMonth(
+            label1: "Select Year and Month",
+            selected1: TextEditingController(),
+            selected2: TextEditingController(),
+            options1: List.generate(30, (index) => (index + 1).toString()), // Years 1-30
+            options2: List.generate(12, (index) => (index + 1).toString()), // Months 1-12
           ),
+
           SizedBox(height: height * 0.025),
           CustomeTextFeild(
             controller: controller.breakFeesController,
@@ -349,14 +353,14 @@ class MortgageController extends GetxController {
                 Validator.isValid(value: value, title: 'enter balance'),
           ),
           SizedBox(height: height * 0.025),
-          CustomDropDownmonth(
-            label1: "Remaining  Term",
-            options1: AppList.monthList,
-            options2: AppList.yearList,
-            selected2: controller.selectedTermYear,
-            selected1: controller.selectedTermMonth,
-
+          CustomDropDownMonth(
+            label1: "Select Year and Month",
+            selected1: TextEditingController(),
+            selected2: TextEditingController(),
+            options1: List.generate(20, (index) => (index + 1).toString()), // Years 1-30
+            options2: List.generate(12, (index) => (index + 1).toString()), // Months 1-12
           ),
+
           SizedBox(height: height * 0.025),
           CustomeTextFeild(
             controller: controller.annualFeesController,

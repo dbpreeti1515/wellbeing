@@ -21,6 +21,8 @@ import "../../../../core/constant/app_list.dart";
 import "../../../../core/routes/route_constant.dart";
 import "../../../../core/utils/size_utils.dart";
 import "../../../../theme/theme_helper.dart";
+import "../../../equity_details/views/equity_details_screen.dart";
+import "../../../navigation menu/view/screen/navigation_menu_screen.dart";
 import "../../../navigation menu/view/widget/navigation_menu_widget.dart";
 import "../widgets/drawer.dart";
 
@@ -33,14 +35,11 @@ final List<GlobalKey> listOfShowcaseKeys = <GlobalKey>[];
 class ShowCaseWidard extends StatefulWidget {
   const ShowCaseWidard({super.key});
 
-
   @override
   State<ShowCaseWidard> createState() => _ShowCaseWidardState();
 }
 
 class _ShowCaseWidardState extends State<ShowCaseWidard> {
-
-
   final deviceStorage = GetStorage();
   @override
   void initState() {
@@ -49,14 +48,12 @@ class _ShowCaseWidardState extends State<ShowCaseWidard> {
     // setState(() {
     //   isFirstTime = deviceStorage.read("isFirstTime") ;
     // });
-
-
   }
+
   Widget build(BuildContext context) {
     return Scaffold(
-      body: ShowCaseWidget( onFinish: (){
-
-      },
+      body: ShowCaseWidget(
+        onFinish: () {},
         // autoPlay: true,
         // enableShowcase: true,
 
@@ -90,13 +87,11 @@ class _ShowCaseWidardState extends State<ShowCaseWidard> {
           // isFirstTime = false;
           // print(["isFirstTimeHomeScreen",deviceStorage.read("isFirstTime"),isFirstTime]);
           if (index == 4) {
-
             SystemChrome.setSystemUIOverlayStyle(
               SystemUiOverlayStyle.light.copyWith(
                 statusBarIconBrightness: Brightness.dark,
                 statusBarColor: Colors.white,
               ),
-
             );
           }
         },
@@ -136,8 +131,6 @@ class _ShowCaseWidardState extends State<ShowCaseWidard> {
   }
 }
 
-
-
 class HomeScreen extends StatefulWidget {
   const HomeScreen({Key? key}) : super(key: key);
 
@@ -161,19 +154,19 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    if(isFirstTime){
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      Future.delayed(Duration(milliseconds: 10), () {
-        ShowCaseWidget.of(context).startShowCase([
-          _firstShowcaseWidget,
-          _two,
-          _three,
-          _four,
-          _lastShowcaseWidget,
-
-        ]);
+    if (isFirstTime) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        Future.delayed(Duration(milliseconds: 10), () {
+          ShowCaseWidget.of(context).startShowCase([
+            _firstShowcaseWidget,
+            _two,
+            _three,
+            _four,
+            _lastShowcaseWidget,
+          ]);
+        });
       });
-    });}
+    }
     // deviceStorage.writeIfNull("isFirstTime", false);
     // print(deviceStorage.read("isFirstTime"));
 
@@ -195,718 +188,776 @@ class _HomeScreenState extends State<HomeScreen> {
     var currentAssessment = ''.obs;
     final controller = Get.put(HomeScreenController());
 
-
     return Obx(() => Scaffold(
-      key: scaffoldKey,
-      primary: true,
-      backgroundColor: theme.primaryColor,
-      drawer: DrawerWidget(),
-      body: Padding(
-        padding: EdgeInsets.symmetric(
-            horizontal: width * 0.07, vertical: height * 0.00),
-        child: GestureDetector(
-          onTap: () {
-            // controller.hidePopup();
-          },
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              SizedBox(height: height * 0.08),
-              GestureDetector(
-                onTap: () {
-                  scaffoldKey.currentState!.openDrawer();
-                },
-                child: Image.asset(
-                  AppImage.burgermenuLogo,
-                ),
-              ),
-              SizedBox(height: height * 0.02),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Dashboard',
-                    style: theme.textTheme.headlineLarge?.copyWith(
-                      fontSize: width * 0.081,
-                      color: Colors.white,
-                      fontWeight: FontWeight.w600,
+          key: scaffoldKey,
+          primary: true,
+          backgroundColor: theme.primaryColor,
+          drawer: DrawerWidget(),
+          body: Padding(
+            padding: EdgeInsets.symmetric(
+                horizontal: width * 0.07, vertical: height * 0.00),
+            child: GestureDetector(
+              onTap: () {
+                // controller.hidePopup();
+              },
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  SizedBox(height: height * 0.08),
+                  GestureDetector(
+                    onTap: () {
+                      scaffoldKey.currentState!.openDrawer();
+                    },
+                    child: Image.asset(
+                      AppImage.burgermenuLogo,
                     ),
                   ),
-                  GestureDetector(
-                      onTap: () {
-                        context
-                            .pushNamed(RouteConstants.notificationscreen);
-                      },
-                      child: Image.asset(AppImage.notificationlogo))
-                ],
-              ),
-
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  SizedBox(height: height * 0.02),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      SizedBox(height: height * 0.01),
                       Text(
-                        'Profile created!',
+                        'Dashboard',
                         style: theme.textTheme.headlineLarge?.copyWith(
-                          fontSize: width * 0.050,
+                          fontSize: width * 0.081,
                           color: Colors.white,
-                          fontWeight: FontWeight.w500,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
-                      SizedBox(height: height * 0.01),
-                      Text(
-                        "Now, let's get to the good part—",
-                        style: theme.textTheme.headlineLarge?.copyWith(
-                          fontSize: width * 0.035,
-                          color: Colors.white,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
-                      Text(
-                        "Select a product below, and our AI will start looking for savings opportunities.",
-                        style: theme.textTheme.headlineLarge?.copyWith(
-                          fontSize: width * 0.035,
-                          color: Colors.white,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
-                      SizedBox(height: height * 0.03),
-
-                      // GestureDetector(
-                      //   onTap: () {
-                      //     // controller
-                      //     //     .hidePopup(); // Close popup when clicking outside
-                      //   },
-                      //   child: Stack(
-                      //     children: [
-                      //       // Main Container
-                      //       Container(
-                      //         padding: EdgeInsets.only(
-                      //           top: height * 0.004,
-                      //           bottom: height * 0.005,
-                      //           left: width * 0.035,
-                      //           right: width * 0.035,
-                      //         ),
-                      //         decoration: BoxDecoration(
-                      //           border:
-                      //           Border.all(color: AppColor.borderColor),
-                      //           borderRadius: BorderRadius.circular(12),
-                      //           color: AppColor.secondary,
-                      //         ),
-                      //         child: Column(
-                      //           children: [
-                      //             Row(
-                      //               mainAxisAlignment:
-                      //               MainAxisAlignment.spaceBetween,
-                      //               children: [
-                      //                 Text(
-                      //                   "Plaid Integration Pending !",
-                      //                   style: theme.textTheme.headlineLarge
-                      //                       ?.copyWith(
-                      //                     fontSize: width * 0.040,
-                      //                     color: AppColor.redColor,
-                      //                     fontWeight: FontWeight.w500,
-                      //                   ),
-                      //                 ),
-                      //                 IconButton(
-                      //                   onPressed: () {
-                      //                     // controller
-                      //                     //     .togglePopupVisibility();
-                      //                   },
-                      //                   icon: Icon(
-                      //                     Icons.info_outline,
-                      //                     color: AppColor.darkGrey,
-                      //                   ),
-                      //                 ),
-                      //               ],
-                      //             ),
-                      //             // Content
-                      //             Container(
-                      //               alignment: Alignment.center,
-                      //               child: Text(
-                      //                 "Connect your bank to unlock a complete financial experience and get personalized insights.",
-                      //                 style: theme.textTheme.headlineLarge
-                      //                     ?.copyWith(
-                      //                   fontSize: width * 0.036,
-                      //                   color: AppColor.white,
-                      //                   fontWeight: FontWeight.w400,
-                      //                 ),
-                      //               ),
-                      //             ),
-                      //             InkWell(
-                      //               onTap: () {
-                      //                 CM.launchURL(context);
-                      //               },
-                      //               child: Row(
-                      //                 mainAxisAlignment:
-                      //                 MainAxisAlignment.end,
-                      //                 children: [
-                      //                   Text(
-                      //                     "Connect Now",
-                      //                     style: theme
-                      //                         .textTheme.headlineLarge
-                      //                         ?.copyWith(
-                      //                       fontSize: width * 0.036,
-                      //                       color: AppColor.white,
-                      //                       fontWeight: FontWeight.w500,
-                      //                     ),
-                      //                   ),
-                      //                   SizedBox(
-                      //                       width: 19,
-                      //                       child: Image.asset(
-                      //                           AppImage.rightarrow))
-                      //                 ],
-                      //               ),
-                      //             ),
-                      //             SizedBox(height: height * 0.01),
-                      //           ],
-                      //         ),
-                      //       ),
-                      //
-                      //       // Popup Overlay
-                      //     ],
-                      //   ),
-                      // ),
-                      // SizedBox(height: height * 0.03),
-                      Obx(()=> isFirstTime?
-
-                      Showcase(
-                        // disableDefaultTargetGestures:true ,
-                        disableBarrierInteraction: true,
-
-                        titleAlignment: Alignment.center,
-                        descriptionAlignment: Alignment.center,
-
-
-                        titleTextStyle: TextStyle(color: Colors.white),
-                        textColor: Colors.white,
-                        // disposeOnTap: false,
-                        tooltipBackgroundColor: AppColor.borderColor,
-                        overlayColor: AppColor.secondary,
-                        key: _firstShowcaseWidget,
-
-                        // onTargetClick: () {
-                        //   setState(() {});
-                        //
-                        // },
-                        description:
-                        'Get personalized insights with AI-driven assessments to enhance your financial well-being.',
-                        // onBarrierClick: () {
-                        //   debugPrint('Barrier clicked');
-                        //   debugPrint(
-                        //     'Floating Action widget for first '
-                        //         'showcase is now hidden',
-                        //   );
-                        //   ShowCaseWidget.of(context)
-                        //       .hideFloatingActionWidgetForKeys([
-                        //     _firstShowcaseWidget,
-                        //     _lastShowcaseWidget
-                        //   ]);
-                        // },
-                        descriptionPadding: EdgeInsets.symmetric(vertical: height * 0.005,horizontal:width* 0.005 ),
-                        //  textColor: AppColor.white,
-                        tooltipActionConfig: const TooltipActionConfig(
-                          alignment: MainAxisAlignment.end,
-                          position: TooltipActionPosition.outside,
-                          gapBetweenContentAndAction: 10,
-                        ),
-                        tooltipActions: [
-                          TooltipActionButton(
-
-                            borderRadius: BorderRadius.circular(5),
-                            padding:
-                            EdgeInsets.symmetric(
-                                vertical: height* 0.005,
-                                horizontal: width* 0.05
-                            ),
-
-                            type:
-                            TooltipDefaultActionType
-                                .next,
-                            backgroundColor:
-                            AppColor.gold,
-                            textStyle: theme.textTheme.bodyMedium?.copyWith(
-                                color: AppColor.primary,
-                                fontWeight: FontWeight.w600
-
-                            ),
-                          ),
-                        ],
-                        child: Text(
-                          controller.aiShowcase.value,
-                          //   "AI powered Assessments",
-                          style: theme.textTheme.headlineLarge?.copyWith(
-                            fontSize: width * 0.040,
-                            color: AppColor.white,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      )
-                      :Text(
-                        controller.aiShowcase.value,
-                        //   "AI powered Assessments",
-                        style: theme.textTheme.headlineLarge?.copyWith(
-                          fontSize: width * 0.040,
-                          color: AppColor.white,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      )
-                      ),
-                      SizedBox(height: height * 0.01),
-
-                      //---- LIST ---
-                      Wrap(
-                        children: [
-
-                          ...List.generate(
-                            assessmentScore.length,
-                                (index) {
-
-                              return  index==0?
-
-                              Column(
-                                children: [
-                                  InkWell(
-                                    onTap: () {
-                                      if (assessmentScore[index]['data1'] ==
-                                          0) {
-                                        // Check if the assessment type is "Equity Assessment"
-                                        if (AppList.listdata[index]['name'] ==
-                                            "Equity Assessment") {
-                                          if (controller
-                                              .hasEquityForm.value) {
-                                            // If Equity Form exists, navigate to the navbar screen with index 2
-                                            context
-                                                .go('/home_screen?index=2');
-                                          } else {
-                                            // If Equity Form doesn't exist, navigate to the Equity Form details screen
-                                            context.pushNamed(RouteConstants
-                                                .equityDetailsScreen);
-                                          }
-                                        } else {
-                                          // If the assessment type is not "Equity Assessment", show a dialog
-                                          Dialogs.showAssessmentDialog(
-                                              context,
-                                              AppList.listdata[index]
-                                              ["name"]);
-                                          print(AppList.listdata[index]
-                                          ["name"]);
-                                        }
-                                      } else {
-                                        // If the score is not 0, navigate to the mortgage details screen
-                                        context.pushNamed(
-                                          RouteConstants
-                                              .mortgageDetailsScreen,
-                                          extra: AppList.listdata[index]
-                                          ["name"],
-                                        );
-                                      }
-                                    },
-                                    child: Container(
-                                      padding: const EdgeInsets.symmetric(
-                                          vertical: 22, horizontal: 18),
-                                      decoration: BoxDecoration(
-                                          border: Border.all(
-                                              color: AppColor.borderColor),
-                                          borderRadius:
-                                          BorderRadius.circular(12),
-                                          color: AppColor.secondary),
-                                      child: Column(
-                                        children: [
-                                          Row(
-                                            children: [
-                                              Container(
-                                                padding: EdgeInsets.symmetric(
-                                                    horizontal: width * 0.025,
-                                                    vertical: height *
-                                                        0.005), // Add padding for spacing
-                                                alignment: Alignment.center,
-                                                decoration: BoxDecoration(
-                                                  color: AppColor.gold
-                                                      .withOpacity(0.2),
-                                                  // AppList.getProgressColor(
-                                                  //   assessmentScore[
-                                                  //       index]['data1']!,
-                                                  // ).withOpacity(0.2),
-                                                  borderRadius:
-                                                  BorderRadius.circular(
-                                                      20),
-                                                ),
-                                                child: Text(
-                                                  'Approve your score',
-                                                  // AppList.listdata[index]
-                                                  //     ["heading"],
-                                                  style: theme
-                                                      .textTheme.headlineLarge
-                                                      ?.copyWith(
-                                                    fontSize: width * 0.026,
-                                                    color: AppColor.gold,
-                                                    // AppList
-                                                    //     .getProgressColor(
-                                                    //   controller
-                                                    //           .assessmentScore[
-                                                    //       index]['data1']!,
-                                                    // ),
-                                                    fontWeight:
-                                                    FontWeight.w500,
-                                                  ),
-                                                ),
-                                              )
-                                            ],
-                                          ),
-                                          SizedBox(height: height * 0.01),
-                                          Row(
-                                            mainAxisAlignment:
-                                            MainAxisAlignment
-                                                .spaceBetween,
-                                            children: [
-                                              Column(
-                                                crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                                children: [
-                                                  Text(
-                                                    AppList.listdata[index]
-                                                    ["name"],
-                                                    style: theme.textTheme
-                                                        .headlineLarge
-                                                        ?.copyWith(
-                                                      fontSize: width * 0.041,
-                                                      color: AppColor.white,
-                                                      fontWeight:
-                                                      FontWeight.w500,
-                                                    ),
-                                                  ),
-                                                  SizedBox(
-                                                    height: height * 0.005,
-                                                  ),
-                                                  SizedBox(
-                                                    width: width * 0.6,
-                                                    child: Text(
-                                                      AppList.listdata[index]
-                                                      ["details"],
-                                                      style: theme.textTheme
-                                                          .headlineLarge
-                                                          ?.copyWith(
-                                                        fontSize:
-                                                        width * 0.031,
-                                                        color: AppColor.white,
-                                                        fontWeight:
-                                                        FontWeight.w400,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                              // if (index != 3)
-                                             isFirstTime?
-                                              Showcase(
-                                                targetPadding:
-                                                const EdgeInsets.all(10),
-
-                                                key: _two,
-                                                overlayColor: AppColor.secondary,
-
-
-                                                description:"Track your progress! This circle shows your assessment score based on your financial data.",
-                                                tooltipBackgroundColor:
-                                                AppColor.borderColor,
-                                                textColor: Colors.white,
-                                                targetShapeBorder:
-                                                const CircleBorder(),
-                                                tooltipActionConfig:
-                                                const TooltipActionConfig(
-                                                  alignment: MainAxisAlignment
-                                                      .spaceBetween,
-                                                  gapBetweenContentAndAction:
-                                                  10,
-                                                  position:
-                                                  TooltipActionPosition
-                                                      .outside,
-                                                ),
-                                                tooltipActions: [
-                                                  //  TooltipActionButton(
-                                                  //    borderRadius: BorderRadius.circular(5),
-                                                  //   backgroundColor:
-                                                  //   AppColor.borderColor,
-                                                  //   type:
-                                                  //   TooltipDefaultActionType
-                                                  //       .previous,
-                                                  //   padding:
-                                                  //   EdgeInsets.symmetric(
-                                                  //     vertical: height* 0.005,
-                                                  //     horizontal: width* 0.05
-                                                  //   ),
-                                                  //
-                                                  //
-                                                  //   textStyle: theme.textTheme.bodyMedium?.copyWith(
-                                                  //     color: Colors.white,
-                                                  //     fontWeight: FontWeight.w600
-                                                  //
-                                                  //   ),
-                                                  // ),
-                                                  TooltipActionButton(
-                                                    borderRadius: BorderRadius.circular(5),
-                                                    padding: EdgeInsets.symmetric(
-                                                      vertical: height * 0.005,
-                                                      horizontal: width * 0.05,
-                                                    ),
-
-                                                    type: TooltipDefaultActionType.next, // Default action type (next)
-                                                    backgroundColor: AppColor.gold,
-                                                    textStyle: theme.textTheme.bodyMedium?.copyWith(
-                                                      color: AppColor.primary,
-                                                      fontWeight: FontWeight.w600,
-                                                    ),
-                                                  ),
-                                                ],
-                                                child: Container(
-                                                  padding:
-                                                  const EdgeInsets.all(5),
-                                                  width: 45,
-                                                  height: 45,
-                                                  decoration: BoxDecoration(
-                                                    shape: BoxShape.circle,
-                                                    color: Theme.of(context)
-                                                        .primaryColor,
-                                                  ),
-                                                  child: ProgessIndicator(
-                                                    assessmentScore: RxInt(0),
-                                                  ),
-                                                ),
-                                              )
-                                                  :
-                                                Padding(
-                                                padding: EdgeInsets.only(
-                                                    right: width * 0.015),
-                                                child: ProgessIndicator(
-                                  assessmentScore: RxInt(0),
-                                  )),
-
-
-
-                                            ],
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                  SizedBox(height: height * 0.02),
-                                ],
-                              )
-
-                                  :
-                              Column(
-                                children: [
-                                  InkWell(
-                                    onTap: () {
-                                      if (assessmentScore[index]['data1'] ==
-                                          0) {
-                                        // Check if the assessment type is "Equity Assessment"
-                                        if (AppList.listdata[index]['name'] ==
-                                            "Equity Assessment") {
-                                          if (controller
-                                              .hasEquityForm.value) {
-                                            // If Equity Form exists, navigate to the navbar screen with index 2
-                                            context
-                                                .go('/home_screen?index=2');
-                                          } else {
-                                            // If Equity Form doesn't exist, navigate to the Equity Form details screen
-                                            context.pushNamed(RouteConstants
-                                                .equityDetailsScreen);
-                                          }
-                                        } else {
-                                          // If the assessment type is not "Equity Assessment", show a dialog
-                                          Dialogs.showAssessmentDialog(
-                                              context,
-                                              AppList.listdata[index]
-                                              ["name"]);
-                                          print(AppList.listdata[index]
-                                          ["name"]);
-                                        }
-                                      } else {
-                                        // If the score is not 0, navigate to the mortgage details screen
-                                        context.pushNamed(
-                                          RouteConstants
-                                              .mortgageDetailsScreen,
-                                          extra: AppList.listdata[index]
-                                          ["name"],
-                                        );
-                                      }
-                                    },
-                                    child: Container(
-                                      padding: const EdgeInsets.symmetric(
-                                          vertical: 22, horizontal: 18),
-                                      decoration: BoxDecoration(
-                                          border: Border.all(
-                                              color: AppColor.borderColor),
-                                          borderRadius:
-                                          BorderRadius.circular(12),
-                                          color: AppColor.secondary),
-                                      child: Column(
-                                        children: [
-                                          Row(
-                                            children: [
-                                              Container(
-                                                padding: EdgeInsets.symmetric(
-                                                    horizontal: width * 0.025,
-                                                    vertical: height *
-                                                        0.005), // Add padding for spacing
-                                                alignment: Alignment.center,
-                                                decoration: BoxDecoration(
-                                                  color: AppColor.gold
-                                                      .withOpacity(0.2),
-                                                  // AppList.getProgressColor(
-                                                  //   assessmentScore[
-                                                  //       index]['data1']!,
-                                                  // ).withOpacity(0.2),
-                                                  borderRadius:
-                                                  BorderRadius.circular(
-                                                      20),
-                                                ),
-                                                child: Text(
-                                                  'Approve your score',
-                                                  // AppList.listdata[index]
-                                                  //     ["heading"],
-                                                  style: theme
-                                                      .textTheme.headlineLarge
-                                                      ?.copyWith(
-                                                    fontSize: width * 0.026,
-                                                    color: AppColor.gold,
-                                                    // AppList
-                                                    //     .getProgressColor(
-                                                    //   controller
-                                                    //           .assessmentScore[
-                                                    //       index]['data1']!,
-                                                    // ),
-                                                    fontWeight:
-                                                    FontWeight.w500,
-                                                  ),
-                                                ),
-                                              )
-                                            ],
-                                          ),
-                                          SizedBox(height: height * 0.01),
-                                          Row(
-                                            mainAxisAlignment:
-                                            MainAxisAlignment
-                                                .spaceBetween,
-                                            children: [
-                                              Column(
-                                                crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                                children: [
-                                                  Text(
-                                                    AppList.listdata[index]
-                                                    ["name"],
-                                                    style: theme.textTheme
-                                                        .headlineLarge
-                                                        ?.copyWith(
-                                                      fontSize: width * 0.041,
-                                                      color: AppColor.white,
-                                                      fontWeight:
-                                                      FontWeight.w500,
-                                                    ),
-                                                  ),
-                                                  SizedBox(
-                                                    height: height * 0.005,
-                                                  ),
-                                                  SizedBox(
-                                                    width: width * 0.6,
-                                                    child: Text(
-                                                      AppList.listdata[index]
-                                                      ["details"],
-                                                      style: theme.textTheme
-                                                          .headlineLarge
-                                                          ?.copyWith(
-                                                        fontSize:
-                                                        width * 0.031,
-                                                        color: AppColor.white,
-                                                        fontWeight:
-                                                        FontWeight.w400,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                              if (index != 3)
-
-                                                Padding(
-                                                padding: EdgeInsets.only(
-                                                    right: width * 0.015),
-                                                child: Obx(() {
-                                                  return ProgessIndicator(
-                                                    assessmentScore: RxInt(
-                                                        assessmentScore[
-                                                                index]
-                                                            ['data1']!),
-                                                  );
-                                                }),
-                                              )
-
-
-                                            ],
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                  SizedBox(height: height * 0.02),
-                                ],
-                              );
-                                }
-
-
-                          )
-                        ],
-                      ),
-                      SizedBox(height: height * 0.01),
-                      CustomDropDown(
-                        label: "New Assessments",
-                        options: AppList.assessmentList,
-                        selected: currentAssessment,
-                        labelStyle: theme.textTheme.titleMedium
-                            ?.copyWith(fontSize: width * 0.041),
-                        hintText: 'Select a Assessment',
-                      ),
-
-                      SizedBox(height: height * 0.02),
-                      Container(
-                        child: CW.commonElevatedButton(
-                            onPressed: () {
-                              context.pushNamed(
-                                  RouteConstants.mortgageFormScreen,
-                                  extra: [currentAssessment.value, ""]);
-                            },
-                            height: height * 0.06,
-                            width: width * 0.90,
-                            child: Text(
-                              'Begin Assessment',
-                              style: theme.textTheme.bodyLarge?.copyWith(
-                                color: theme.primaryColor,
-                                fontWeight: FontWeight.w600,
-                                fontSize: width * 0.041,
-                              ),
-                            )),
-                      ),
-                      SizedBox(height: height * 0.04),
+                      GestureDetector(
+                          onTap: () {
+                            context
+                                .pushNamed(RouteConstants.notificationscreen);
+                          },
+                          child: Image.asset(AppImage.notificationlogo))
                     ],
                   ),
-                ),
-              ),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(height: height * 0.01),
+                          Text(
+                            'Profile created!',
+                            style: theme.textTheme.headlineLarge?.copyWith(
+                              fontSize: width * 0.050,
+                              color: Colors.white,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          SizedBox(height: height * 0.01),
+                          Text(
+                            "Now, let's get to the good part—",
+                            style: theme.textTheme.headlineLarge?.copyWith(
+                              fontSize: width * 0.035,
+                              color: Colors.white,
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+                          Text(
+                            "Select a product below, and our AI will start looking for savings opportunities.",
+                            style: theme.textTheme.headlineLarge?.copyWith(
+                              fontSize: width * 0.035,
+                              color: Colors.white,
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+                          SizedBox(height: height * 0.03),
 
-            ],
+                          // GestureDetector(
+                          //   onTap: () {
+                          //     // controller
+                          //     //     .hidePopup(); // Close popup when clicking outside
+                          //   },
+                          //   child: Stack(
+                          //     children: [
+                          //       // Main Container
+                          //       Container(
+                          //         padding: EdgeInsets.only(
+                          //           top: height * 0.004,
+                          //           bottom: height * 0.005,
+                          //           left: width * 0.035,
+                          //           right: width * 0.035,
+                          //         ),
+                          //         decoration: BoxDecoration(
+                          //           border:
+                          //           Border.all(color: AppColor.borderColor),
+                          //           borderRadius: BorderRadius.circular(12),
+                          //           color: AppColor.secondary,
+                          //         ),
+                          //         child: Column(
+                          //           children: [
+                          //             Row(
+                          //               mainAxisAlignment:
+                          //               MainAxisAlignment.spaceBetween,
+                          //               children: [
+                          //                 Text(
+                          //                   "Plaid Integration Pending !",
+                          //                   style: theme.textTheme.headlineLarge
+                          //                       ?.copyWith(
+                          //                     fontSize: width * 0.040,
+                          //                     color: AppColor.redColor,
+                          //                     fontWeight: FontWeight.w500,
+                          //                   ),
+                          //                 ),
+                          //                 IconButton(
+                          //                   onPressed: () {
+                          //                     // controller
+                          //                     //     .togglePopupVisibility();
+                          //                   },
+                          //                   icon: Icon(
+                          //                     Icons.info_outline,
+                          //                     color: AppColor.darkGrey,
+                          //                   ),
+                          //                 ),
+                          //               ],
+                          //             ),
+                          //             // Content
+                          //             Container(
+                          //               alignment: Alignment.center,
+                          //               child: Text(
+                          //                 "Connect your bank to unlock a complete financial experience and get personalized insights.",
+                          //                 style: theme.textTheme.headlineLarge
+                          //                     ?.copyWith(
+                          //                   fontSize: width * 0.036,
+                          //                   color: AppColor.white,
+                          //                   fontWeight: FontWeight.w400,
+                          //                 ),
+                          //               ),
+                          //             ),
+                          //             InkWell(
+                          //               onTap: () {
+                          //                 CM.launchURL(context);
+                          //               },
+                          //               child: Row(
+                          //                 mainAxisAlignment:
+                          //                 MainAxisAlignment.end,
+                          //                 children: [
+                          //                   Text(
+                          //                     "Connect Now",
+                          //                     style: theme
+                          //                         .textTheme.headlineLarge
+                          //                         ?.copyWith(
+                          //                       fontSize: width * 0.036,
+                          //                       color: AppColor.white,
+                          //                       fontWeight: FontWeight.w500,
+                          //                     ),
+                          //                   ),
+                          //                   SizedBox(
+                          //                       width: 19,
+                          //                       child: Image.asset(
+                          //                           AppImage.rightarrow))
+                          //                 ],
+                          //               ),
+                          //             ),
+                          //             SizedBox(height: height * 0.01),
+                          //           ],
+                          //         ),
+                          //       ),
+                          //
+                          //       // Popup Overlay
+                          //     ],
+                          //   ),
+                          // ),
+                          // SizedBox(height: height * 0.03),
+                          Obx(() => isFirstTime
+                              ? Showcase(
+                                  // disableDefaultTargetGestures:true ,
+                                  disableBarrierInteraction: true,
+
+                                  titleAlignment: Alignment.center,
+                                  descriptionAlignment: Alignment.center,
+
+                                  titleTextStyle:
+                                      TextStyle(color: Colors.white),
+                                  textColor: Colors.white,
+                                  // disposeOnTap: false,
+                                  tooltipBackgroundColor: AppColor.borderColor,
+                                  overlayColor: AppColor.secondary,
+                                  key: _firstShowcaseWidget,
+
+                                  // onTargetClick: () {
+                                  //   setState(() {});
+                                  //
+                                  // },
+                                  description:
+                                      'Get personalized insights with AI-driven assessments to enhance your financial well-being.',
+                                  // onBarrierClick: () {
+                                  //   debugPrint('Barrier clicked');
+                                  //   debugPrint(
+                                  //     'Floating Action widget for first '
+                                  //         'showcase is now hidden',
+                                  //   );
+                                  //   ShowCaseWidget.of(context)
+                                  //       .hideFloatingActionWidgetForKeys([
+                                  //     _firstShowcaseWidget,
+                                  //     _lastShowcaseWidget
+                                  //   ]);
+                                  // },
+                                  descriptionPadding: EdgeInsets.symmetric(
+                                      vertical: height * 0.005,
+                                      horizontal: width * 0.005),
+                                  //  textColor: AppColor.white,
+                                  tooltipActionConfig:
+                                      const TooltipActionConfig(
+                                    alignment: MainAxisAlignment.end,
+                                    position: TooltipActionPosition.outside,
+                                    gapBetweenContentAndAction: 10,
+                                  ),
+                                  tooltipActions: [
+                                    TooltipActionButton(
+                                      borderRadius: BorderRadius.circular(5),
+                                      padding: EdgeInsets.symmetric(
+                                          vertical: height * 0.005,
+                                          horizontal: width * 0.05),
+                                      type: TooltipDefaultActionType.next,
+                                      backgroundColor: AppColor.gold,
+                                      textStyle: theme.textTheme.bodyMedium
+                                          ?.copyWith(
+                                              color: AppColor.primary,
+                                              fontWeight: FontWeight.w600),
+                                    ),
+                                  ],
+                                  child: Text(
+                                    controller.aiShowcase.value,
+                                    //   "AI powered Assessments",
+                                    style:
+                                        theme.textTheme.headlineLarge?.copyWith(
+                                      fontSize: width * 0.040,
+                                      color: AppColor.white,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                )
+                              : Text(
+                                  controller.aiShowcase.value,
+                                  //   "AI powered Assessments",
+                                  style:
+                                      theme.textTheme.headlineLarge?.copyWith(
+                                    fontSize: width * 0.040,
+                                    color: AppColor.white,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                )),
+                          SizedBox(height: height * 0.01),
+
+                          //---- LIST ---
+                          Wrap(
+                            children: [
+                              ...List.generate(assessmentScore.length, (index) {
+                                return index == 0
+                                    ? Column(
+                                        children: [
+                                          InkWell(
+                                            onTap: () {
+                                              if (assessmentScore[index]
+                                                      ['data1'] ==
+                                                  0) {
+                                                // Check if the assessment type is "Equity Assessment"
+                                                if (AppList.listdata[index]
+                                                        ['name'] ==
+                                                    "Equity Assessment") {
+                                                  if (controller
+                                                      .hasEquityForm.value) {
+                                                    // If Equity Form exists, navigate to the navbar screen with index 2
+                                                    context.go(
+                                                        '/home_screen?index=2');
+                                                  } else {
+                                                    // If Equity Form doesn't exist, navigate to the Equity Form details screen
+                                                    context.pushNamed(
+                                                        RouteConstants
+                                                            .equityDetailsScreen);
+                                                  }
+                                                } else {
+                                                  // If the assessment type is not "Equity Assessment", show a dialog
+                                                  Dialogs.showAssessmentDialog(
+                                                      context,
+                                                      AppList.listdata[index]
+                                                          ["name"]);
+                                                  print(AppList.listdata[index]
+                                                      ["name"]);
+                                                }
+                                              } else {
+                                                // If the score is not 0, navigate to the mortgage details screen
+                                                context.pushNamed(
+                                                  RouteConstants
+                                                      .mortgageDetailsScreen,
+                                                  extra: AppList.listdata[index]
+                                                      ["name"],
+                                                );
+                                              }
+                                            },
+                                            child: Container(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      vertical: 22,
+                                                      horizontal: 18),
+                                              decoration: BoxDecoration(
+                                                  border: Border.all(
+                                                      color:
+                                                          AppColor.borderColor),
+                                                  borderRadius:
+                                                      BorderRadius.circular(12),
+                                                  color: AppColor.secondary),
+                                              child: Column(
+                                                children: [
+                                                  Row(
+                                                    children: [
+                                                      Container(
+                                                        padding: EdgeInsets.symmetric(
+                                                            horizontal:
+                                                                width * 0.025,
+                                                            vertical: height *
+                                                                0.005), // Add padding for spacing
+                                                        alignment:
+                                                            Alignment.center,
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          color: AppColor.gold
+                                                              .withOpacity(0.2),
+                                                          // AppList.getProgressColor(
+                                                          //   assessmentScore[
+                                                          //       index]['data1']!,
+                                                          // ).withOpacity(0.2),
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(20),
+                                                        ),
+                                                        child: Text(
+                                                          'Approve your score',
+                                                          // AppList.listdata[index]
+                                                          //     ["heading"],
+                                                          style: theme.textTheme
+                                                              .headlineLarge
+                                                              ?.copyWith(
+                                                            fontSize:
+                                                                width * 0.026,
+                                                            color:
+                                                                AppColor.gold,
+                                                            // AppList
+                                                            //     .getProgressColor(
+                                                            //   controller
+                                                            //           .assessmentScore[
+                                                            //       index]['data1']!,
+                                                            // ),
+                                                            fontWeight:
+                                                                FontWeight.w500,
+                                                          ),
+                                                        ),
+                                                      )
+                                                    ],
+                                                  ),
+                                                  SizedBox(
+                                                      height: height * 0.01),
+                                                  Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .spaceBetween,
+                                                    children: [
+                                                      Column(
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .start,
+                                                        children: [
+                                                          Text(
+                                                            AppList.listdata[
+                                                                index]["name"],
+                                                            style: theme
+                                                                .textTheme
+                                                                .headlineLarge
+                                                                ?.copyWith(
+                                                              fontSize:
+                                                                  width * 0.041,
+                                                              color: AppColor
+                                                                  .white,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w500,
+                                                            ),
+                                                          ),
+                                                          SizedBox(
+                                                            height:
+                                                                height * 0.005,
+                                                          ),
+                                                          SizedBox(
+                                                            width: width * 0.6,
+                                                            child: Text(
+                                                              AppList.listdata[
+                                                                      index]
+                                                                  ["details"],
+                                                              style: theme
+                                                                  .textTheme
+                                                                  .headlineLarge
+                                                                  ?.copyWith(
+                                                                fontSize:
+                                                                    width *
+                                                                        0.031,
+                                                                color: AppColor
+                                                                    .white,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w400,
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                      // if (index != 3)
+                                                      isFirstTime
+                                                          ? Showcase(
+                                                              targetPadding:
+                                                                  const EdgeInsets
+                                                                      .all(10),
+                                                              key: _two,
+                                                              overlayColor:
+                                                                  AppColor
+                                                                      .secondary,
+                                                              description:
+                                                                  "Track your progress! This circle shows your assessment score based on your financial data.",
+                                                              tooltipBackgroundColor:
+                                                                  AppColor
+                                                                      .borderColor,
+                                                              textColor:
+                                                                  Colors.white,
+                                                              targetShapeBorder:
+                                                                  const CircleBorder(),
+                                                              tooltipActionConfig:
+                                                                  const TooltipActionConfig(
+                                                                alignment:
+                                                                    MainAxisAlignment
+                                                                        .spaceBetween,
+                                                                gapBetweenContentAndAction:
+                                                                    10,
+                                                                position:
+                                                                    TooltipActionPosition
+                                                                        .outside,
+                                                              ),
+                                                              tooltipActions: [
+                                                                //  TooltipActionButton(
+                                                                //    borderRadius: BorderRadius.circular(5),
+                                                                //   backgroundColor:
+                                                                //   AppColor.borderColor,
+                                                                //   type:
+                                                                //   TooltipDefaultActionType
+                                                                //       .previous,
+                                                                //   padding:
+                                                                //   EdgeInsets.symmetric(
+                                                                //     vertical: height* 0.005,
+                                                                //     horizontal: width* 0.05
+                                                                //   ),
+                                                                //
+                                                                //
+                                                                //   textStyle: theme.textTheme.bodyMedium?.copyWith(
+                                                                //     color: Colors.white,
+                                                                //     fontWeight: FontWeight.w600
+                                                                //
+                                                                //   ),
+                                                                // ),
+                                                                TooltipActionButton(
+                                                                  borderRadius:
+                                                                      BorderRadius
+                                                                          .circular(
+                                                                              5),
+                                                                  padding:
+                                                                      EdgeInsets
+                                                                          .symmetric(
+                                                                    vertical:
+                                                                        height *
+                                                                            0.005,
+                                                                    horizontal:
+                                                                        width *
+                                                                            0.05,
+                                                                  ),
+
+                                                                  type: TooltipDefaultActionType
+                                                                      .next, // Default action type (next)
+                                                                  backgroundColor:
+                                                                      AppColor
+                                                                          .gold,
+                                                                  textStyle: theme
+                                                                      .textTheme
+                                                                      .bodyMedium
+                                                                      ?.copyWith(
+                                                                    color: AppColor
+                                                                        .primary,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w600,
+                                                                  ),
+                                                                ),
+                                                              ],
+                                                              child: Container(
+                                                                padding:
+                                                                    const EdgeInsets
+                                                                        .all(5),
+                                                                width: 45,
+                                                                height: 45,
+                                                                decoration:
+                                                                    BoxDecoration(
+                                                                  shape: BoxShape
+                                                                      .circle,
+                                                                  color: Theme.of(
+                                                                          context)
+                                                                      .primaryColor,
+                                                                ),
+                                                                child:
+                                                                    ProgessIndicator(
+                                                                  assessmentScore:
+                                                                      RxInt(0),
+                                                                ),
+                                                              ),
+                                                            )
+                                                          : Padding(
+                                                              padding: EdgeInsets
+                                                                  .only(
+                                                                      right: width *
+                                                                          0.015),
+                                                              child:
+                                                                  ProgessIndicator(
+                                                                assessmentScore:
+                                                                    RxInt(0),
+                                                              )),
+                                                    ],
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                          SizedBox(height: height * 0.02),
+                                        ],
+                                      )
+                                    : Column(
+                                        children: [
+                                          InkWell(
+                                            onTap: () {
+                                              if (assessmentScore[index]
+                                                      ['data1'] ==
+                                                  0) {
+                                                // Check if the assessment type is "Equity Assessment"
+
+                                                if (AppList.listdata[index]
+                                                        ['name'] ==
+                                                    "Equity Assessment") {
+                                                  if (controller
+                                                      .hasEquityForm.value) {
+                                                    // If Equity Form exists, navigate to the navbar screen with index 2
+                                                    final timestamp = DateTime.now().millisecondsSinceEpoch;
+                                                    context.go('/home_screen?index=2&timestamp=$timestamp');
+                                                  } else {
+                                                    // If Equity Form doesn't exist, navigate to the Equity Form details screen
+                                                    context.pushNamed(
+                                                        RouteConstants
+                                                            .equityDetailsScreen);
+                                                  }
+
+                                                  // If Equity Form exists, navigate to the navbar screen with index 2
+
+                                                  // context.pushNamed(  ,);
+                                                } else {
+                                                  // If the assessment type is not "Equity Assessment", show a dialog
+                                                  Dialogs.showAssessmentDialog(
+                                                      context,
+                                                      AppList.listdata[index]
+                                                          ["name"]);
+                                                  print(AppList.listdata[index]
+                                                      ["name"]);
+                                                }
+                                              } else {
+                                                // If the score is not 0, navigate to the mortgage details screen
+                                                context.pushNamed(
+                                                  RouteConstants
+                                                      .mortgageDetailsScreen,
+                                                  extra: AppList.listdata[index]
+                                                      ["name"],
+                                                );
+                                              }
+                                            },
+                                            child: Container(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      vertical: 22,
+                                                      horizontal: 18),
+                                              decoration: BoxDecoration(
+                                                  border: Border.all(
+                                                      color:
+                                                          AppColor.borderColor),
+                                                  borderRadius:
+                                                      BorderRadius.circular(12),
+                                                  color: AppColor.secondary),
+                                              child: Column(
+                                                children: [
+                                                  Row(
+                                                    children: [
+                                                      Container(
+                                                        padding: EdgeInsets.symmetric(
+                                                            horizontal:
+                                                                width * 0.025,
+                                                            vertical: height *
+                                                                0.005), // Add padding for spacing
+                                                        alignment:
+                                                            Alignment.center,
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          color: AppColor.gold
+                                                              .withOpacity(0.2),
+                                                          // AppList.getProgressColor(
+                                                          //   assessmentScore[
+                                                          //       index]['data1']!,
+                                                          // ).withOpacity(0.2),
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(20),
+                                                        ),
+                                                        child: Text(
+                                                          'Approve your score',
+                                                          // AppList.listdata[index]
+                                                          //     ["heading"],
+                                                          style: theme.textTheme
+                                                              .headlineLarge
+                                                              ?.copyWith(
+                                                            fontSize:
+                                                                width * 0.026,
+                                                            color:
+                                                                AppColor.gold,
+                                                            // AppList
+                                                            //     .getProgressColor(
+                                                            //   controller
+                                                            //           .assessmentScore[
+                                                            //       index]['data1']!,
+                                                            // ),
+                                                            fontWeight:
+                                                                FontWeight.w500,
+                                                          ),
+                                                        ),
+                                                      )
+                                                    ],
+                                                  ),
+                                                  SizedBox(
+                                                      height: height * 0.01),
+                                                  Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .spaceBetween,
+                                                    children: [
+                                                      Column(
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .start,
+                                                        children: [
+                                                          Text(
+                                                            AppList.listdata[
+                                                                index]["name"],
+                                                            style: theme
+                                                                .textTheme
+                                                                .headlineLarge
+                                                                ?.copyWith(
+                                                              fontSize:
+                                                                  width * 0.041,
+                                                              color: AppColor
+                                                                  .white,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w500,
+                                                            ),
+                                                          ),
+                                                          SizedBox(
+                                                            height:
+                                                                height * 0.005,
+                                                          ),
+                                                          SizedBox(
+                                                            width: width * 0.6,
+                                                            child: Text(
+                                                              AppList.listdata[
+                                                                      index]
+                                                                  ["details"],
+                                                              style: theme
+                                                                  .textTheme
+                                                                  .headlineLarge
+                                                                  ?.copyWith(
+                                                                fontSize:
+                                                                    width *
+                                                                        0.031,
+                                                                color: AppColor
+                                                                    .white,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w400,
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                      if (index != 3)
+                                                        Padding(
+                                                          padding:
+                                                              EdgeInsets.only(
+                                                                  right: width *
+                                                                      0.015),
+                                                          child: Obx(() {
+                                                            return ProgessIndicator(
+                                                              assessmentScore: RxInt(
+                                                                  assessmentScore[
+                                                                          index]
+                                                                      [
+                                                                      'data1']!),
+                                                            );
+                                                          }),
+                                                        )
+                                                    ],
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                          SizedBox(height: height * 0.02),
+                                        ],
+                                      );
+                              })
+                            ],
+                          ),
+                          SizedBox(height: height * 0.01),
+                          CustomDropDown(
+                            label: "New Assessments",
+                            options: AppList.assessmentList,
+                            selected: currentAssessment,
+                            labelStyle: theme.textTheme.titleMedium
+                                ?.copyWith(fontSize: width * 0.041),
+                            hintText: 'Select a Assessment',
+                          ),
+
+                          SizedBox(height: height * 0.02),
+                          Container(
+                            child: CW.commonElevatedButton(
+                                onPressed: () {
+                                  context.pushNamed(
+                                      RouteConstants.mortgageFormScreen,
+                                      extra: [currentAssessment.value, ""]);
+                                },
+                                height: height * 0.06,
+                                width: width * 0.90,
+                                child: Text(
+                                  'Begin Assessment',
+                                  style: theme.textTheme.bodyLarge?.copyWith(
+                                    color: theme.primaryColor,
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: width * 0.041,
+                                  ),
+                                )),
+                          ),
+                          SizedBox(height: height * 0.04),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
-        ),
-      ),
-    ));
+        ));
   }
 }
-
-
-
 
 class MailPage extends StatefulWidget {
   const MailPage({Key? key}) : super(key: key);
@@ -1058,11 +1109,8 @@ class _MailPageState extends State<MailPage> {
                                         alignment: MainAxisAlignment.end,
                                         position: TooltipActionPosition.outside,
                                         gapBetweenContentAndAction: 10,
-
                                       ),
-                                      tooltipActions: [
-
-                                      ],
+                                      tooltipActions: [],
                                       child: GestureDetector(
                                         onTap: () =>
                                             debugPrint('menu button clicked'),

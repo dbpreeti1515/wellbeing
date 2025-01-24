@@ -60,12 +60,7 @@ class NavigationMenuController extends GetxController {
 
 
   isFirstTime? ShowCaseWidard():HomeScreen(),
-
-    // ShowCaseWidard()
-    //   :
-    // HomeScreen(),
     ProductsScreen(),
-
      EquityDetailsScreen(),
      SettingsScreen(),
 

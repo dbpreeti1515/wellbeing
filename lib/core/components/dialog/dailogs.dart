@@ -284,7 +284,10 @@ class Dialogs {
                         SideOutlineButton(
                           title: 'Continue Without Personalized Assessment',
                           onPressed: () {
-                            context.pushReplacementNamed(
+                            // final timestamp = DateTime.now().millisecondsSinceEpoch;
+                            // context.go('/home_screen?index=2&timestamp=$timestamp');
+
+                            context.pushNamed(
                                 RouteConstants.mortgageAssessmentScreen);
                             context.pop();
                           },
