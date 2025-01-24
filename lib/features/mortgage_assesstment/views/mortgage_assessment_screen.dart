@@ -27,7 +27,12 @@ class MortgageAssessmentScreen extends StatelessWidget {
       backgroundColor: theme.primaryColor, // Dark background color
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(height * 0.06),
-        child: InnerAppBar(),
+        child: InnerAppBar(
+          onTap: () {
+            context.go('/home_screen?index=0');
+          },
+        ),
+
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: width * 0.05),

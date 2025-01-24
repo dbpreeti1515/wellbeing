@@ -275,102 +275,102 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       SizedBox(height: height * 0.03),
 
-                      GestureDetector(
-                        onTap: () {
-                          // controller
-                          //     .hidePopup(); // Close popup when clicking outside
-                        },
-                        child: Stack(
-                          children: [
-                            // Main Container
-                            Container(
-                              padding: EdgeInsets.only(
-                                top: height * 0.004,
-                                bottom: height * 0.005,
-                                left: width * 0.035,
-                                right: width * 0.035,
-                              ),
-                              decoration: BoxDecoration(
-                                border:
-                                Border.all(color: AppColor.borderColor),
-                                borderRadius: BorderRadius.circular(12),
-                                color: AppColor.secondary,
-                              ),
-                              child: Column(
-                                children: [
-                                  Row(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text(
-                                        "Plaid Integration Pending !",
-                                        style: theme.textTheme.headlineLarge
-                                            ?.copyWith(
-                                          fontSize: width * 0.040,
-                                          color: AppColor.redColor,
-                                          fontWeight: FontWeight.w500,
-                                        ),
-                                      ),
-                                      IconButton(
-                                        onPressed: () {
-                                          // controller
-                                          //     .togglePopupVisibility();
-                                        },
-                                        icon: Icon(
-                                          Icons.info_outline,
-                                          color: AppColor.darkGrey,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  // Content
-                                  Container(
-                                    alignment: Alignment.center,
-                                    child: Text(
-                                      "Connect your bank to unlock a complete financial experience and get personalized insights.",
-                                      style: theme.textTheme.headlineLarge
-                                          ?.copyWith(
-                                        fontSize: width * 0.036,
-                                        color: AppColor.white,
-                                        fontWeight: FontWeight.w400,
-                                      ),
-                                    ),
-                                  ),
-                                  InkWell(
-                                    onTap: () {
-                                      CM.launchURL(context);
-                                    },
-                                    child: Row(
-                                      mainAxisAlignment:
-                                      MainAxisAlignment.end,
-                                      children: [
-                                        Text(
-                                          "Connect Now",
-                                          style: theme
-                                              .textTheme.headlineLarge
-                                              ?.copyWith(
-                                            fontSize: width * 0.036,
-                                            color: AppColor.white,
-                                            fontWeight: FontWeight.w500,
-                                          ),
-                                        ),
-                                        SizedBox(
-                                            width: 19,
-                                            child: Image.asset(
-                                                AppImage.rightarrow))
-                                      ],
-                                    ),
-                                  ),
-                                  SizedBox(height: height * 0.01),
-                                ],
-                              ),
-                            ),
-
-                            // Popup Overlay
-                          ],
-                        ),
-                      ),
-                      SizedBox(height: height * 0.03),
+                      // GestureDetector(
+                      //   onTap: () {
+                      //     // controller
+                      //     //     .hidePopup(); // Close popup when clicking outside
+                      //   },
+                      //   child: Stack(
+                      //     children: [
+                      //       // Main Container
+                      //       Container(
+                      //         padding: EdgeInsets.only(
+                      //           top: height * 0.004,
+                      //           bottom: height * 0.005,
+                      //           left: width * 0.035,
+                      //           right: width * 0.035,
+                      //         ),
+                      //         decoration: BoxDecoration(
+                      //           border:
+                      //           Border.all(color: AppColor.borderColor),
+                      //           borderRadius: BorderRadius.circular(12),
+                      //           color: AppColor.secondary,
+                      //         ),
+                      //         child: Column(
+                      //           children: [
+                      //             Row(
+                      //               mainAxisAlignment:
+                      //               MainAxisAlignment.spaceBetween,
+                      //               children: [
+                      //                 Text(
+                      //                   "Plaid Integration Pending !",
+                      //                   style: theme.textTheme.headlineLarge
+                      //                       ?.copyWith(
+                      //                     fontSize: width * 0.040,
+                      //                     color: AppColor.redColor,
+                      //                     fontWeight: FontWeight.w500,
+                      //                   ),
+                      //                 ),
+                      //                 IconButton(
+                      //                   onPressed: () {
+                      //                     // controller
+                      //                     //     .togglePopupVisibility();
+                      //                   },
+                      //                   icon: Icon(
+                      //                     Icons.info_outline,
+                      //                     color: AppColor.darkGrey,
+                      //                   ),
+                      //                 ),
+                      //               ],
+                      //             ),
+                      //             // Content
+                      //             Container(
+                      //               alignment: Alignment.center,
+                      //               child: Text(
+                      //                 "Connect your bank to unlock a complete financial experience and get personalized insights.",
+                      //                 style: theme.textTheme.headlineLarge
+                      //                     ?.copyWith(
+                      //                   fontSize: width * 0.036,
+                      //                   color: AppColor.white,
+                      //                   fontWeight: FontWeight.w400,
+                      //                 ),
+                      //               ),
+                      //             ),
+                      //             InkWell(
+                      //               onTap: () {
+                      //                 CM.launchURL(context);
+                      //               },
+                      //               child: Row(
+                      //                 mainAxisAlignment:
+                      //                 MainAxisAlignment.end,
+                      //                 children: [
+                      //                   Text(
+                      //                     "Connect Now",
+                      //                     style: theme
+                      //                         .textTheme.headlineLarge
+                      //                         ?.copyWith(
+                      //                       fontSize: width * 0.036,
+                      //                       color: AppColor.white,
+                      //                       fontWeight: FontWeight.w500,
+                      //                     ),
+                      //                   ),
+                      //                   SizedBox(
+                      //                       width: 19,
+                      //                       child: Image.asset(
+                      //                           AppImage.rightarrow))
+                      //                 ],
+                      //               ),
+                      //             ),
+                      //             SizedBox(height: height * 0.01),
+                      //           ],
+                      //         ),
+                      //       ),
+                      //
+                      //       // Popup Overlay
+                      //     ],
+                      //   ),
+                      // ),
+                      // SizedBox(height: height * 0.03),
                       Obx(()=> isFirstTime?
 
                       Showcase(
@@ -488,7 +488,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                           }
                                         } else {
                                           // If the assessment type is not "Equity Assessment", show a dialog
-                                          Dialogs.showAlertDialog(
+                                          Dialogs.showAssessmentDialog(
                                               context,
                                               AppList.listdata[index]
                                               ["name"]);
@@ -719,7 +719,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                           }
                                         } else {
                                           // If the assessment type is not "Equity Assessment", show a dialog
-                                          Dialogs.showAlertDialog(
+                                          Dialogs.showAssessmentDialog(
                                               context,
                                               AppList.listdata[index]
                                               ["name"]);

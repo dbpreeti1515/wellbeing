@@ -66,8 +66,7 @@ void initState() {
 
     final height = MediaQuery.of(context).size.height;
     final width = MediaQuery.of(context).size.width;
-    print(widget.CurrentForm);
-    print(widget.formid);
+
     // Determine the heading based on the current form type
     String headingText;
     switch (widget.CurrentForm) {

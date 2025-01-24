@@ -142,7 +142,7 @@ class ProductCard extends StatelessWidget {
 
     return InkWell(
       onTap: () {
-        print(product.id);
+
         context.pushNamed(
           RouteConstants.myProductDetailsScreen,
           extra: product.id,

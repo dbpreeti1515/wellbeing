@@ -68,17 +68,23 @@ class UploadDocument extends StatelessWidget {
                       children: [
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                          child: Text(
-                            filePath.isNotEmpty
-                                ? filePath
-                                .split('/')
-                                .last // Display only the file name
-                                : docText,
-                            style:
-                            Theme.of(context).textTheme.bodyLarge?.copyWith(
-                              color: AppColor.lightGrey,
-                              fontSize: width * 0.035,
-                              fontWeight: FontWeight.w500,
+                          child: SizedBox(
+                            width: width * 0.6,
+                            child: Text(
+                              filePath.isNotEmpty
+                                  ? filePath
+                                  .split('/')
+                                  .last // Display only the file name
+                                  : docText,
+                              maxLines: 2,
+                              textAlign: TextAlign.center,
+                              overflow: TextOverflow.ellipsis,
+                              style:
+                              Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                color: AppColor.lightGrey,
+                                fontSize: width * 0.035,
+                                fontWeight: FontWeight.w500,
+                              ),
                             ),
                           ),
                         ),

@@ -110,6 +110,29 @@ class ThemeHelper {
           horizontal: -4,
         ),
       ),
+      tooltipTheme: TooltipThemeData(
+        margin: EdgeInsets.only(
+          bottom: 10,
+          top: mediaQueryData.size.height * 0.1??85,
+
+          left: 25,
+          right: 25,
+        ),
+        padding: const EdgeInsets.symmetric(
+          vertical: 10,
+          horizontal: 16,
+        ),
+        textStyle: TextStyle(
+          color: AppColor.white,
+          //fontSize: theme.textTheme.bodyMedium?.fontSize,
+          fontWeight: FontWeight.w400,
+          fontSize: 14
+        ),
+        decoration: BoxDecoration(
+          color: AppColor.borderColor,
+          borderRadius: BorderRadius.circular(10),
+        ),
+      )
     );
   }
 

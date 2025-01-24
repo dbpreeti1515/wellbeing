@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/common/common_widget.dart';
+import '../../../core/components/buttons/sideOutlineButton.dart';
 import '../../../core/components/divider/common_divider.dart';
 import '../../../core/components/text/heading_text.dart';
 import '../../../core/constant/app_colors.dart';
@@ -184,9 +185,16 @@ class _MyProductDetailsScreenState extends State<MyProductDetailsScreen> {
                     ),
                   ),
                   SizedBox(height: height * 0.03),
-                  CW.commonElevatedButton(
-                    height: height * 0.06,
-                    width: width * 0.9,
+                  SideOutlineButton(
+                    title: 'Edit Details',
+                    buttonHeight: height * 0.035,
+                    buttonWidth: width * 0.33,
+                    buttonTextStyle:    theme.textTheme.bodyLarge?.copyWith(
+                  fontSize: width * 0.041,
+                    color: AppColor.white,
+                    fontWeight: FontWeight.w600,
+                  ),
+
                     onPressed: () {
                       if(product.formType =="Equity Form"){
                         context.pushNamed(RouteConstants.equityDetailsScreen,extra:  product.id);
@@ -200,24 +208,20 @@ class _MyProductDetailsScreenState extends State<MyProductDetailsScreen> {
             // context.pushNamed(
             // RouteConstants.mortgageFormScreen,extra:[controller.currentAssessment.value,""]);
             // }
-                    child: Text(
-                      'Edit Details',
-                      style: theme.textTheme.bodyLarge?.copyWith(
-                        fontSize: width * 0.041,
-                        color: AppColor.primary,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
+
                   ),
-                  SizedBox(height: height * 0.03),
+                  SizedBox(height: height * 0.022),
                   CW.commonElevatedButton(
                     height: height * 0.06,
                     width: width * 0.9,
                     onPressed: () {
-                      context.go('/home_screen?index=1');
-                          // context.pushNamed(RouteConstants.bottomNavigation,);
-
-                      //   if(product.formType =="Equity Form"){
+                      context.pushReplacementNamed(
+                          RouteConstants.mortgageAssessmentScreen);
+                      // context.pushNamed(RouteConstants.productDetailsScreen, extra: index);
+                    // context.go('/home_screen?index=1');
+                    //       context.pushNamed(RouteConstants.bottomNavigation,);
+                    //
+                    //     if(product.formType =="Equity Form"){
                     //     context.pushNamed(RouteConstants.equityDetailsScreen,extra:  product.id);
                     //   }else
                     //     context.pushNamed(RouteConstants.mortgageFormScreen , extra: [product.formType, product.id],);
