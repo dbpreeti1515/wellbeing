@@ -44,7 +44,7 @@ class SignInController extends GetxController {
         isLoading.value = false;
         return;
       }
-      AppSnackBar.showSuccess( context,title:  'you are logged In ');
+
 
 
       // Sign in the user using Email & Password Authentication
@@ -60,16 +60,16 @@ class SignInController extends GetxController {
           // Fetch the FCM token
           String? deviceToken = await FirebaseMessaging.instance.getToken();
 
-          // Check if the device token exists in Firestore
-          final userDoc = await FirebaseFirestore.instance
-              .collection('Users')
-              .doc(user.uid)
-              .get();
-         // goRouter.goNamed(RouteConstants.bottomNavigation);
-          AppSnackBar.showSuccess( context,title:  'you are logged In successfully');
+
+          print('user data for login ${user.email}, ${user.uid}');
+          goRouter.goNamed(RouteConstants.bottomNavigation);
+
        //   AppSnackBar.show( message: 'Success',title:  'You are logged In successfully', context: context);
           emailController.text='';
           passwordController.text='';
+          SnackBar(
+            content: Text("Successfully Logged In"),
+          );
 
           isLoading.value=false;
 
@@ -82,7 +82,7 @@ class SignInController extends GetxController {
       if (context.mounted) {
         //AppSnackBar.showSuccess(context, title: 'Password reset link has been sent to your email address');
 
-       AppSnackBar.showSuccess( context,title:  e.toString());
+       AppSnackBar.showError( context,title:  e.toString());
       }
       print(e.toString());
     }

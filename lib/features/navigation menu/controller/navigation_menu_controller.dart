@@ -7,8 +7,9 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
 import '../../home_screen/views/screen/home_screen.dart';
+import '../view/screen/navigation_menu_screen.dart';
 import '../view/widget/navigation_menu_widget.dart';
-
+bool isFirstTime = deviceStorage.read("isFirstTime") == true ? true : false;
 class NavigationMenuController extends GetxController {
   static NavigationMenuController get instance => Get.find();
 
@@ -59,7 +60,9 @@ class NavigationMenuController extends GetxController {
   List<Widget> pages = [
 
 
-  isFirstTime? ShowCaseWidard():HomeScreen(),
+  // isFirstTime? ShowCaseWidard():
+  HomeScreen(),
+
     ProductsScreen(),
      EquityDetailsScreen(),
      SettingsScreen(),

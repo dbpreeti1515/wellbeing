@@ -258,7 +258,7 @@ class MortgageFormController extends GetxController {
         AppSnackBar.showError(
           context,
              title:
-             "Accept Privacy Policy & Terms of Use",);
+             "Please select the home value or choose an option to let us estimate it for you.",);
 
         return;
       }
@@ -322,7 +322,7 @@ class MortgageFormController extends GetxController {
 
 // Proper formatting for remaining term
             model.remainingTerm =
-            "${selectedTermMonth.value}+${selectedTermYear.value}";
+            "${selectedTermMonth.text}+${selectedTermYear.text}";
 
 
 // Use tryParse with a default value

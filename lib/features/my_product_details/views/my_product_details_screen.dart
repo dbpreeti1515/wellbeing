@@ -108,8 +108,10 @@ class _MyProductDetailsScreenState extends State<MyProductDetailsScreen> {
         preferredSize: Size.fromHeight(height * 0.06),
         child:  InnerAppBar(
           onTap: (){
+            final timestamp = DateTime.now();
+            GoRouter.of(context).pop(timestamp);
             // context.pop();
-            context.go('/home_screen?index=1');
+           // context.go('/home_screen?index=1');
           },
         ),
       ),

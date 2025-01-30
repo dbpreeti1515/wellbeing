@@ -96,9 +96,13 @@ void initState() {
             preferredSize: Size.fromHeight(height * 0.08),
             child: InnerAppBar(
               onTap: (){
+                final timestamp = DateTime.now();
+
                 controller.clearFormFields();
+
+
                 // context.goNamed('/home_screen?index=0');
-                GoRouter.of(context).pop();
+                GoRouter.of(context).pop(timestamp);
               },
             ),
           ),

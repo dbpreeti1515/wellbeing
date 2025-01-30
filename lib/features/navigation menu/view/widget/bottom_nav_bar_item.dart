@@ -6,37 +6,45 @@ import 'package:showcaseview/showcaseview.dart';
 import '../../../../core/constant/app_colors.dart';
 import '../../../../core/constant/app_list.dart';
 import '../../../../theme/theme_helper.dart';
-import '../../../navigation%20menu/controller/navigation_menu_controller.dart';
+import '../../controller/navigation_menu_controller.dart';
 import 'navigation_menu_widget.dart';
 
 class BottomNavBarItem extends StatefulWidget {
-  const BottomNavBarItem({super.key, required this.index, this.showcaseKey});
-
   final int index;
-  final GlobalKey? showcaseKey;
 
+  final GlobalKey? showcaseKey;
+  final Function(int) onTap;
+
+  BottomNavBarItem({
+    Key? key,
+    required this.index,
+    required this.onTap,
+    this.showcaseKey,
+  }) : super(key: key);
   @override
   State<BottomNavBarItem> createState() => _BottomNavBarItemState();
 }
 
 class _BottomNavBarItemState extends State<BottomNavBarItem> {
+  final controller = NavigationMenuController.instance;
+
   @override
   Widget build(BuildContext context) {
-    final controller = NavigationMenuController.instance;
     final width = MediaQuery.sizeOf(context).width;
     final height = MediaQuery.sizeOf(context).height;
-
     return Obx(() {
+      print("showcase key ${widget.showcaseKey}, index ${widget.index} ${controller.selectedIndex.value}");
       final isSelected = controller.selectedIndex.value == widget.index;
-
       final itemContent = InkWell(
         onTap: () => controller.onItemTapped(widget.index),
         child: Column(
           children: [
             SvgPicture.asset(
-              isSelected
-                  ? AppList.bottomBarItems[widget.index].selectedIcon
-                  : AppList.bottomBarItems[widget.index].unselectedIcon,
+              isFirstTime && widget.showcaseKey != null
+                  ? AppList.bottomBarItems[widget.index].unselectedIcon
+                  : isSelected
+                      ? AppList.bottomBarItems[widget.index].unselectedIcon
+                      : AppList.bottomBarItems[widget.index].selectedIcon,
               height: height * 0.03,
               placeholderBuilder: (context) => SizedBox(
                 height: height * 0.02,
@@ -50,30 +58,39 @@ class _BottomNavBarItemState extends State<BottomNavBarItem> {
               style: theme.textTheme.labelMedium?.copyWith(
                 fontSize: width * 0.031,
                 fontWeight: FontWeight.w400,
-                color: isSelected ? AppColor.white : AppColor.grey,
+                color: isFirstTime && widget.showcaseKey != null
+                    ? AppColor.white
+                    : isSelected
+                        ? AppColor.white
+                        : AppColor.grey,
               ),
             ),
-            if (isSelected)
-              Container(
-                width: width * 0.15,
-                height: 3,
-                color: AppColor.white,
-              ),
+            // if (isSelected)
+            //   Container(
+            //     width: width * 0.15,
+            //     height: 3,
+            //     color: AppColor.white,
+            //   ),
           ],
         ),
       );
 
-      // Wrap with Showcase if showcaseKey is provided
+      // isFirstTime && widget.
       return isFirstTime && widget.showcaseKey != null
           ? Showcase(
               key: widget.showcaseKey!,
               description: AppList.bottomBarItems[widget.index].description,
-              overlayColor: AppColor.secondary,
-              targetPadding: const EdgeInsets.all(10),
+              overlayColor: AppColor.black,
+              overlayOpacity: 0.35,
+              targetPadding: EdgeInsets.zero,
               tooltipBackgroundColor: AppColor.borderColor,
               textColor: Colors.white,
-              tooltipActionConfig:
-                  TooltipActionConfig(alignment: MainAxisAlignment.end),
+              tooltipActionConfig: TooltipActionConfig(
+                alignment: MainAxisAlignment.end,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                gapBetweenContentAndAction: 10,
+                position: TooltipActionPosition.outside,
+              ),
               tooltipActions: [
                 TooltipActionButton(
                   borderRadius: BorderRadius.circular(5),
@@ -81,7 +98,7 @@ class _BottomNavBarItemState extends State<BottomNavBarItem> {
                     vertical: height * 0.005,
                     horizontal: width * 0.05,
                   ),
-                  onTap: widget.showcaseKey == thirdShowcaseKey
+                  onTap: widget.showcaseKey == bottomNavKey3
                       ? () {
                           // Print the current key for debugging
                           print(["showcase key", widget.showcaseKey]);
@@ -119,5 +136,7 @@ class _BottomNavBarItemState extends State<BottomNavBarItem> {
             )
           : itemContent;
     });
+
+    // Obx(() => itemContent);
   }
 }

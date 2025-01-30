@@ -362,6 +362,7 @@ class AuthRepository extends GetxController {
             router.goNamed(RouteConstants.bottomNavigation);
             return userCredential;
           } else {
+            print("Your account has been blocked. For support, kindly reach out to the Mostly Event Team.");
             // CM.showSnackBar(
             //     message:
             //     'Your account has been blocked. For support, kindly reach out to the Mostly Event Team.',
@@ -394,12 +395,15 @@ class AuthRepository extends GetxController {
         }
       }
     } on FirebaseAuthException catch (e) {
+      print('Authentication error: ${e.message}');
       // Handle FirebaseAuth-specific exceptions
       //CM.showSnackBar(message: 'Authentication error: ${e.message}');
     } on FirebaseException catch (e) {
+      print('Authentication error: ${e.message}');
       // Handle Firestore-specific exceptions
       // CM.showSnackBar(message: 'Firestore error: ${e.message}');
     } catch (e, stackTrace) {
+      print('Authentication error: ${e.toString()}');
       // Handle any other generic errors
       print('google sigin error ${e} and $stackTrace ');
       // CM.showSnackBar(message: 'An error occurred: $e');

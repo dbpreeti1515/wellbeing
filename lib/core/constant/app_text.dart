@@ -115,6 +115,7 @@ class AppText {
 
   //--home
   static const String home = "Home";
+  static const String aiShowcase = "AI powered Assessments";
   //--myproduct
   static const String myproduct = "Myproduct";
   //--equity

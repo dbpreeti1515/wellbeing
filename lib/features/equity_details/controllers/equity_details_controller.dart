@@ -83,7 +83,7 @@ class EquityDetailsController extends GetxController {
       }
     } catch (e) {
       print("Error loading equity data: $e");
-      AppSnackBar.showError(Get.context!, title: "Error loading equity data");
+      // AppSnackBar.showError(context!, title: "Error loading equity data");
     } finally {
       isLoading.value = false;
     }

@@ -77,6 +77,7 @@ class CreateAccountScreen extends StatelessWidget {
                       style: theme.textTheme.bodyLarge?.copyWith(
                         fontSize: width * 0.041,
                         fontWeight: FontWeight.w600,
+                        color: AppColor.primary
                       ),
                       textAlign: TextAlign.start,
                     ),

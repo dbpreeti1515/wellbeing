@@ -20,7 +20,7 @@ class AppList {
       title: "My Products",
       selectedIcon: AppSvg.wallet,
       unselectedIcon: AppSvg.walletActive,
-      description: "Explore your products! View the details of the product you're currently using."
+      description: "Explore your products! View the details of the products you're currently using."
     ),
     BottomBarItemModel(
       title: "Equity",
@@ -72,15 +72,15 @@ class AppList {
   static Color getProgressColor(int score) {
     if (score <= 0) {
       return AppColor.progressGrey; // 0-200
-    } else if (score >= 1 && score <= 200) {
+    } else if (score >= 1 && score <= 199) {
       return AppColor.redColor; // 1-200
-    } else if (score > 200 && score <= 400) {
+    } else if (score > 200 && score <= 399) {
       return AppColor.orange; // 200-400
-    } else if (score > 400 && score <= 600) {
+    } else if (score > 400 && score <= 499) {
       return AppColor.yellow; // 400-600
-    } else if (score > 600 && score <= 800) {
+    } else if (score > 500 && score <= 799) {
       return AppColor.lightGreen; // 600-800
-    } else if (score > 800 && score <= 1000) {
+    } else if (score > 800 && score <= 900) {
       return AppColor.green; // 800-1000
     } else {
       return AppColor.redColor; // Default or out-of-range

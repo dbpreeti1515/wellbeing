@@ -20,6 +20,7 @@ class EquityScreen extends StatefulWidget {
   EquityScreen({super.key,this.formid});
   final String? formid;
 
+
   @override
   State<EquityScreen> createState() => _EquityScreenState();
 }
@@ -80,8 +81,11 @@ class _EquityScreenState extends State<EquityScreen> {
         preferredSize: Size.fromHeight(height * 0.06),
         child: InnerAppBar(
           onTap: () {
-           controller.clearFormFields();
-            context.go('/home_screen?index=2');
+            controller.clearFormFields();
+            final timestamp = DateTime.now();
+
+           GoRouter.of(context).pop(timestamp);
+           // context.go('/home_screen?index=2');
           },
         ),
       ),

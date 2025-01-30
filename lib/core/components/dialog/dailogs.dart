@@ -249,7 +249,7 @@ class Dialogs {
                             ),
                             buttonColor: AppColor.gold,
                             onPressed: () {
-                              print('mortgage screen called');
+
                               context.pushNamed(
                                   RouteConstants.mortgageFormScreen,
                                   extra: [currentAssessment, ""]);

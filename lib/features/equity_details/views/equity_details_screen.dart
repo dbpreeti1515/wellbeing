@@ -63,7 +63,9 @@ class EquityDetailsScreen extends StatelessWidget {
                     height: height * 0.06,
                     width: width * 0.9,
                     onPressed: () {
-                      context.pushReplacementNamed(RouteConstants.equityDetailsScreen);
+                      final timestamp = DateTime.now();
+                      context.pushNamed(RouteConstants
+                          .equityDetailsScreen,extra: controller.formId,  );
                     },
                     child: Text(
                       'Edit Equity Details',
@@ -154,7 +156,9 @@ class EquityDetailsScreen extends StatelessWidget {
                   height: height * 0.06,
                   width: width * 0.9,
                   onPressed: () {
-                    context.pushReplacementNamed(RouteConstants.equityDetailsScreen,extra: controller.formId);
+                    context.pushNamed(RouteConstants
+                        .equityDetailsScreen,extra: controller.formId);
+
                   },
                   child: Text(
                     'Edit Equity Details',

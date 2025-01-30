@@ -124,11 +124,11 @@ class AppSnackBar {
     final snackBar = SnackBar(
       content: Row(
         children: [
-          Icon(
-            Icons.check, // Make sure to import Iconsax from the relevant package
-            color: AppColor.white,
-          ),
-          const SizedBox(width: 8),
+          // Icon(
+          //   Icons.check, // Make sure to import Iconsax from the relevant package
+          //   color: AppColor.white,
+          // ),
+          // const SizedBox(width: 8),
           Expanded(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -151,7 +151,7 @@ class AppSnackBar {
           ),
         ],
       ),
-      backgroundColor: Colors.green,
+      backgroundColor: Colors.grey,
       duration: const Duration(seconds: 3),
       behavior: SnackBarBehavior.floating,
       margin: const EdgeInsets.all(20),
