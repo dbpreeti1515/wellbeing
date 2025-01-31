@@ -85,6 +85,12 @@ class MortgageController extends GetxController {
           selected: controller.isOpenOrClosed,
         ),
         SizedBox(height: height * 0.025),
+        Text(
+          "Remaining Term",
+          style: theme.textTheme.bodyMedium?.copyWith(
+            fontSize: width * 0.041,
+          ),
+        ),
         CustomDropDownMonth(
           label1: "Select Year and Month",
           selected1: TextEditingController(),
@@ -111,14 +117,17 @@ class MortgageController extends GetxController {
           validator: (value) =>
               Validator.isValid(value: value, title: 'enter interest rate'),
         ),
-        SizedBox(height: height * 0.025),
-        CustomDropDownMonth(
-          label1: "Select Year and Month",
-          selected1: TextEditingController(),
-          selected2: TextEditingController(),
-          options1: List.generate(30, (index) => (index + 1).toString()), // Years 1-30
-          options2: List.generate(12, (index) => (index + 1).toString()), // Months 1-12
-        ),
+        // SizedBox(height: height * 0.025),
+        //
+        //
+        //
+        // CustomDropDownMonth(
+        //   label1: "Select Year and Month",
+        //   selected1: TextEditingController(),
+        //   selected2: TextEditingController(),
+        //   options1: List.generate(30, (index) => (index + 1).toString()), // Years 1-30
+        //   options2: List.generate(12, (index) => (index + 1).toString()), // Months 1-12
+        // ),
 
         SizedBox(height: height * 0.025),
         CustomeTextFeild(
@@ -196,6 +205,12 @@ class MortgageController extends GetxController {
             selected: controller.isOpenOrClosed,
           ),
           SizedBox(height: height * 0.025),
+          Text(
+            "Remaining Mortgage Term",
+            style: theme.textTheme.bodyMedium?.copyWith(
+              fontSize: width * 0.041,
+            ),
+          ),
           CustomDropDownMonth(
             label1: "Select Year and Month",
             selected1: TextEditingController(),
@@ -234,14 +249,14 @@ class MortgageController extends GetxController {
             validator: (value) =>
                 Validator.isValid(value: value, title: 'enter interest rate'),
           ),
-          SizedBox(height: height * 0.025),
-          CustomDropDownMonth(
-            label1: "Select Year and Month",
-            selected1: TextEditingController(),
-            selected2: TextEditingController(),
-            options1: List.generate(30, (index) => (index + 1).toString()), // Years 1-30
-            options2: List.generate(12, (index) => (index + 1).toString()), // Months 1-12
-          ),
+          // SizedBox(height: height * 0.025),
+          // CustomDropDownMonth(
+          //   label1: "Select Year and Month",
+          //   selected1: TextEditingController(),
+          //   selected2: TextEditingController(),
+          //   options1: List.generate(30, (index) => (index + 1).toString()), // Years 1-30
+          //   options2: List.generate(12, (index) => (index + 1).toString()), // Months 1-12
+          // ),
 
           SizedBox(height: height * 0.025),
           CustomeTextFeild(
@@ -353,6 +368,12 @@ class MortgageController extends GetxController {
                 Validator.isValid(value: value, title: 'enter balance'),
           ),
           SizedBox(height: height * 0.025),
+          Text(
+            "Remaining Term",
+            style: theme.textTheme.bodyMedium?.copyWith(
+              fontSize: width * 0.041,
+            ),
+          ),
           CustomDropDownMonth(
             label1: "Select Year and Month",
             selected1: TextEditingController(),

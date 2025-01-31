@@ -73,7 +73,7 @@ class AppList {
     if (score <= 0) {
       return AppColor.progressGrey; // 0-200
     } else if (score >= 1 && score <= 199) {
-      return AppColor.redColor; // 1-200
+      return AppColor.red; // 1-200
     } else if (score > 200 && score <= 399) {
       return AppColor.orange; // 200-400
     } else if (score > 400 && score <= 499) {
@@ -83,7 +83,7 @@ class AppList {
     } else if (score > 800 && score <= 900) {
       return AppColor.green; // 800-1000
     } else {
-      return AppColor.redColor; // Default or out-of-range
+      return AppColor.red; // Default or out-of-range
     }
   }
 

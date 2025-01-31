@@ -82,7 +82,7 @@ class SignInController extends GetxController {
       if (context.mounted) {
         //AppSnackBar.showSuccess(context, title: 'Password reset link has been sent to your email address');
 
-       AppSnackBar.showError( context,title:  e.toString());
+       AppSnackBar.showSnackbar(title:  e.toString(), context: context);
       }
       print(e.toString());
     }

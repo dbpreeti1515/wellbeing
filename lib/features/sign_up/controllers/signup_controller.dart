@@ -150,7 +150,7 @@ class SignUpController extends GetxController {
       print(e.toString());
       print("Stacktrace: $stacktrace");
 
-      AppSnackBar.showError(context, title: e.toString())
+      AppSnackBar.showSnackbar(context: context, title: e.toString())
 ;      SnackBar(
         content: Text(e.toString()),
       );

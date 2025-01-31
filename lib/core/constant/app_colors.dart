@@ -22,7 +22,7 @@ class AppColor {
   static Color gradiantColor1 = const Color(0xFF725B42);
   static Color gradiantColor2 = const Color(0xFFD3C2AF);
   static Color gradiantColor3 = const Color(0xFF746351);
-  static const Color redColor = Color(0xFFF35D6F); // Red
+  static const Color red = Color(0xFFF35D6F); // Red
   static const Color green = Color(0xFF78B57E);
   static const Color lightGreen = Color(0xFFC4E17E);
   static const Color yellow = Color(0xFFFDCE57);

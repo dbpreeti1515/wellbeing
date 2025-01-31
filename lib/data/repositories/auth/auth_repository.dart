@@ -495,7 +495,7 @@ class AuthRepository extends GetxController {
           //
           //
           //  }
-          AppSnackBar.showSuccess(context, title: 'Successfully Logged In');
+          AppSnackBar.showToast(message: 'Successfully Logged In');
 
           if (privateRelayRegex.hasMatch(userDoc['email'])) {
             router.goNamed(RouteConstants.editProfileScreen, extra: false);
@@ -527,7 +527,7 @@ class AuthRepository extends GetxController {
           } else {
             router.goNamed(RouteConstants.notificationPermissionScreen);
           }
-          AppSnackBar.showSuccess(context, title: 'Successfully Logged In');
+          AppSnackBar.showToast(message: 'Successfully Logged In');
 
           // User does not exist in Firestore, sign out and prompt registration
         }

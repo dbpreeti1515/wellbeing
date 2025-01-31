@@ -144,8 +144,8 @@ class _MyProductDetailsScreenState extends State<MyProductDetailsScreen> {
               'Interest Rate': product.interestRate?.toString(),
               'Remaining Balance': product.remainingBalance?.toString(),
               'Remaining Term': product.remainingTerm,
-              'Remaining Amortization Period':
-              product.remaingAmortizationPeriod,
+              // 'Remaining Amortization Period':
+              // product.remaingAmortizationPeriod,
               'Renewal Date': product.renewalDate,
               'Renewal Status': product.renewalStatus,
             };

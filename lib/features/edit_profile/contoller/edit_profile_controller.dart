@@ -109,7 +109,7 @@ class EditProfileController extends GetxController {
       await userRepository.updateSingleField(profileDetails);
 
       // Show Success Message
-      AppSnackBar.showSuccess(context, title: 'Profile updated successfully');
+      AppSnackBar.showToast(message:  'Profile updated successfully');
       // CM.showSnackBar(
       //   message: 'Profile updated successfully',
       //   context: context,

@@ -22,7 +22,7 @@ class SplashController extends GetxController {
   @override
   void onReady() {
     // Delay to simulate splash screen delay
-    Future.delayed(const Duration(milliseconds: 3000), () {
+    Future.delayed(const Duration(milliseconds: 3500), () {
       // Call manageSession once the splash delay is over
       // manageSession will be called with the router passed in from the widget
     });

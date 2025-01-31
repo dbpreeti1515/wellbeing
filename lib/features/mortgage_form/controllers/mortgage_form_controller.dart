@@ -255,7 +255,8 @@ class MortgageFormController extends GetxController {
       if (!isEstimateEnabled.value && !isConsentGiven.value) {
 // Remove Loader
         isLoading.value = false;
-        AppSnackBar.showError(
+        AppSnackBar.showSnackbar(
+            context:
           context,
              title:
              "Please select the home value or choose an option to let us estimate it for you.",);
@@ -348,10 +349,10 @@ class MortgageFormController extends GetxController {
 
       // clearFormFields();
 // Show Success Message
-//       AppSnackBar.showSuccess(
-//           title: 'Form Submitted',
-//           message: 'Your mortgage form has been successfully submitted!'
-//       );
+      AppSnackBar.showToast(
+         // title: 'Form Submitted',
+          message: 'Your mortgage form has been successfully submitted!'
+      );
 
     } catch (e) {
       print("Error submitting form: $e");

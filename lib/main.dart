@@ -11,6 +11,7 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:showcaseview/showcaseview.dart';
+import 'core/constant/app_sizer.dart';
 import 'core/network/network_manager.dart';
 import 'core/routes/app_routes.dart';
 import 'core/utils/initial_bindings.dart';
@@ -23,17 +24,16 @@ import 'theme/theme_helper.dart';
 
 import 'dart:io';
 
-final GlobalKey<ScaffoldMessengerState> scaffoldMessengerKey = GlobalKey<ScaffoldMessengerState>();
+final GlobalKey<ScaffoldMessengerState> scaffoldMessengerKey =
+    GlobalKey<ScaffoldMessengerState>();
 
 void main() async {
-
-
-   WidgetsFlutterBinding.ensureInitialized();
+  WidgetsFlutterBinding.ensureInitialized();
 //  await Get.put(NetworkManager()); // Registers the NetworkManager immediately
 
   await _initializeFirebaseAndStorage();
   // Initialize InitialBindings (GetX Bindings)
-  InitialBindings();
+  InitialBindings().dependencies();
 
   // Set preferred orientations
   SystemChrome.setPreferredOrientations([
@@ -89,21 +89,22 @@ void main() async {
   getAPNSToken();
   //Get.put(AuthController());
 
-
-  scaffoldMessengerKey: scaffoldMessengerKey;
+  scaffoldMessengerKey:
+  scaffoldMessengerKey;
   runApp(
     ShowCaseWidget(
-      builder:  (context) => MyApp(),
-      ),
-
+      builder: (context) => MyApp(),
+    ),
   );
 }
 
 Future<void> _initializeFirebaseAndStorage() async {
   try {
     await Firebase.initializeApp(
-      ///options: DefaultFirebaseOptions.currentPlatform
-    ).then((FirebaseApp value) {
+
+            ///options: DefaultFirebaseOptions.currentPlatform
+            )
+        .then((FirebaseApp value) {
       Get.put(AuthRepository());
     });
     await FirebaseAppCheck.instance.activate(
@@ -121,19 +122,20 @@ Future<void> _initializeFirebaseAndStorage() async {
   }
 }
 
-
-
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
+    AppRes.init(context);
+
     bool isBottomNavShowcaseStarted = false; // ✅ Add this flag at the top level
 
     void onShowcaseComplete(int? index, GlobalKey? key) {
       log("Showcase completed: $index, Key: $key");
 
-      if ((key == homeKey2 || index == 1) && !isBottomNavShowcaseStarted) {  // ✅ Ensure it runs only once
+      if ((key == homeKey2 || index == 1) && !isBottomNavShowcaseStarted) {
+        // ✅ Ensure it runs only once
         log("✅ Starting bottom navigation showcase...");
         isBottomNavShowcaseStarted = true; // ✅ Prevent multiple starts
 
@@ -161,29 +163,20 @@ class MyApp extends StatelessWidget {
       }
     }
 
-
     return ShowCaseWidget(
       onComplete: onShowcaseComplete,
-
-
-      builder: (context)=>
-          MaterialApp.router(
-
-            scaffoldMessengerKey: scaffoldMessengerKey,
-
-
-            debugShowCheckedModeBanner: false,
+      builder: (context) => MaterialApp.router(
+        scaffoldMessengerKey: scaffoldMessengerKey,
+        debugShowCheckedModeBanner: false,
         routeInformationParser: AppRouter.router.routeInformationParser,
         routerDelegate: AppRouter.router.routerDelegate,
         routeInformationProvider: AppRouter.router.routeInformationProvider,
         title: 'Financial Wellbeing App',
         theme: theme,
-
       ),
     );
   }
 }
-
 
 void getAPNSToken() async {
   FirebaseMessaging messaging = FirebaseMessaging.instance;
@@ -207,46 +200,4 @@ void getAPNSToken() async {
     print('User declined or has not accepted notification permissions');
   }
 }
-// class AppLocalStorage {
-//   late final GetStorage _storage;
-//   // Singleton instance
-//   static AppLocalStorage? _instance;
-//   AppLocalStorage._internal();
-//   factory AppLocalStorage.instance() {
-//     _instance ??= AppLocalStorage._internal();
-//     return _instance!;
-//   }
-//   static Future<void> init(String bucketName) async {
-//     await GetStorage.init(bucketName);
-//     _instance = AppLocalStorage.instance();
-//     _instance!._storage = GetStorage(bucketName);
-//   }
-//   // Reset AppLocalStorage initialization
-//   static Future<void> reset() async {
-//     await AppLocalStorage.instance().clearAll();
-//     _instance = null;
-//   }
-//   //final _storage = GetStorage();
-//   // Generic method to save data
-//   Future<void> writeData<T>(String key, T value) async {
-//     await _storage.write(key, value);
-//   }
-//   // Generic method to save data if null
-//   Future<void> writeDataIfNull<T>(String key, T value) async {
-//     if (_storage.read(key) == null) {
-//       await _storage.write(key, value);
-//     }
-//   }
-//   // Generic method to read data
-//   T? readData<T>(String key) {
-//     return _storage.read<T>(key);
-//   }
-//   // Generic method to remove data
-//   Future<void> removeData(String key) async {
-//     await _storage.remove(key);
-//   }
-//   // Clear all data in storage
-//   Future<void> clearAll() async {
-//     await _storage.erase();
-//   }
-// }
+

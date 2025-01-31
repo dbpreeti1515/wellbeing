@@ -60,7 +60,8 @@ class EquityController extends GetxController {
       // Privacy Policy Check
       if (!isEstimateEnabled.value && !isConsentGiven.value) {
         isLoading.value = false; // Remove Loader
-        AppSnackBar.showError(
+        AppSnackBar.showSnackbar(
+          context:
           context,
           title: "Accept Privacy Policy & Terms of Use",
         );
@@ -128,13 +129,13 @@ class EquityController extends GetxController {
         clearFormFields();
 
         // Optional: Show success message
-        AppSnackBar.showSuccess(context, title: "Form submitted successfully!");
+        AppSnackBar.showToast(message: "Form submitted successfully!");
       } else {
         print("No user is logged in. Cannot update user data with form reference.");
       }
     } catch (e) {
       print("Error submitting form: $e");
-      AppSnackBar.showError(context, title: "Error submitting form");
+      AppSnackBar.showSnackbar(context: context, title: "Error submitting form");
     } finally {
       // Remove Loader
       isLoading.value = false;
@@ -168,7 +169,7 @@ class EquityController extends GetxController {
       }
     } catch (e) {
       print("Error loading equity data: $e");
-      AppSnackBar.showError(Get.context!, title: "Error loading equity data");
+      AppSnackBar.showToast(message:  "Error loading equity data");
     } finally {
       isLoading.value = false;
     }

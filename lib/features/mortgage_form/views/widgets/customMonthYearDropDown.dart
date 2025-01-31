@@ -35,6 +35,7 @@ class CustomDropDownMonth extends StatelessWidget {
           label1,
           style: theme.textTheme.bodyMedium?.copyWith(
             fontSize: width * 0.036,
+
           ),
         ),
         const SizedBox(height: 8),

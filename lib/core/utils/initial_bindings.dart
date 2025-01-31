@@ -11,5 +11,7 @@ class InitialBindings extends Bindings {
     Get.put(NetworkManager());
    await GetStorage.init();
 
+
+
   }
 }

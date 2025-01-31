@@ -94,7 +94,7 @@ class _HomeScreenState extends State<HomeScreen> {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              SizedBox(height: height * 0.08),
+              SizedBox(height: height * 0.06),
               GestureDetector(
                 onTap: () {
                   scaffoldKey.currentState!.openDrawer();
@@ -103,7 +103,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   AppImage.burgermenuLogo,
                 ),
               ),
-              SizedBox(height: height * 0.02),
+              SizedBox(height: height * 0.015),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -128,129 +128,129 @@ class _HomeScreenState extends State<HomeScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(height: height * 0.01),
-                      // Text(
-                      //   'Profile created!',
-                      //   style: theme.textTheme.headlineLarge?.copyWith(
-                      //     fontSize: width * 0.050,
-                      //     color: Colors.white,
-                      //     fontWeight: FontWeight.w500,
-                      //   ),
-                      // ),
-                      // SizedBox(height: height * 0.01),
-                      // Text(
-                      //   "Now, let's get to the good part—",
-                      //   style: theme.textTheme.headlineLarge?.copyWith(
-                      //     fontSize: width * 0.035,
-                      //     color: Colors.white,
-                      //     fontWeight: FontWeight.w400,
-                      //   ),
-                      // ),
-                      // Text(
-                      //   "Select a product below, and our AI will start looking for savings opportunities.",
-                      //   style: theme.textTheme.headlineLarge?.copyWith(
-                      //     fontSize: width * 0.035,
-                      //     color: Colors.white,
-                      //     fontWeight: FontWeight.w400,
-                      //   ),
-                      // ),
-                      // SizedBox(height: height * 0.03),
+                      Text(
+                        'Profile created!',
+                        style: theme.textTheme.headlineLarge?.copyWith(
+                          fontSize: width * 0.050,
+                          color: Colors.white,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      SizedBox(height: height * 0.01),
+                      Text(
+                        "Now, let's get to the good part—",
+                        style: theme.textTheme.headlineLarge?.copyWith(
+                          fontSize: width * 0.035,
+                          color: Colors.white,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                      Text(
+                        "Select a product below, and our AI will start looking for savings opportunities.",
+                        style: theme.textTheme.headlineLarge?.copyWith(
+                          fontSize: width * 0.035,
+                          color: Colors.white,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                      SizedBox(height: height * 0.025),
 
-                      // GestureDetector(
-                      //   onTap: () {
-                      //     // controller
-                      //     //     .hidePopup(); // Close popup when clicking outside
-                      //   },
-                      //   child: Stack(
-                      //     children: [
-                      //       // Main Container
-                      //       Container(
-                      //         padding: EdgeInsets.only(
-                      //           top: height * 0.004,
-                      //           bottom: height * 0.005,
-                      //           left: width * 0.035,
-                      //           right: width * 0.035,
-                      //         ),
-                      //         decoration: BoxDecoration(
-                      //           border:
-                      //           Border.all(color: AppColor.borderColor),
-                      //           borderRadius: BorderRadius.circular(12),
-                      //           color: AppColor.secondary,
-                      //         ),
-                      //         child: Column(
-                      //           children: [
-                      //             Row(
-                      //               mainAxisAlignment:
-                      //               MainAxisAlignment.spaceBetween,
-                      //               children: [
-                      //                 Text(
-                      //                   "Plaid Integration Pending !",
-                      //                   style: theme.textTheme.headlineLarge
-                      //                       ?.copyWith(
-                      //                     fontSize: width * 0.040,
-                      //                     color: AppColor.redColor,
-                      //                     fontWeight: FontWeight.w500,
-                      //                   ),
-                      //                 ),
-                      //                 IconButton(
-                      //                   onPressed: () {
-                      //                     // controller
-                      //                     //     .togglePopupVisibility();
-                      //                   },
-                      //                   icon: Icon(
-                      //                     Icons.info_outline,
-                      //                     color: AppColor.darkGrey,
-                      //                   ),
-                      //                 ),
-                      //               ],
-                      //             ),
-                      //             // Content
-                      //             Container(
-                      //               alignment: Alignment.center,
-                      //               child: Text(
-                      //                 "Connect your bank to unlock a complete financial experience and get personalized insights.",
-                      //                 style: theme.textTheme.headlineLarge
-                      //                     ?.copyWith(
-                      //                   fontSize: width * 0.036,
-                      //                   color: AppColor.white,
-                      //                   fontWeight: FontWeight.w400,
-                      //                 ),
-                      //               ),
-                      //             ),
-                      //             InkWell(
-                      //               onTap: () {
-                      //                 CM.launchURL(context);
-                      //               },
-                      //               child: Row(
-                      //                 mainAxisAlignment:
-                      //                 MainAxisAlignment.end,
-                      //                 children: [
-                      //                   Text(
-                      //                     "Connect Now",
-                      //                     style: theme
-                      //                         .textTheme.headlineLarge
-                      //                         ?.copyWith(
-                      //                       fontSize: width * 0.036,
-                      //                       color: AppColor.white,
-                      //                       fontWeight: FontWeight.w500,
-                      //                     ),
-                      //                   ),
-                      //                   SizedBox(
-                      //                       width: 19,
-                      //                       child: Image.asset(
-                      //                           AppImage.rightarrow))
-                      //                 ],
-                      //               ),
-                      //             ),
-                      //             SizedBox(height: height * 0.01),
-                      //           ],
-                      //         ),
-                      //       ),
-                      //
-                      //       // Popup Overlay
-                      //     ],
-                      //   ),
-                      // ),
-                      // SizedBox(height: height * 0.03),
+                      GestureDetector(
+                        onTap: () {
+                          // controller
+                          //     .hidePopup(); // Close popup when clicking outside
+                        },
+                        child: Stack(
+                          children: [
+                            // Main Container
+                            Container(
+                              padding: EdgeInsets.only(
+                                top: height * 0.004,
+                                bottom: height * 0.005,
+                                left: width * 0.035,
+                                right: width * 0.035,
+                              ),
+                              decoration: BoxDecoration(
+                                border:
+                                Border.all(color: AppColor.borderColor),
+                                borderRadius: BorderRadius.circular(12),
+                                color: AppColor.secondary,
+                              ),
+                              child: Column(
+                                children: [
+                                  Row(
+                                    mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        "Plaid Integration Pending !",
+                                        style: theme.textTheme.headlineLarge
+                                            ?.copyWith(
+                                          fontSize: width * 0.040,
+                                          color: AppColor.red,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                      IconButton(
+                                        onPressed: () {
+                                          // controller
+                                          //     .togglePopupVisibility();
+                                        },
+                                        icon: Icon(
+                                          Icons.info_outline,
+                                          color: AppColor.darkGrey,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  // Content
+                                  Container(
+                                    alignment: Alignment.center,
+                                    child: Text(
+                                      "Connect your bank to unlock a complete financial experience and get personalized insights.",
+                                      style: theme.textTheme.headlineLarge
+                                          ?.copyWith(
+                                        fontSize: width * 0.036,
+                                        color: AppColor.white,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ),
+                                  ),
+                                  InkWell(
+                                    onTap: () {
+                                      CM.launchURL(context);
+                                    },
+                                    child: Row(
+                                      mainAxisAlignment:
+                                      MainAxisAlignment.end,
+                                      children: [
+                                        Text(
+                                          "Connect Now",
+                                          style: theme
+                                              .textTheme.headlineLarge
+                                              ?.copyWith(
+                                            fontSize: width * 0.036,
+                                            color: AppColor.white,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                        SizedBox(
+                                            width: 19,
+                                            child: Image.asset(
+                                                AppImage.rightarrow))
+                                      ],
+                                    ),
+                                  ),
+                                  SizedBox(height: height * 0.01),
+                                ],
+                              ),
+                            ),
+
+                            // Popup Overlay
+                          ],
+                        ),
+                      ),
+                      SizedBox(height: height * 0.02),
                       Obx(() =>
                       isFirstTime
                           ?
@@ -805,7 +805,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         hintText: 'Select a Assessment',
                       ),
 
-                      SizedBox(height: height * 0.02),
+                      SizedBox(height: height * 0.01),
                       Container(
                         child: CW.commonElevatedButton(
                             onPressed: () {
@@ -814,7 +814,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     RouteConstants.mortgageFormScreen,
                                     extra: [currentAssessment.value, ""]);
                               }else{
-                                AppSnackBar.show(context: context, title: "Please select an assessment",);
+                                AppSnackBar.showSnackbar(context: context, title: "Please select an assessment",);
 
 
                               }

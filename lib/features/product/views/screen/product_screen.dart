@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/common/common_widget.dart';
 import '../../../../core/components/divider/common_divider.dart';
 import '../../../../core/components/dropdown/customDropdown.dart';
+import '../../../../core/components/snackbar/app_snackbar.dart';
 import '../../../../core/constant/app_colors.dart';
 import '../../../../core/constant/app_images.dart';
 import '../../../../core/constant/app_list.dart';
@@ -72,13 +73,17 @@ class ProductsScreen extends StatelessWidget {
                     Container(
                       child: CW.commonElevatedButton(
                         onPressed: () {
-                          context.pushNamed(
-                            RouteConstants.mortgageFormScreen,
-                            extra: [
-                              controller.currentAssessment.value,
-                              ""
-                            ],
-                          );
+                          if(controller.currentAssessment!=null &&controller.currentAssessment!=""){
+                            context.pushNamed(
+                                RouteConstants.mortgageFormScreen,
+                                extra: [controller.currentAssessment, ""]);
+                          }else{
+                            AppSnackBar.showSnackbar(context: context, title: "Please select an assessment",);
+
+
+                          }
+
+
                         },
                         height: height * 0.06,
                         width: width * 0.90,

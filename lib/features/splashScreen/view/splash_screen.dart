@@ -18,7 +18,7 @@ class SplashScreen extends GetView<SplashController> {
     final GoRouter router = GoRouter.of(context);
 
     controller.onReady();
-    Future.delayed(const Duration(milliseconds: 3000), () {
+    Future.delayed(const Duration(milliseconds: 3500), () {
       controller.manageSession(router);
     });
 

@@ -45,7 +45,7 @@ class ForgetPasswordController extends GetxController {
 
 
 
-      AppSnackBar.showSuccess(context, title: 'Password reset link has been sent to your email address');
+      AppSnackBar.showToast(message:  'Password reset link has been sent to your email address');
       emailController.clear();
       goRouter.goNamed(RouteConstants.signinScreen);
 
