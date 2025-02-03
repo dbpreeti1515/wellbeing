@@ -75,6 +75,9 @@ dependencies:
  #toast
   fluttertoast: ^8.2.10
 
+ #signature:
+  signature: ^5.1.0
+
 cupertino_icons: ^1.0.8
 
 dev_dependencies:
@@ -96,6 +99,7 @@ flutter:
   assets:
     - assets/svgs/
     - assets/images/
+    - assets/images/bank_images/
     - assets/fonts/
     - assets/fonts/Plus_Jakarta_Sans/static/
     - assets/images/financial_education_images/

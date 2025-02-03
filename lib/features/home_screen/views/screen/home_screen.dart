@@ -179,22 +179,19 @@ class _HomeScreenState extends State<HomeScreen> {
                               child: Column(
                                 children: [
                                   Row(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
                                       Text(
-                                        "Plaid Integration Pending !",
+                                        "Connect With Your Bank",
                                         style: theme.textTheme.headlineLarge
                                             ?.copyWith(
                                           fontSize: width * 0.040,
-                                          color: AppColor.red,
                                           fontWeight: FontWeight.w500,
                                         ),
                                       ),
                                       IconButton(
                                         onPressed: () {
-                                          // controller
-                                          //     .togglePopupVisibility();
+                                          context.pushNamed(RouteConstants.plaidConnectScreen);
                                         },
                                         icon: Icon(
                                           Icons.info_outline,
@@ -218,7 +215,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   ),
                                   InkWell(
                                     onTap: () {
-                                      CM.launchURL(context);
+                                      context.pushNamed(RouteConstants.plaidConnectScreen);
                                     },
                                     child: Row(
                                       mainAxisAlignment:
