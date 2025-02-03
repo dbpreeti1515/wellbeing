@@ -32,6 +32,8 @@ class RouteConstants {
   static const String articlesScreen = 'articles_screen';
   static const String videosScreen = 'videos_screen';
   static const String linkedInScreen = 'linkedInScreen';
+  static const String docusignScreen = "docusign_screen";
+  static const String plaidConnectScreen = "plaid_connect_screen";
 
   ///
 }
@@ -75,5 +77,7 @@ class AppRoutes {
   static const String videosScreen = '/videos_screen.dart';
   static const String linkedInScreen = '/linkedInScreen.dart';
 
+  static const String docusignScreen = '/docusign_screen.dart';
+  static const String plaidConnectScreen = "/plaid_connect_screen.dart";
   //
 }

@@ -32,4 +32,17 @@ class AppImage {
   static String eyeIcon = '$basePath/eye.png';
   static String mailIcon = '$basePath/mail.png';
   static String no_equity = '$basePath/no_equity.png';
+  static String plaid_logo = '$basePath/plaid_logo.png';
+  static String bank_bmo_logo = '$basePath/bank_images/bmo.png';
+  static String bank_cibc_logo = '$basePath/bank_images/cibc.png';
+  static String bank_td_logo = '$basePath/bank_images/td.png';
+  static String bank_affinity_logo = '$basePath/bank_images/affinity.png';
+  static String bank_national_logo = '$basePath/bank_images/national.png';
+  static String bank_scotiabank_logo = '$basePath/bank_images/scotiabank.png';
+  static String bank_tangerine_logo = '$basePath/bank_images/tangerine.png';
+  static String bank_connect_first_logo = '$basePath/bank_images/connect_first.png';
+  static String bank_rbc_logo = '$basePath/bank_images/rbc.png';
+  static String bank_simplii_logo = '$basePath/bank_images/simplii.png';
+  static String bank_caisse_logo = '$basePath/bank_images/caisse.png';
+  static String bank_conexus_logo = '$basePath/bank_images/conexus.png';
 }

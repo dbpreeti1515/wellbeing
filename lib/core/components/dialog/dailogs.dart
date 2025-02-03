@@ -249,12 +249,18 @@ class Dialogs {
                             ),
                             buttonColor: AppColor.gold,
                             onPressed: () {
-
                               context.pushNamed(
-                                  RouteConstants.mortgageFormScreen,
-                                  extra: [currentAssessment, ""]);
+                                RouteConstants.docusignScreen,
+                              );
                               context.pop();
                             },
+                            // onPressed: () {
+
+                            //   context.pushNamed(
+                            //       RouteConstants.mortgageFormScreen,
+                            //       extra: [currentAssessment, ""]);
+                            //   context.pop();
+                            // },
                             child: Text(
                               "Get Personalized Assessment",
                               style: theme.textTheme.bodyLarge?.copyWith(

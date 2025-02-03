@@ -122,7 +122,7 @@ class AppText {
   static const String equity = "Equity";
   //--setting
   static const String setting = "Setting";
-  static const String uploaddoc = "Upload Documnets";
+  static const String uploaddoc = "Upload Documents";
   static const String financialeducation = "Financial Education";
   static const String chat = "Chat with us";
 }

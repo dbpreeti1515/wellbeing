@@ -20,6 +20,9 @@ import 'package:financial_wellbeing/features/terrms&condition/views/terms_condit
 import 'package:financial_wellbeing/features/tracking/views/screens/tracking_screen.dart';
 import 'package:financial_wellbeing/features/upload_document/views/upload_document_screen.dart';
 import 'package:financial_wellbeing/features/videos/views/videos_screen.dart';
+import 'package:financial_wellbeing/features/docusign/views/docusign_screen.dart';
+import 'package:financial_wellbeing/features/plaid/views/plaid_connect_screen.dart';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../features/articles/views/articles_screen.dart';
@@ -252,6 +255,17 @@ class AppRouter {
       name: RouteConstants.videosScreen,
       builder: (context, state) => VideosScreen(),
     ),
+    GoRoute(
+      path: AppRoutes.docusignScreen,
+      name: RouteConstants.docusignScreen,
+      builder: (context, state) => DocusignScreen(),
+    ),
+    GoRoute(
+      path: AppRoutes.plaidConnectScreen,
+      name: RouteConstants.plaidConnectScreen,
+      builder: (context, state) => PlaidConnectScreen(),
+    ),
+
     // GoRoute(
     //   path: AppRoutes.linkedInScreen,
     //   name: RouteConstants.linkedInScreen,
