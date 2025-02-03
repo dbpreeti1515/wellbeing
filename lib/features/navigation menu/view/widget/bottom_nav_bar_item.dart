@@ -78,14 +78,17 @@ class _BottomNavBarItemState extends State<BottomNavBarItem> {
       // isFirstTime && widget.
       return isFirstTime && widget.showcaseKey != null
           ? Showcase(
-              key: widget.showcaseKey!,
+
+        key: widget.showcaseKey!,
               description: AppList.bottomBarItems[widget.index].description,
               overlayColor: AppColor.black,
               overlayOpacity: 0.35,
               targetPadding: EdgeInsets.zero,
               tooltipBackgroundColor: AppColor.borderColor,
               textColor: Colors.white,
-              tooltipActionConfig: TooltipActionConfig(
+        disableBarrierInteraction: true,
+
+        tooltipActionConfig: TooltipActionConfig(
                 alignment: MainAxisAlignment.end,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 gapBetweenContentAndAction: 10,
@@ -125,6 +128,7 @@ class _BottomNavBarItemState extends State<BottomNavBarItem> {
                         }
                       : null, // Disable action for other keys
                   type: TooltipDefaultActionType.next,
+
                   backgroundColor: AppColor.gold,
                   textStyle: theme.textTheme.bodyMedium?.copyWith(
                     color: AppColor.primary,

@@ -33,6 +33,7 @@ import "../widgets/drawer.dart";
 
 final GlobalKey homeKey1 = GlobalKey();
 final GlobalKey homeKey2 = GlobalKey();
+final GlobalKey homeKey3 = GlobalKey();
 
 class HomeScreen extends StatefulWidget {
   @override
@@ -213,29 +214,42 @@ class _HomeScreenState extends State<HomeScreen> {
                                       ),
                                     ),
                                   ),
-                                  InkWell(
-                                    onTap: () {
-                                      context.pushNamed(RouteConstants.plaidConnectScreen);
-                                    },
-                                    child: Row(
-                                      mainAxisAlignment:
-                                      MainAxisAlignment.end,
-                                      children: [
-                                        Text(
-                                          "Connect Now",
-                                          style: theme
-                                              .textTheme.headlineLarge
-                                              ?.copyWith(
-                                            fontSize: width * 0.036,
-                                            color: AppColor.white,
-                                            fontWeight: FontWeight.w500,
+                                  Showcase(
+                                    toolTipMargin: width * 0.05,
+                                    // disableDefaultTargetGestures:true ,
+                                    disableBarrierInteraction: true,
+
+                                    titleAlignment: Alignment.center,
+                                    descriptionAlignment: Alignment.center,
+
+                                    titleTextStyle: TextStyle(color: Colors.white),
+                                    textColor: Colors.white,
+                                    key: homeKey3,
+                                    description: "Connect your bank to unlock a complete financial experience and get personalized insights.",
+                                    child: InkWell(
+                                      onTap: () {
+                                        context.pushNamed(RouteConstants.plaidConnectScreen);
+                                      },
+                                      child: Row(
+                                        mainAxisAlignment:
+                                        MainAxisAlignment.end,
+                                        children: [
+                                          Text(
+                                            "Connect Now",
+                                            style: theme
+                                                .textTheme.headlineLarge
+                                                ?.copyWith(
+                                              fontSize: width * 0.036,
+                                              color: AppColor.white,
+                                              fontWeight: FontWeight.w500,
+                                            ),
                                           ),
-                                        ),
-                                        SizedBox(
-                                            width: 19,
-                                            child: Image.asset(
-                                                AppImage.rightarrow))
-                                      ],
+                                          SizedBox(
+                                              width: 19,
+                                              child: Image.asset(
+                                                  AppImage.rightarrow))
+                                        ],
+                                      ),
                                     ),
                                   ),
                                   SizedBox(height: height * 0.01),
@@ -507,7 +521,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                                           overlayColor: AppColor
                                                               .black,
                                                           overlayOpacity: 0.35,
-                                                          description:
+                                                    disableBarrierInteraction: true,
+
+                                                    description:
                                                               "Track your progress! This circle shows your assessment score based on your financial data.",
                                                           tooltipBackgroundColor:
                                                               AppColor
