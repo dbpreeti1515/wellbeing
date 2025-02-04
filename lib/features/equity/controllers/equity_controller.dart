@@ -123,8 +123,8 @@ class EquityController extends GetxController {
         print("Form reference added to user's main document. Form ID: $formid");
 
         // Navigate to the next screen
-        context.pushReplacementNamed(RouteConstants.bottomNavigation);
-
+        //context.pushReplacementNamed(RouteConstants.bottomNavigation);
+        GoRouter.of(context).go('/home_screen?index=2');
         // Clear form fields
         clearFormFields();
 

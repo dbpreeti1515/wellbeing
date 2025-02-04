@@ -19,7 +19,7 @@ class CreateAccountScreen extends StatelessWidget {
         padding: EdgeInsets.only(
           left: width * 0.05,
           right: width * 0.05,
-          top: height * 0.12,
+          top: height * 0.1,
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,

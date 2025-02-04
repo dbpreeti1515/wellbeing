@@ -20,7 +20,7 @@ class EquityDetailsScreen extends StatelessWidget {
   final controller = Get.put(EquityDetailsController());
   @override
   Widget build(BuildContext context) {
-    controller.fetchEquityData();
+   // controller.fetchEquityData();
     final height = MediaQuery.of(context).size.height;
     final width = MediaQuery.of(context).size.width;
     return Scaffold(

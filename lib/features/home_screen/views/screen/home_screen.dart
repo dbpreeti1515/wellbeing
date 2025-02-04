@@ -27,10 +27,6 @@ import "../../../navigation menu/view/screen/navigation_menu_screen.dart";
 import "../../../navigation menu/view/widget/navigation_menu_widget.dart";
 import "../widgets/drawer.dart";
 
-
-
-
-
 final GlobalKey homeKey1 = GlobalKey();
 final GlobalKey homeKey2 = GlobalKey();
 final GlobalKey homeKey3 = GlobalKey();
@@ -51,8 +47,6 @@ class _HomeScreenState extends State<HomeScreen> {
     {"data1": 0},
   ].obs;
 
-
-
   @override
   void initState() {
     super.initState();
@@ -60,16 +54,13 @@ class _HomeScreenState extends State<HomeScreen> {
       if (!isShowcaseStarted) {
         Future.delayed(Duration(milliseconds: 500), () {
           if (!mounted) return; // ✅ Check if widget is still in the widget tree
-          ShowCaseWidget.of(context).startShowCase([
-            homeKey1,
-            homeKey2,
-          ]);
+          ShowCaseWidget.of(context)
+              .startShowCase([homeKey1, homeKey2, homeKey3]);
         });
         isShowcaseStarted = true;
       }
     });
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -172,15 +163,15 @@ class _HomeScreenState extends State<HomeScreen> {
                                 right: width * 0.035,
                               ),
                               decoration: BoxDecoration(
-                                border:
-                                Border.all(color: AppColor.borderColor),
+                                border: Border.all(color: AppColor.borderColor),
                                 borderRadius: BorderRadius.circular(12),
                                 color: AppColor.secondary,
                               ),
                               child: Column(
                                 children: [
                                   Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
                                     children: [
                                       Text(
                                         "Connect With Your Bank",
@@ -192,7 +183,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                       ),
                                       IconButton(
                                         onPressed: () {
-                                          context.pushNamed(RouteConstants.plaidConnectScreen);
+                                          context.pushNamed(RouteConstants
+                                              .plaidConnectScreen);
                                         },
                                         icon: Icon(
                                           Icons.info_outline,
@@ -214,42 +206,71 @@ class _HomeScreenState extends State<HomeScreen> {
                                       ),
                                     ),
                                   ),
-                                  Showcase(
-                                    toolTipMargin: width * 0.05,
-                                    // disableDefaultTargetGestures:true ,
-                                    disableBarrierInteraction: true,
+                                  InkWell(
+                                    onTap: () {
+                                      context.pushNamed(
+                                          RouteConstants.plaidConnectScreen);
+                                    },
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.end,
+                                      children: [
+                                        Showcase(
+                                          targetPadding: const EdgeInsets.all(10),
+                                          toolTipMargin: width * 0.5,
+                                          overlayColor: AppColor.black,
+                                          overlayOpacity: 0.35,
+                                          disableBarrierInteraction: true,
+                                          description:
+                                          "Connect your accounts securely with Plaid for immediate access to your mortgages, loans, and credit cards. It’s fast, safe, and puts you in control—plus you’ll unlock personalized insights without lifting a finger",
+                                          tooltipBackgroundColor:
+                                          AppColor.borderColor,
+                                          textColor: Colors.white,
+                                          targetShapeBorder: const CircleBorder(),
+                                          tooltipActionConfig:
+                                          const TooltipActionConfig(
+                                            alignment: MainAxisAlignment.spaceBetween,
+                                            gapBetweenContentAndAction: 10,
+                                            position: TooltipActionPosition.outside,
+                                          ),
+                                          tooltipActions: [
+                                            TooltipActionButton(
+                                              borderRadius: BorderRadius.circular(5),
+                                              padding: EdgeInsets.symmetric(
+                                                vertical: height * 0.005,
+                                                horizontal: width * 0.05,
+                                              ),
 
-                                    titleAlignment: Alignment.center,
-                                    descriptionAlignment: Alignment.center,
+                                              type: TooltipDefaultActionType
+                                                  .next, // Default action type (next)
+                                              backgroundColor: AppColor.gold,
+                                              textStyle: theme.textTheme.bodyMedium
+                                                  ?.copyWith(
+                                                color: AppColor.primary,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                            ),
+                                          ],
+                                          descriptionAlignment: Alignment.center,
+                                          titleTextStyle:
+                                          TextStyle(color: Colors.white),
+                                          key: homeKey3,
 
-                                    titleTextStyle: TextStyle(color: Colors.white),
-                                    textColor: Colors.white,
-                                    key: homeKey3,
-                                    description: "Connect your bank to unlock a complete financial experience and get personalized insights.",
-                                    child: InkWell(
-                                      onTap: () {
-                                        context.pushNamed(RouteConstants.plaidConnectScreen);
-                                      },
-                                      child: Row(
-                                        mainAxisAlignment:
-                                        MainAxisAlignment.end,
-                                        children: [
-                                          Text(
+                                          child: Text(
                                             "Connect Now",
-                                            style: theme
-                                                .textTheme.headlineLarge
+                                            style: theme.textTheme.headlineLarge
                                                 ?.copyWith(
                                               fontSize: width * 0.036,
                                               color: AppColor.white,
                                               fontWeight: FontWeight.w500,
                                             ),
                                           ),
-                                          SizedBox(
-                                              width: 19,
-                                              child: Image.asset(
-                                                  AppImage.rightarrow))
-                                        ],
-                                      ),
+                                        ),
+                                        SizedBox(
+                                            width: 19,
+                                            child: Image.asset(
+                                                AppImage.rightarrow))
+                                      ],
                                     ),
                                   ),
                                   SizedBox(height: height * 0.01),
@@ -262,11 +283,9 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
                       SizedBox(height: height * 0.02),
-                      Obx(() =>
-                      isFirstTime
-                          ?
-                      Showcase(
-                        toolTipMargin: width * 0.05,
+                      Obx(() => isFirstTime
+                          ? Showcase(
+                              toolTipMargin: width * 0.05,
                               // disableDefaultTargetGestures:true ,
                               disableBarrierInteraction: true,
 
@@ -279,7 +298,6 @@ class _HomeScreenState extends State<HomeScreen> {
                               tooltipBackgroundColor: AppColor.borderColor,
                               overlayColor: AppColor.black,
                               overlayOpacity: 0.35,
-
 
                               key: homeKey1,
 
@@ -305,10 +323,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                   vertical: height * 0.005,
                                   horizontal: width * 0.005),
                               //  textColor: AppColor.white,
-                              tooltipActionConfig:  TooltipActionConfig(
-
+                              tooltipActionConfig: TooltipActionConfig(
                                 crossAxisAlignment: CrossAxisAlignment.end,
-
                                 alignment: MainAxisAlignment.end,
                                 position: TooltipActionPosition.outside,
                                 gapBetweenContentAndAction: 10,
@@ -316,14 +332,11 @@ class _HomeScreenState extends State<HomeScreen> {
                               tooltipPosition: TooltipPosition.bottom,
                               tooltipActions: [
                                 TooltipActionButton(
-
-
                                   borderRadius: BorderRadius.circular(5),
                                   onTap: () {
                                     log("Next button clicked");
-                                    progress.value= 900;
+                                    progress.value = 900;
                                     print("Progress value: ${progress.value}");
-
 
                                     ShowCaseWidget.of(context)?.next();
                                     // Hide the floating action widget after button click
@@ -362,8 +375,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 color: AppColor.white,
                                 fontWeight: FontWeight.w500,
                               ),
-                            )
-                ),
+                            )),
                       SizedBox(height: height * 0.01),
 
                       //---- LIST ---
@@ -512,18 +524,18 @@ class _HomeScreenState extends State<HomeScreen> {
                                                   // if (index != 3)
                                                   isFirstTime
                                                       ? Showcase(
-
                                                           targetPadding:
                                                               const EdgeInsets
                                                                   .all(10),
-                                                          toolTipMargin: width * 0.15,
+                                                          toolTipMargin:
+                                                              width * 0.15,
                                                           key: homeKey2,
-                                                          overlayColor: AppColor
-                                                              .black,
+                                                          overlayColor:
+                                                              AppColor.black,
                                                           overlayOpacity: 0.35,
-                                                    disableBarrierInteraction: true,
-
-                                                    description:
+                                                          disableBarrierInteraction:
+                                                              true,
+                                                          description:
                                                               "Track your progress! This circle shows your assessment score based on your financial data.",
                                                           tooltipBackgroundColor:
                                                               AppColor
@@ -544,26 +556,6 @@ class _HomeScreenState extends State<HomeScreen> {
                                                                     .outside,
                                                           ),
                                                           tooltipActions: [
-                                                            //  TooltipActionButton(
-                                                            //    borderRadius: BorderRadius.circular(5),
-                                                            //   backgroundColor:
-                                                            //   AppColor.borderColor,
-                                                            //   type:
-                                                            //   TooltipDefaultActionType
-                                                            //       .previous,
-                                                            //   padding:
-                                                            //   EdgeInsets.symmetric(
-                                                            //     vertical: height* 0.005,
-                                                            //     horizontal: width* 0.05
-                                                            //   ),
-                                                            //
-                                                            //
-                                                            //   textStyle: theme.textTheme.bodyMedium?.copyWith(
-                                                            //     color: Colors.white,
-                                                            //     fontWeight: FontWeight.w600
-                                                            //
-                                                            //   ),
-                                                            // ),
                                                             TooltipActionButton(
                                                               borderRadius:
                                                                   BorderRadius
@@ -596,28 +588,28 @@ class _HomeScreenState extends State<HomeScreen> {
                                                             ),
                                                           ],
                                                           child: Container(
-                                                            padding:
-                                                                const EdgeInsets
-                                                                    .all(5),
-
-                                                            decoration:
-                                                                BoxDecoration(
-                                                              shape: BoxShape
-                                                                  .circle,
-                                                              color: Theme.of(
-                                                                      context)
-                                                                  .primaryColor,
-                                                            ),
-                                                            child:ProgressWizard(
-                                                              index: 1,
-                                                              homeKey2: homeKey2,
-
-                                                            )
-                                                            //     ProgessIndicator(
-                                                            //   assessmentScore:
-                                                            //       RxInt(0),
-                                                            // ),
-                                                          ),
+                                                              padding:
+                                                                  const EdgeInsets
+                                                                      .all(5),
+                                                              decoration:
+                                                                  BoxDecoration(
+                                                                shape: BoxShape
+                                                                    .circle,
+                                                                color: Theme.of(
+                                                                        context)
+                                                                    .primaryColor,
+                                                              ),
+                                                              child:
+                                                                  ProgressWizard(
+                                                                index: 1,
+                                                                homeKey2:
+                                                                    homeKey2,
+                                                              )
+                                                              //     ProgessIndicator(
+                                                              //   assessmentScore:
+                                                              //       RxInt(0),
+                                                              // ),
+                                                              ),
                                                         )
                                                       : Padding(
                                                           padding:
@@ -649,9 +641,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                             if (AppList.listdata[index]
                                                     ['name'] ==
                                                 "Equity Assessment") {
-                                               if (controller
-                                                   .hasEquityForm.value) {
-                                                 // If Equity Form exists, navigate to the navbar screen with index 2
+                                              if (controller
+                                                  .hasEquityForm.value) {
+                                                // If Equity Form exists, navigate to the navbar screen with index 2
                                                 final timestamp = DateTime.now()
                                                     .millisecondsSinceEpoch;
                                                 context.go(
@@ -822,16 +814,17 @@ class _HomeScreenState extends State<HomeScreen> {
                       Container(
                         child: CW.commonElevatedButton(
                             onPressed: () {
-                              if(currentAssessment!=null &&currentAssessment.value!=""){
+                              if (currentAssessment != null &&
+                                  currentAssessment.value != "") {
                                 context.pushNamed(
                                     RouteConstants.mortgageFormScreen,
                                     extra: [currentAssessment.value, ""]);
-                              }else{
-                                AppSnackBar.showSnackbar(context: context, title: "Please select an assessment",);
-
-
+                              } else {
+                                AppSnackBar.showSnackbar(
+                                  context: context,
+                                  title: "Please select an assessment",
+                                );
                               }
-
                             },
                             height: height * 0.06,
                             width: width * 0.90,

@@ -134,7 +134,7 @@ class MyApp extends StatelessWidget {
     void onShowcaseComplete(int? index, GlobalKey? key) {
       log("Showcase completed: $index, Key: $key");
 
-      if ((key == homeKey2 || index == 1) && !isBottomNavShowcaseStarted) {
+      if ((key == homeKey3 || index == 2) && !isBottomNavShowcaseStarted) {
         // ✅ Ensure it runs only once
         log("✅ Starting bottom navigation showcase...");
         isBottomNavShowcaseStarted = true; // ✅ Prevent multiple starts

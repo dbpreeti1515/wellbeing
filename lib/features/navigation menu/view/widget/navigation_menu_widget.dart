@@ -117,6 +117,7 @@ class _NavigationMenuState extends State<NavigationMenu> {
         ShowCaseWidget.of(context).startShowCase([
           homeKey1,
           homeKey2,
+          homeKey3
         ]);
 
         // Future.delayed(const Duration(seconds: 4), () {
