@@ -302,6 +302,7 @@ class CW {
           {required bool changeValue,
           required   ValueChanged<bool?>? onChanged}) =>
       Checkbox(
+
         value: changeValue,
         activeColor: AppColor.secondary,
         side: const BorderSide(
