@@ -6,6 +6,7 @@ import 'package:financial_wellbeing/features/mortgage_form/views/widgets/orText.
 import 'package:financial_wellbeing/features/sign_up/views/widgets/textfeild.dart';
 import 'package:financial_wellbeing/features/upload_document/views/upload_document_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -19,6 +20,7 @@ import '../../../../core/components/image/upload_document.dart';
 import '../../../../core/constant/app_colors.dart';
 import '../../../../core/constant/app_list.dart';
 import '../../../../core/constant/app_svg.dart';
+import '../../../../core/validator/validator.dart';
 import '../../../../theme/theme_helper.dart';
 
 import '../../../../core/constant/app_text.dart';
@@ -178,7 +180,57 @@ void initState() {
                         ),
                       ),
                       SizedBox(height: height * 0.005),
-                      FormCondition(),
+                      // FormCondition(),
+                      Text(
+                        "How would you like to provide the home value?",
+                        style: theme.textTheme.bodyLarge,
+                      ),
+                      SizedBox(height: height * 0.01),
+
+                      /// **Radio Buttons for Consent**
+                      /// **Radio Buttons for Consent**
+                      Obx(() => Column(
+                        children: [
+                          RadioListTile<bool>(
+                            activeColor: Colors.white,
+                            title: Text("Manually enter home value"),
+                            value: true,
+                            groupValue: mortgageController.wantsToEnterManually.value, // Use .value
+                            onChanged: (value) {
+                              mortgageController.wantsToEnterManually.value = value!;
+                            },
+                          ),
+                          RadioListTile<bool>(activeColor: Colors.white,
+
+                            title: Text("Give Consent for Automated Calculation"),
+                            value: false,
+                            groupValue: mortgageController.wantsToEnterManually.value, // Use .value
+                            onChanged: (value) {
+                              mortgageController.wantsToEnterManually.value = value!;
+
+                            },
+                          ),
+                        ],
+                      )),
+
+
+                      SizedBox(height: height * 0.02),
+
+                      /// **Step 2: Show Input Field if Selected**
+                      Obx(() => mortgageController.wantsToEnterManually.value
+                          ? CustomeTextFeild(
+                        controller: controller.homeValueController,
+                        label: "Approximate Value Of Your Home",
+                        hintText: "Enter Approximate Home Value",
+                        keyboardType: TextInputType.numberWithOptions(decimal: true),
+                        inputFormatters: [
+                          FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}$')),
+                        ],
+                        validator: (value) => Validator.isValid(value: value, title: 'enter home value'),
+                      )
+                          : FormCondition()),
+
+                      SizedBox(height: height * 0.02),
 
                       NextButton(  CurrentForm: widget.CurrentForm,formid: widget.formid??"",),
 

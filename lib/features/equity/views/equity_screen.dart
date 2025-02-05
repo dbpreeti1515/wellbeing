@@ -158,55 +158,55 @@ class _EquityScreenState extends State<EquityScreen> {
               //
               // ),
               // SizedBox(height: height * 0.025),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Obx(() => CW.commonCheckBox(
-                        onChanged: (value) {
-                          controller.isEstimateEnabled.value = value ?? false;
-                        },
-                        changeValue: controller.isEstimateEnabled.value,
-                      )),
-                  SizedBox(width: width * 0.01),
-                  SizedBox(
-                    width: width * 0.75,
-                    child: Text(
-                      'We can estimate the value of your assets for you ',
-                      style: theme.textTheme.bodyLarge?.copyWith(
-                        fontSize: width * 0.041,
-                        fontWeight: FontWeight.w500,
-                      ),
-                      maxLines: 3,
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: height * 0.02),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Obx(() => CW.commonCheckBox(
-                        onChanged: (value) {
-                          controller.isConsentGiven.value = value ?? false;
-                        },
-                        changeValue: controller.isConsentGiven.value,
-                      )),
-                  SizedBox(width: width * 0.01),
-                  SizedBox(
-                    width: width * 0.75,
-                    child: Text(
-                      'I consent to Wellbeing Financial generating an estimated value of my home ',
-                      style: theme.textTheme.bodyLarge?.copyWith(
-                        fontSize: width * 0.041,
-                        fontWeight: FontWeight.w500,
-                      ),
-                      maxLines: 3,
-                    ),
-                  ),
-                ],
-              ),
+              // Row(
+              //   mainAxisAlignment: MainAxisAlignment.start,
+              //   crossAxisAlignment: CrossAxisAlignment.start,
+              //   children: [
+              //     Obx(() => CW.commonCheckBox(
+              //           onChanged: (value) {
+              //             controller.isEstimateEnabled.value = value ?? false;
+              //           },
+              //           changeValue: controller.isEstimateEnabled.value,
+              //         )),
+              //     SizedBox(width: width * 0.01),
+              //     SizedBox(
+              //       width: width * 0.75,
+              //       child: Text(
+              //         'We can estimate the value of your assets for you ',
+              //         style: theme.textTheme.bodyLarge?.copyWith(
+              //           fontSize: width * 0.041,
+              //           fontWeight: FontWeight.w500,
+              //         ),
+              //         maxLines: 3,
+              //       ),
+              //     ),
+              //   ],
+              // ),
+              // SizedBox(height: height * 0.02),
+              // Row(
+              //   mainAxisAlignment: MainAxisAlignment.start,
+              //   crossAxisAlignment: CrossAxisAlignment.start,
+              //   children: [
+              //     Obx(() => CW.commonCheckBox(
+              //           onChanged: (value) {
+              //             controller.isConsentGiven.value = value ?? false;
+              //           },
+              //           changeValue: controller.isConsentGiven.value,
+              //         )),
+              //     SizedBox(width: width * 0.01),
+              //     SizedBox(
+              //       width: width * 0.75,
+              //       child: Text(
+              //         'I consent to Wellbeing Financial generating an estimated value of my home ',
+              //         style: theme.textTheme.bodyLarge?.copyWith(
+              //           fontSize: width * 0.041,
+              //           fontWeight: FontWeight.w500,
+              //         ),
+              //         maxLines: 3,
+              //       ),
+              //     ),
+              //   ],
+              // ),
               SizedBox(height: height * 0.025),
               Obx(() => controller.isLoading.value
                   ? Center(

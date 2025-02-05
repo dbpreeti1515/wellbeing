@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/components/dropdown/customDropdown.dart';
 import '../../../core/components/snackbar/app_snackbar.dart';
+import '../../../core/constant/enum.dart';
 import '../../../core/network/network_manager.dart';
 import '../../../core/routes/route_constant.dart';
 import '../../../data/models/mortgageModel.dart';
@@ -252,17 +253,20 @@ class MortgageFormController extends GetxController {
       }
 
 // Privacy Policy Check
-      if (!isEstimateEnabled.value && !isConsentGiven.value) {
-// Remove Loader
-        isLoading.value = false;
-        AppSnackBar.showSnackbar(
-            context:
-          context,
-             title:
-             "Please select the home value or choose an option to let us estimate it for you.",);
+      // Check if Home Value is Entered
+      bool isHomeValueEntered = homeValueController.text.trim().isNotEmpty;
 
+      // If home value is NOT entered, ensure consent or estimation is enabled
+      if (!isHomeValueEntered && !isEstimateEnabled.value && !isConsentGiven.value) {
+        isLoading.value = false; // Remove Loader
+        AppSnackBar.showSnackbar(type: SnackbarType.error,
+          context: context,
+          title: "Home Value Required or Give Consent",
+          message: "Please enter the home value or choose an option to let us estimate it for you.",
+        );
         return;
       }
+
       MortgageModel model = MortgageModel();
 
       if (formType == 'Loan Assessment' || formType == 'Auto Loan Assessment') {

@@ -58,15 +58,15 @@ class EquityController extends GetxController {
       }
 
       // Privacy Policy Check
-      if (!isEstimateEnabled.value && !isConsentGiven.value) {
-        isLoading.value = false; // Remove Loader
-        AppSnackBar.showSnackbar(
-          context:
-          context,
-          title: "Accept Privacy Policy & Terms of Use",
-        );
-        return;
-      }
+      // if (!isEstimateEnabled.value && !isConsentGiven.value) {
+      //   isLoading.value = false; // Remove Loader
+      //   AppSnackBar.showSnackbar(
+      //     context:
+      //     context,
+      //     title: "Accept Privacy Policy & Terms of Use",
+      //   );
+      //   return;
+      // }
 
       // Populate EquityModel with form data
       EquityModel model = EquityModel();

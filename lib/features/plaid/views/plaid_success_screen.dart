@@ -118,7 +118,7 @@ class PlaidSuccessScreen extends StatelessWidget {
             // Continue button
             ElevatedButton(
               onPressed: () {
-                GoRouter.of(context).goNamed(RouteConstants.homescreen);
+                GoRouter.of(context).goNamed(RouteConstants.bottomNavigation);
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.black,

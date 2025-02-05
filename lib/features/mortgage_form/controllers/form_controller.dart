@@ -15,12 +15,20 @@ import '../../../theme/theme_helper.dart';
 import '../../sign_up/views/widgets/textfeild.dart';
 import '../views/screen/mortgage_form_screen.dart';
 import '../views/widgets/customMonthYearDropDown.dart';
+import '../views/widgets/formCondition.dart';
 import 'mortgage_form_controller.dart';
 
 class MortgageController extends GetxController {
   String? formid;
+  // bool wantsToEnterManually = false;
+  var wantsToEnterManually = false.obs;
+
   MortgageController({this.formid});
   // String FormID = "";
+  // Function to update consent selection
+  void updateConsent(bool value) {
+    wantsToEnterManually.value = value;
+  }
   final controller = MortgageFormController.instance;
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   var isDataFetched = false.obs;  // Track if data has been fetched
@@ -304,17 +312,19 @@ class MortgageController extends GetxController {
                 Validator.isValid(value: value, title: 'enter household income'),
           ),
           SizedBox(height: height * 0.025),
-          CustomeTextFeild(
-            controller: controller.homeValueController,
-            label: "Approximate Value Of Your Home",
-            hintText: "Enter Reported Approximate Home Value",
-            keyboardType: TextInputType.numberWithOptions(decimal: true),
-            inputFormatters: [
-              FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}$')),
-            ],
-            validator: (value) =>
-                Validator.isValid(value: value, title: 'enter home value'),
-          ),
+          // CustomeTextFeild(
+          //   controller: controller.homeValueController,
+          //   label: "Approximate Value Of Your Home",
+          //   hintText: "Enter Reported Approximate Home Value",
+          //   keyboardType: TextInputType.numberWithOptions(decimal: true),
+          //   inputFormatters: [
+          //     FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}$')),
+          //   ],
+          //   validator: (value) =>
+          //       Validator.isValid(value: value, title: 'enter home value'),
+          // ),
+
+
         ];
 
       case 'Credit Card Assessment':
