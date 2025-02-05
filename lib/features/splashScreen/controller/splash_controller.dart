@@ -41,7 +41,7 @@ class SplashController extends GetxController {
 
     if (user != null) {
       print(
-          'this is ${user.email} and ${userController.user.toString()} and ${deviceStorage.read("isFirstTime")}');
+          'this is user ${user.email} and ${userController.user.toString()} and ${deviceStorage.read("isFirstTime")}');
 
     // if (user != null) {
     //   FirebaseAuth.instance.authStateChanges().listen((User? user) {
@@ -69,7 +69,7 @@ class SplashController extends GetxController {
     //   bool isFirstTime = deviceStorage.read("isFirstTime") ?? true;
     //
     //   if (isFirstTime) {
-    router.pushReplacementNamed(RouteConstants.onboardingScreen);
+    //router.pushReplacementNamed(RouteConstants.onboardingScreen);
     //   } else {
     //     router.pushReplacementNamed(RouteConstants.login);
     //   }
