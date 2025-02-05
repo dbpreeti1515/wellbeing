@@ -20,6 +20,7 @@ class CustomCheckBox extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Obx(() => CW.commonCheckBox(
+
               onChanged: (value) {
                 checkBoxValue.value = value ?? false; // Update the RxBool value
               },
