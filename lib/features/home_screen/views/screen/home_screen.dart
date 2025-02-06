@@ -217,7 +217,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                       children: [
                                         Showcase(
                                           targetPadding: const EdgeInsets.all(10),
-                                          toolTipMargin: width * 0.5,
+                                          toolTipMargin: width * 0.15,
+
                                           overlayColor: AppColor.black,
                                           overlayOpacity: 0.35,
                                           disableBarrierInteraction: true,
