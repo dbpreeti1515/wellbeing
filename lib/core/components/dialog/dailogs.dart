@@ -250,8 +250,11 @@ class Dialogs {
                             buttonColor: AppColor.gold,
                             onPressed: () {
                               context.pushNamed(
-                                RouteConstants.docusignScreen,
-                              );
+                                        RouteConstants.mortgageFormScreen,
+                                        extra: [currentAssessment, ""]);
+                              // context.pushNamed(
+                              //   RouteConstants.docusignScreen,
+                              // );
                               context.pop();
                             },
                             // onPressed: () {

@@ -11,6 +11,7 @@ import '../../../../core/components/appbar/inner_app_bar.dart';
 import '../../../../core/components/dialog/bottomsheets.dart';
 import '../../../../core/constant/app_colors.dart';
 import '../../../../core/constant/app_list.dart';
+import '../../../../core/routes/route_constant.dart';
 import '../../../../theme/theme_helper.dart';
 import '../../controllers/product_details_controller.dart';
 import '../widgets/benifit_widget.dart';
@@ -104,10 +105,13 @@ class ProductDetailsScreen extends StatelessWidget {
               height: height * 0.06,
               width: width * 0.9,
               onPressed: () {
-                BottomSheets.showContactBottomSheet(context);
+                context.pushNamed(
+                      RouteConstants.docusignScreen,
+                    );
+                // BottomSheets.showContactBottomSheet(context);
               },
               child: Text(
-                'Sign up for this product',
+                'I want this product',
                 style: theme.textTheme.bodyLarge?.copyWith(
                   fontSize: width * 0.041,
                   color: AppColor.primary,

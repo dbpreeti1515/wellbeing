@@ -4,6 +4,7 @@ import 'package:signature/signature.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/components/dialog/bottomsheets.dart';
 import '../../../core/routes/route_constant.dart';
 import '../../../core/common/common_widget.dart';
 import '../../../core/constant/app_colors.dart';
@@ -129,8 +130,11 @@ class _DocusignScreenState extends State<DocusignScreen> {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                     const SnackBar(content: Text("Signature saved successfully!")),
                                 );
+
                                 await Future.delayed(const Duration(seconds: 1));
-                                GoRouter.of(context).pushNamed(RouteConstants.mortgageAssessmentScreen);
+                                BottomSheets.showContactBottomSheet(context);
+
+                                // GoRouter.of(context).pushNamed(RouteConstants.mortgageAssessmentScreen);
                             }
                         } else {
                             ScaffoldMessenger.of(context).showSnackBar(
