@@ -17,7 +17,7 @@ import '../../../data/repositories/auth/user_repository.dart';
 class EditProfileController extends GetxController {
 
   static EditProfileController get instance=>EditProfileController();
-  final homeScreenController = HomeScreenController.instance;
+  final homeScreenController = Get.put(HomeScreenController());
 
   final TextEditingController firstNameController = TextEditingController();
   final TextEditingController lastNameController = TextEditingController();
