@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:financial_wellbeing/data/repositories/auth/user_repository.dart';
+import 'package:financial_wellbeing/features/navigation%20menu/controller/navigation_menu_controller.dart';
 import 'package:financial_wellbeing/features/sign_up/controllers/signup_controller.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -358,8 +359,13 @@ class AuthRepository extends GetxController {
               content: Text("Successfully Logged In"),
             );
             //   RegistrationController.showSnackBar(context, "Successfully Logged In", isError: false);
+            if(isFirstTime){
+              router.goNamed(RouteConstants.notificationPermissionScreen);
+            }else{
+              router.goNamed(RouteConstants.bottomNavigation);
+            }
 
-            router.goNamed(RouteConstants.bottomNavigation);
+
             return userCredential;
           } else {
             print("Your account has been blocked. For support, kindly reach out to the Mostly Event Team.");
@@ -500,7 +506,11 @@ class AuthRepository extends GetxController {
           if (privateRelayRegex.hasMatch(userDoc['email'])) {
             router.goNamed(RouteConstants.editProfileScreen, extra: false);
           } else {
-            router.goNamed(RouteConstants.bottomNavigation);
+            if(isFirstTime){
+              router.goNamed(RouteConstants.notificationPermissionScreen);
+            }else{
+              router.goNamed(RouteConstants.bottomNavigation);
+            }
           }
         } else {
           final newUser = UserModal(

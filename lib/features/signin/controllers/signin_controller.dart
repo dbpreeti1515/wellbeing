@@ -6,11 +6,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/constant/app_text.dart';
 import '../../../core/network/network_manager.dart';
 import '../../../core/routes/route_constant.dart';
 import '../../../data/models/user_modal.dart';
 import '../../../data/repositories/auth/auth_repository.dart';
 import '../../../data/repositories/auth/user_repository.dart';
+import '../../navigation menu/controller/navigation_menu_controller.dart';
 
 class SignInController extends GetxController {
   static SignInController get instance => Get.find();
@@ -30,14 +32,13 @@ class SignInController extends GetxController {
 
       isLoading.value = true;
       // Check Internet connectivity
-    //  final isConnected = await NetworkManager.instance.isConnected();
-    //   if (!isConnected) {
-    //     // CM.showSnackBar(
-    //     //   message: AppText.noInternetMessage,
-    //     // );
-    //     isLoading.value = false;
-    //     return;
-    //   }
+     final isConnected = await NetworkManager.instance.isConnected();
+      if (!isConnected) {
+        AppSnackBar.showToast(message: AppText.noInternetMessage);
+
+        isLoading.value = false;
+        return;
+      }
 
       // Form Validation
       if (!formKey.currentState!.validate()) {
@@ -62,7 +63,11 @@ class SignInController extends GetxController {
 
 
           print('user data for login ${user.email}, ${user.uid}');
-          goRouter.goNamed(RouteConstants.bottomNavigation);
+          if(isFirstTime){
+            goRouter.goNamed(RouteConstants.notificationPermissionScreen);
+          }else{
+            goRouter.goNamed(RouteConstants.bottomNavigation);
+          }
 
        //   AppSnackBar.show( message: 'Success',title:  'You are logged In successfully', context: context);
           emailController.text='';
