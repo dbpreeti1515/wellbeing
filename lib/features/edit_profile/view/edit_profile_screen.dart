@@ -141,14 +141,14 @@ class EditProfileScreen extends StatelessWidget {
                         label: 'First Name',
                         controller: controller.firstNameController,
                         hintText: 'Enter your first name',
-                        // validator: (value) => Validator.isNameValid(value: value),
+                         validator: (value) => Validator.isNameValid(value: value),
                       ),
                       SizedBox(height: height * 0.025),
                       CustomeTextFeild(
                         controller: controller.lastNameController,
                         label: 'Last Name',
                         hintText: 'Enter your last name',
-                        // validator: (value) => Validator.isNameValid(value: value),
+                         validator: (value) => Validator.isNameValid(value: value),
                       ),
                       SizedBox(height: height * 0.025),
                       CustomeTextFeild(

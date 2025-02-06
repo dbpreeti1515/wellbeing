@@ -422,7 +422,7 @@ class AuthRepository extends GetxController {
   Future<UserCredential?> signInWIthApple(
       GoRouter router, BuildContext context) async {
     try {
-      final privateRelayRegex = RegExp(r".*@privaterelay\.appleid\.com$");
+     // final privateRelayRegex = RegExp(r".*@privaterelay\.appleid\.com$");
       print(1);
       final appleCredential = await SignInWithApple.getAppleIDCredential(
         scopes: [
@@ -473,6 +473,9 @@ class AuthRepository extends GetxController {
         final userDoc = await _db.collection("Users").doc(user.uid).get();
         print(8);
         if (userDoc.exists) {
+
+          print("User exists in Firestore ${userDoc['email']} ${userDoc['status']}, ${userDoc['first_name']},"
+              " ${userDoc['last_name']} }");
           // User exists in Firestore
           // Check if the device token already exists
           //  List<dynamic> deviceTokens = userDoc['device_token'] ?? [];
@@ -503,15 +506,15 @@ class AuthRepository extends GetxController {
           //  }
           AppSnackBar.showToast(message: 'Successfully Logged In');
 
-          if (privateRelayRegex.hasMatch(userDoc['email'])) {
-            router.goNamed(RouteConstants.editProfileScreen, extra: false);
-          } else {
+          // if (privateRelayRegex.hasMatch(userDoc['email'])) {
+          //   router.goNamed(RouteConstants.editProfileScreen, extra: false);
+          // } else {
             if(isFirstTime){
               router.goNamed(RouteConstants.notificationPermissionScreen);
             }else{
               router.goNamed(RouteConstants.bottomNavigation);
             }
-          }
+          //}
         } else {
           final newUser = UserModal(
             status: true,
@@ -532,11 +535,11 @@ class AuthRepository extends GetxController {
 
           await _db.collection("Users").doc(newUser.id).set(newUser.toJson());
           print(5);
-          if (privateRelayRegex.hasMatch(userDoc['email'])) {
-            router.goNamed(RouteConstants.editProfileScreen, extra: false);
-          } else {
+          // if (privateRelayRegex.hasMatch(userDoc['email'])) {
+          //   router.goNamed(RouteConstants.editProfileScreen, extra: false);
+          // } else {
             router.goNamed(RouteConstants.notificationPermissionScreen);
-          }
+         //}
           AppSnackBar.showToast(message: 'Successfully Logged In');
 
           // User does not exist in Firestore, sign out and prompt registration

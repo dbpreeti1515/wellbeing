@@ -28,7 +28,7 @@ class EditProfileController extends GetxController {
   final TextEditingController streetAddressController = TextEditingController();
   final formKey = GlobalKey<FormState>();
   final userRepository = Get.put(UserRepository());
-  final settingController = SettingController.instance;
+  final settingController = Get.put(SettingController());
 
   var selectedDate = ''.obs;
   RxBool isLoading = false.obs;
