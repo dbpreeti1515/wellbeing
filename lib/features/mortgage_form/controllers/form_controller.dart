@@ -21,13 +21,13 @@ import 'mortgage_form_controller.dart';
 class MortgageController extends GetxController {
   String? formid;
   // bool wantsToEnterManually = false;
-  var wantsToEnterManually = false.obs;
+
 
   MortgageController({this.formid});
   // String FormID = "";
   // Function to update consent selection
   void updateConsent(bool value) {
-    wantsToEnterManually.value = value;
+    //wantsToEnterManually.value = value;
   }
   final controller = MortgageFormController.instance;
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;

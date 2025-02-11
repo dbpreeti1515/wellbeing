@@ -31,6 +31,8 @@ class MortgageFormController extends GetxController {
   // }
   var isEstimateEnabled = false.obs;
   var isConsentGiven = false.obs;
+  var isManualGiven = true.obs;
+  var wantsToEnterManually = false.obs;
 // Text controllers for fields
   final TextEditingController mortgageNameController = TextEditingController();
   final TextEditingController institutionController = TextEditingController();
@@ -184,13 +186,15 @@ class MortgageFormController extends GetxController {
 
         // Credit Card Assessment specific fields
         if (formData['FormType'] == 'Credit Card Assessment') {
+          homeValueController.text = formData['appoximateHomeValue']?.toString() ?? '';
           programNameController.text = formData['programName'] ?? '';  // 'programName' -> programNameController
           creditLimitController.text = formData['creditLimit']?.toString() ?? '';  // 'creditLimit' -> creditLimitController
           annualFeesController.text = formData['annualFees']?.toString() ?? '';  // 'annualFees' -> annualFeesController
           otherRewardController.text = formData['otherRecord'] ?? '';  // 'otherRecord' -> otherRewardController
           pointEarnedController.text = formData['pointEarnedSpent']?.toString() ?? '';  // 'pointEarnedSpent' -> pointSpentController
           travelPoints.value = formData['travelPoint'] ?? 'None';  // 'travelPoint' -> travelPoints
-          selectedRating.value = formData['prestige'] ?? 'None';  // 'travelPoint' -> travelPoints
+          selectedRating.value = formData['prestige'] ?? 'None';
+          // 'travelPoint' -> travelPoints
           // controller.pr
         }
         // isDataFetched.value = true; // Mark data as fetched
@@ -245,7 +249,7 @@ class MortgageFormController extends GetxController {
 //         return;
 //       }
 
-// Form Validation
+//Form Validation
       if (!formKey.currentState!.validate()) {
 // Remove Loader
         isLoading.value = false;
@@ -254,10 +258,11 @@ class MortgageFormController extends GetxController {
 
 // Privacy Policy Check
       // Check if Home Value is Entered
-      bool isHomeValueEntered = homeValueController.text.trim().isNotEmpty;
+      bool isHomeValueEntered = homeValueController.text.trim().isEmpty;
+
 
       // If home value is NOT entered, ensure consent or estimation is enabled
-      if (!isHomeValueEntered && !isEstimateEnabled.value && !isConsentGiven.value) {
+      if (wantsToEnterManually.value && isHomeValueEntered) {
         isLoading.value = false; // Remove Loader
         AppSnackBar.showSnackbar(type: SnackbarType.error,
           context: context,
@@ -288,6 +293,7 @@ class MortgageFormController extends GetxController {
 
         model.creditScore = double.tryParse(creditScoreController.text);
         model.reportedAnnualHouseHold = int.tryParse(annualIncomeController.text);
+        model.appoximateHomeValue = int.tryParse(homeValueController.text);
       } else {
         switch (formType) {
           case 'Mortgage Assessment':
@@ -312,6 +318,7 @@ class MortgageFormController extends GetxController {
             model.creditScore = double.tryParse(creditScoreController.text);
             model.reportedAnnualHouseHold = int.tryParse(annualIncomeController.text);
             model.appoximateHomeValue = int.tryParse(homeValueController.text);
+
             break;
 
           case 'Credit Card Assessment':
@@ -339,6 +346,7 @@ class MortgageFormController extends GetxController {
             model.travelPoint = travelPoints.value;
             model.prestige = selectedRating.value;
             model.otherRecord = otherRewardController.text;
+            model.appoximateHomeValue = int.tryParse(homeValueController.text);
 
             break;
 
@@ -465,6 +473,7 @@ class MortgageFormController extends GetxController {
     isEstimateEnabled.value = false;
     isConsentGiven.value = false;
     isPopupVisible.value = false;
+    homeValueController.clear();
 
     print("All form fields and state variables have been cleared.");
   }

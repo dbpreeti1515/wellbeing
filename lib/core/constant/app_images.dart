@@ -3,6 +3,7 @@ class AppImage {
 
   static String logo = '$basePath/logo.png';
   static String logoIcon = '$basePath/logoIcon.png';
+  static String logoIconWithoutBG = '$basePath/logoIconWithoutBG.png';
   static String wellbeingLogo = '$basePath/wellbeing_logo.png';
   static String notificationlogo = '$basePath/Notificationicon.png';
   static String burgermenuLogo = '$basePath/burger menu left align.png';

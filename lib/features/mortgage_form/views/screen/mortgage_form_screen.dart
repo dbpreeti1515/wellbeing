@@ -34,7 +34,7 @@ import '../widgets/orText.dart';
 import '../widgets/uploadDocument.dart';
 
 class MortgageFormScreen extends StatefulWidget {
-  MortgageFormScreen({super.key, required this.CurrentForm,this.formid});
+  MortgageFormScreen({super.key, required this.CurrentForm, this.formid});
   // final Map<String, String?>? formDetails;
   final String CurrentForm;
   final String? formid;
@@ -43,28 +43,29 @@ class MortgageFormScreen extends StatefulWidget {
   State<MortgageFormScreen> createState() => _MortgageFormScreenState();
 }
 
-
 class _MortgageFormScreenState extends State<MortgageFormScreen> {
-  final controller = Get.put(MortgageFormController( ));
+  final controller = Get.put(MortgageFormController());
 
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
-@override
-@override
-void initState() {
-  super.initState(); // Always call super.initState() first
+  @override
+  @override
+  void initState() {
+    super.initState(); // Always call super.initState() first
 
-  // Check if formid is not null and not empty
-  if (widget.formid != null && widget.formid!="") {
-    print("Form ID provided: ${widget.formid}");
-    controller.getFormDataById(widget.formid!);
-  } else {
-    print("No Form ID provided.");
+    // Check if formid is not null and not empty
+    if (widget.formid != null && widget.formid != "") {
+      print("Form ID provided: ${widget.formid}");
+      controller.getFormDataById(widget.formid!);
+    } else {
+      print("No Form ID provided.");
+    }
   }
-}
+
   @override
   Widget build(BuildContext context) {
-    final mortgageController = Get.put(MortgageController(formid: widget.formid));
+    final mortgageController =
+        Get.put(MortgageController(formid: widget.formid));
 
     final height = MediaQuery.of(context).size.height;
     final width = MediaQuery.of(context).size.width;
@@ -97,11 +98,10 @@ void initState() {
           appBar: PreferredSize(
             preferredSize: Size.fromHeight(height * 0.08),
             child: InnerAppBar(
-              onTap: (){
+              onTap: () {
                 final timestamp = DateTime.now();
 
                 controller.clearFormFields();
-
 
                 // context.goNamed('/home_screen?index=0');
                 GoRouter.of(context).pop(timestamp);
@@ -112,7 +112,6 @@ void initState() {
             padding: EdgeInsets.symmetric(horizontal: width * 0.06),
             child: Stack(
               children: [
-
                 GestureDetector(
                   child: Column(
                     children: [
@@ -121,14 +120,16 @@ void initState() {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           // if(CurrentForm ="Cre")
-                HeadingText(text: headingText),
+                          HeadingText(text: headingText),
                           Padding(
                             padding: EdgeInsets.only(top: height * 0.015),
                             child: CW.commonElevatedButton(
                                 height: height * 0.040,
                                 width: width * 0.20,
                                 onPressed: () {
-                                  CM.launchURL(context);
+                                  context.pushNamed(
+                                      RouteConstants.plaidConnectScreen);
+                                 // CM.launchURL(context);
                                 },
                                 child: Text(
                                   "Plaid",
@@ -147,8 +148,9 @@ void initState() {
                       SizedBox(height: height * 0.015),
                       UploadDocument(
                         docText: 'Upload Documents',
-                        onTap: () =>
-                            controller.pickDocument('Upload Documents', ),
+                        onTap: () => controller.pickDocument(
+                          'Upload Documents',
+                        ),
                         onClear: () => controller.clearFile('Upload Documents'),
                         filePath: controller.uploadDoc,
                       ),
@@ -173,8 +175,7 @@ void initState() {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             ...mortgageController.getFieldsForForm(
-                                widget.CurrentForm, context,widget.formid),
-
+                                widget.CurrentForm, context, widget.formid),
                             SizedBox(height: height * 0.01),
                           ],
                         ),
@@ -187,53 +188,67 @@ void initState() {
                       ),
                       SizedBox(height: height * 0.01),
 
-                      /// **Radio Buttons for Consent**
-                      /// **Radio Buttons for Consent**
                       Obx(() => Column(
-                        children: [
-                          RadioListTile<bool>(
-                            activeColor: Colors.white,
-                            title: Text("Manually enter home value"),
-                            value: true,
-                            groupValue: mortgageController.wantsToEnterManually.value, // Use .value
-                            onChanged: (value) {
-                              mortgageController.wantsToEnterManually.value = value!;
-                            },
-                          ),
-                          RadioListTile<bool>(activeColor: Colors.white,
+                            children: [
+                              CW.commonRadioButton(
+                                value: controller.isManualGiven.value,
+                                title: "Manually enter home value",
+                                isSelected: controller
+                                    .wantsToEnterManually.value,
+                                onChanged: (value) {
+                                  controller
+                                      .wantsToEnterManually.value = value!;
 
-                            title: Text("Give Consent for Automated Calculation"),
-                            value: false,
-                            groupValue: mortgageController.wantsToEnterManually.value, // Use .value
-                            onChanged: (value) {
-                              mortgageController.wantsToEnterManually.value = value!;
 
-                            },
-                          ),
-                        ],
-                      )),
+                                  print("Manually home  ${controller.isManualGiven.value},"
+                                      " ${controller.wantsToEnterManually.value}");
 
+                                },
+                              ),
+                              CW.commonRadioButton(
+                                value: controller.isConsentGiven.value,
+                                title: "Give Consent for Automated Calculation",
+                                isSelected: controller
+                                    .wantsToEnterManually.value,
+                                onChanged: (value) {
+                                  controller
+                                      .wantsToEnterManually.value = value!;
+
+                                  print("Consent home  ${controller.isConsentGiven.value},"
+                                      " ${controller.wantsToEnterManually.value}");
+                                },
+                              ),
+
+                            ],
+                          )),
 
                       SizedBox(height: height * 0.02),
 
                       /// **Step 2: Show Input Field if Selected**
-                      Obx(() => mortgageController.wantsToEnterManually.value
+                      Obx(() => controller.wantsToEnterManually.value
                           ? CustomeTextFeild(
-                        controller: controller.homeValueController,
-                        label: "Approximate Value Of Your Home",
-                        hintText: "Enter Approximate Home Value",
-                        keyboardType: TextInputType.numberWithOptions(decimal: true),
-                        inputFormatters: [
-                          FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}$')),
-                        ],
-                        validator: (value) => Validator.isValid(value: value, title: 'enter home value'),
-                      )
-                          : FormCondition()),
+                              controller: controller.homeValueController,
+                              label: "Approximate Value Of Your Home",
+                              hintText: "Enter Approximate Home Value",
+                              keyboardType: TextInputType.numberWithOptions(
+                                  decimal: true),
+                              inputFormatters: [
+                                FilteringTextInputFormatter.allow(
+                                    RegExp(r'^\d+\.?\d{0,2}$')),
+                              ],
+                              validator: (value) => Validator.isValid(
+                                  value: value, title: 'enter home value'),
+                            )
+                         // : FormCondition()
+                        :SizedBox()
+                      ),
 
                       SizedBox(height: height * 0.02),
 
-                      NextButton(  CurrentForm: widget.CurrentForm,formid: widget.formid??"",),
-
+                      NextButton(
+                        CurrentForm: widget.CurrentForm,
+                        formid: widget.formid ?? "",
+                      ),
                     ],
                   ),
                 ),
@@ -241,16 +256,14 @@ void initState() {
                 Obx(() {
                   return controller.isLoading.value
                       ? Positioned(
-                    top: height * 0.4,
-                    left: width * 0.4,
-                    child:
-                      LoadingAnimationWidget.twistingDots(
-                        leftDotColor: const Color(0xFF1A1A3F),
-                        rightDotColor: const Color(0xFFEA3799),
-                        size: 30,
-
-                    ), // Dotted loader
-                  )
+                          top: height * 0.4,
+                          left: width * 0.4,
+                          child: LoadingAnimationWidget.twistingDots(
+                            leftDotColor: const Color(0xFF1A1A3F),
+                            rightDotColor: const Color(0xFFEA3799),
+                            size: 30,
+                          ), // Dotted loader
+                        )
                       : const SizedBox.shrink();
                 }),
 
@@ -292,11 +305,3 @@ void initState() {
         ));
   }
 }
-
-
-
-
-
-
-
-

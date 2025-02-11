@@ -85,9 +85,9 @@ class ThemeHelper {
       radioTheme: RadioThemeData(
         fillColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return colorScheme.primary;
+            return AppColor.gold;
           }
-          return AppColor.black.withOpacity(0.4);
+          return AppColor.white.withOpacity(0.4);
         }),
         visualDensity: const VisualDensity(
           vertical: -4,

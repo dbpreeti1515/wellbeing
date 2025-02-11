@@ -366,5 +366,19 @@ class CW {
     
   }
 
+  static Widget commonRadioButton({
+    required String title,
+    required bool isSelected,
+    required bool value,
+    required ValueChanged<bool?>? onChanged,
+
+  }) => RadioListTile<bool>(
+    activeColor: AppColor.gold,
+    title: Text(title),
+    value: value,
+    groupValue: isSelected, // Use .value
+    onChanged: onChanged,
+  );
+
 
 }

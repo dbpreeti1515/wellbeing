@@ -67,14 +67,15 @@ class NotificationPermissionScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Image(image: AssetImage(AppImage.logoIcon,),
+                  Image(image: AssetImage(AppImage.logoIconWithoutBG,),
                   height: height* 0.065,),
                   Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
 
-                      Text('Wellbeing financial',style: theme.textTheme.bodySmall?.copyWith(fontSize: width* 0.036,fontWeight: FontWeight.w500),),
+                      Text('Wellbeing financial',
+                        style: theme.textTheme.bodySmall?.copyWith(fontSize: width* 0.036,fontWeight: FontWeight.w500),),
                       Text('You’ve received 3 new notifications',style: theme.textTheme.bodySmall?.copyWith(fontSize: width* 0.031)),
 
                     ],
