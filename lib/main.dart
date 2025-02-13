@@ -127,7 +127,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    AppRes.init(context);
+
 
     bool isBottomNavShowcaseStarted = false; // ✅ Add this flag at the top level
 
@@ -166,6 +166,11 @@ class MyApp extends StatelessWidget {
     return ShowCaseWidget(
       onComplete: onShowcaseComplete,
       builder: (context) => MaterialApp.router(
+        builder: (context, child) {
+        // Ensure AppRes is initialized with context
+        AppRes.init(context);
+    return child!;
+  },
         scaffoldMessengerKey: scaffoldMessengerKey,
         debugShowCheckedModeBanner: false,
         routeInformationParser: AppRouter.router.routeInformationParser,

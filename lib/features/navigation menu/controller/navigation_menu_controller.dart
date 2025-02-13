@@ -17,7 +17,11 @@ class NavigationMenuController extends GetxController {
 
   final int? preferredIndex;
   NavigationMenuController({this.preferredIndex});
+  var activeShowcaseKey = Rx<GlobalKey?>(null);
 
+  void setActiveShowcaseKey(GlobalKey? key) {
+    activeShowcaseKey.value = key;
+  }
   // Variables
   Rx<int> selectedIndex = 0.obs;
   late PageController pageController;
@@ -36,6 +40,10 @@ class NavigationMenuController extends GetxController {
     super.onInit();
     selectedIndex.value = preferredIndex ?? 0;
     pageController = PageController(initialPage: selectedIndex.value);
+    if (isFirstTime) {
+      activeShowcaseKey.value = bottomNavKey2;
+    }
+
   }
 
   @override

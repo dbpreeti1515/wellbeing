@@ -33,18 +33,27 @@ class _BottomNavBarItemState extends State<BottomNavBarItem> {
     final width = MediaQuery.sizeOf(context).width;
     final height = MediaQuery.sizeOf(context).height;
     return Obx(() {
-      print("showcase key ${widget.showcaseKey}, index ${widget.index} ${controller.selectedIndex.value}");
-      final isSelected = controller.selectedIndex.value == widget.index;
+      print(
+          "showcase key ${widget.showcaseKey}, index ${widget.index} ${controller.selectedIndex.value}");
+      final isSelected = controller.selectedIndex.value == widget.index
+          ||
+          controller.activeShowcaseKey.value == widget.showcaseKey && widget.showcaseKey != null;
+
+
       final itemContent = InkWell(
-        onTap: () => controller.onItemTapped(widget.index),
+        onTap: () {
+          controller.onItemTapped(widget.index);
+          controller.setActiveShowcaseKey(widget.showcaseKey);
+        },
         child: Column(
           children: [
             SvgPicture.asset(
-              isFirstTime && widget.showcaseKey != null
+              // isFirstTime && widget.showcaseKey != null && widget.showcaseKey == bottomNavKey3|| widget.showcaseKey == bottomNavKey2
+              //     ? AppList.bottomBarItems[widget.index].unselectedIcon
+              //     :
+              isSelected
                   ? AppList.bottomBarItems[widget.index].unselectedIcon
-                  : isSelected
-                      ? AppList.bottomBarItems[widget.index].unselectedIcon
-                      : AppList.bottomBarItems[widget.index].selectedIcon,
+                  : AppList.bottomBarItems[widget.index].selectedIcon,
               height: height * 0.03,
               placeholderBuilder: (context) => SizedBox(
                 height: height * 0.02,
@@ -78,17 +87,15 @@ class _BottomNavBarItemState extends State<BottomNavBarItem> {
       // isFirstTime && widget.
       return isFirstTime && widget.showcaseKey != null
           ? Showcase(
-
-        key: widget.showcaseKey!,
+              key: widget.showcaseKey!,
               description: AppList.bottomBarItems[widget.index].description,
               overlayColor: AppColor.black,
               overlayOpacity: 0.35,
               targetPadding: EdgeInsets.zero,
               tooltipBackgroundColor: AppColor.borderColor,
               textColor: Colors.white,
-        disableBarrierInteraction: true,
-
-        tooltipActionConfig: TooltipActionConfig(
+              disableBarrierInteraction: true,
+              tooltipActionConfig: TooltipActionConfig(
                 alignment: MainAxisAlignment.end,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 gapBetweenContentAndAction: 10,
@@ -101,32 +108,40 @@ class _BottomNavBarItemState extends State<BottomNavBarItem> {
                     vertical: height * 0.005,
                     horizontal: width * 0.05,
                   ),
-                  onTap: widget.showcaseKey == bottomNavKey3
-                      ? () {
-                          // Print the current key for debugging
-                          print(["showcase key", widget.showcaseKey]);
+                  onTap: () {
+                    ShowCaseWidget.of(context)?.hideFloatingActionWidgetForKeys([]);
 
-                          // Hide floating action widgets if necessary
-                          ShowCaseWidget.of(context)
-                              ?.hideFloatingActionWidgetForKeys([]);
+                    if (widget.showcaseKey == bottomNavKey1) {
+                      // Move from bottomNavKey1 to bottomNavKey2
+                      controller.setActiveShowcaseKey(bottomNavKey2);
 
-                          // Update persistent storage and local state
-                          deviceStorage.write("isFirstTime", false);
+                      Future.delayed(Duration(milliseconds: 300), () {
+                        ShowCaseWidget.of(context)?.next();
+                      });
+                    } else if (widget.showcaseKey == bottomNavKey2) {
+                      // Move from bottomNavKey2 to bottomNavKey3
+                      controller.setActiveShowcaseKey(bottomNavKey3);
 
-                          setState(() {
-                            isFirstTime = false;
-                          });
+                      Future.delayed(Duration(milliseconds: 300), () {
+                        ShowCaseWidget.of(context)?.next();
+                      });
+                    } else if (widget.showcaseKey == bottomNavKey3) {
+                      // Last step: Disable showcase & update storage
+                      deviceStorage.write("isFirstTime", false);
 
-                          print([
-                            "isFirstTimeHomeScreen",
-                            deviceStorage.read("isFirstTime"),
-                            isFirstTime,
-                          ]);
+                      setState(() {
+                        isFirstTime = false;
+                        controller.setActiveShowcaseKey(null);
+                      });
 
-                          // Proceed to the next showcase
-                          ShowCaseWidget.of(context)?.next();
-                        }
-                      : null, // Disable action for other keys
+                      ShowCaseWidget.of(context)?.next();
+                    }
+                  },
+
+
+
+
+                  // Disable action for other keys
                   type: TooltipDefaultActionType.next,
 
                   backgroundColor: AppColor.gold,
