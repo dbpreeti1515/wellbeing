@@ -47,7 +47,7 @@ void main() async {
 
   //
 
-  // Request permission to receive notifications
+  //Request permission to receive notifications
   // NotificationSettings settings = await messaging.requestPermission(
   //   alert: true,
   //   announcement: false,

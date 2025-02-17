@@ -4,11 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/common/common_widget.dart';
-import '../../../core/components/appbar/inner_app_bar.dart';
-import '../../../core/constant/app_colors.dart';
-import '../../../theme/theme_helper.dart';
-import '../controller/otp_controller.dart';
+import '../../../../core/common/common_widget.dart';
+import '../../../../core/components/appbar/inner_app_bar.dart';
+import '../../../../core/constant/app_colors.dart';
+import '../../../../theme/theme_helper.dart';
+import '../../controller/otp_controller.dart';
 
 class OtpScreen extends GetView {
 
@@ -167,8 +167,8 @@ class OtpScreen extends GetView {
                     controller.verifyOtp(goRouter,phoneNumber,verificationId);
                   },
                   child: Obx(() => controller.isLoading.value
-                      ? const CircularProgressIndicator(
-                          color: Colors.white,
+                      ? CircularProgressIndicator(
+                          color: AppColor.gold,
                         )
                       : Text(
                           'Verify OTP',

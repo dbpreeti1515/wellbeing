@@ -37,7 +37,8 @@ import '../../features/navigation menu/view/widget/navigation_menu_widget.dart';
 import '../../features/notification_setting/views/notification_setting_screen.dart';
 import '../../features/onboarding/views/create_account.dart';
 import '../../features/onboarding/views/onboarding_screen.dart';
-import '../../features/otp/view/otp_screen.dart';
+import '../../features/otp/view/screens/otp_screen.dart';
+import '../../features/otp/view/screens/phone_number_screen.dart';
 import '../../features/sign_up/views/screen/linkedInScreen.dart';
 import '../../features/splashScreen/view/splash_screen.dart';
 import '../../features/tracking/views/screens/authenticate_screen.dart';
@@ -271,6 +272,11 @@ class AppRouter {
     //   name: RouteConstants.linkedInScreen,
     //   builder: (context, state) => LinkedInAuthScreen(),
     // ),
+    GoRoute(
+      path: AppRoutes.phoneNumberScreen,
+      name: RouteConstants.phoneNumberScreen,
+      builder: (context, state) => PhoneNumberScreen(),
+    ),
   ],
   errorBuilder:(context, state) => const Scaffold(
   body: Center(child: Text('Page Not Found')),

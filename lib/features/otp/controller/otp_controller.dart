@@ -11,9 +11,12 @@ import '../../../data/repositories/auth/user_repository.dart';
 class OtpController extends GetxController {
 
    final FirebaseAuth _auth = FirebaseAuth.instance;
-
+   final TextEditingController phoneNumberController = TextEditingController();
   var isLoading = false.obs;
    final userRepository = Get.put(UserRepository());
+   FocusNode focusNode = FocusNode();
+   final formKey = GlobalKey<FormState>();
+
 
   final int otpLength = 6; // Variable for OTP length
   var otpCode =
@@ -44,6 +47,8 @@ class OtpController extends GetxController {
   final List<TextEditingController> controllers =
       List.generate(6, (index) => TextEditingController());
 
+
+
   void handleChange(String value, int index, BuildContext context) {
     if (value.length == 1 && index < otpLength - 1) {
       FocusScope.of(context).nextFocus();
@@ -73,7 +78,7 @@ class OtpController extends GetxController {
        //  );
 
         Map<String, dynamic> profileDetails = {
-          'user.mobile': phoneNumber,
+          'phone_number': phoneNumber,
         };
         await userRepository.updateSingleField(profileDetails);
         // Get.toNamed(AppRoutes.emailVerification, arguments: {

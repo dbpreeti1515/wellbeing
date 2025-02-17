@@ -89,7 +89,7 @@ class SignUpController extends GetxController {
         firstName: firstNameController.text.trim(),
         lastName: lasttNameController.text.trim(),
         email: emailController.text.trim(),
-        phoneNumber: phoneNumberController.text.trim(),
+        phoneNumber: '',
         dob: dobController.text.toString(),
         userImage: '',
         equityForm: Map(),
@@ -205,10 +205,11 @@ class SignUpController extends GetxController {
   Future<void> sendOtp(String phoneNumber, GoRouter goRouter) async {
     isLoading(true);
     try {
-      print('Phone number: $phoneNumber');
+
 
       await _auth.verifyPhoneNumber(
-        phoneNumber: '+91$phoneNumber',
+        phoneNumber: '$phoneNumber',
+       // phoneNumber: '+1$phoneNumber',
         verificationCompleted: (PhoneAuthCredential credential) async {
           await _auth.signInWithCredential(credential);
         },
@@ -217,6 +218,7 @@ class SignUpController extends GetxController {
           throw e;
         },
         codeSent: (String verificationId, int? resendToken) {
+          print('Code sent: $verificationId');
           goRouter.goNamed(
             RouteConstants.otp,
             extra: {

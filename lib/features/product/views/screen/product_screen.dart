@@ -76,7 +76,7 @@ class ProductsScreen extends StatelessWidget {
                           if(controller.currentAssessment!=null &&controller.currentAssessment!=""){
                             context.pushNamed(
                                 RouteConstants.mortgageFormScreen,
-                                extra: [controller.currentAssessment, ""]);
+                                extra: [controller.currentAssessment.value, ""]);
                           }else{
                             AppSnackBar.showSnackbar(context: context, title: "Please select an assessment",);
 

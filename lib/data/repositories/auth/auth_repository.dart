@@ -153,28 +153,7 @@ class AuthRepository extends GetxController {
       throw 'An unknown error occurred: $e';
     }
   }
-  // Future<void> registerWithEmailAndPassword(String email, String password) async {
-  //   try {
-  //     // Your Firebase or authentication code here
-  //     await FirebaseAuth.instance.createUserWithEmailAndPassword(email: email, password: password);
-  //   } on FirebaseAuthException catch (e,stacktrace) {
-  //     // Handle specific Firebase exceptions
-  //     if (e.code == 'email-already-in-use') {
-  //       throw Exception('The email address is already in use.');
-  //     } else if (e.code == 'weak-password') {
-  //       throw Exception('The password provided is too weak.');
-  //     } else if (e.code == 'invalid-email') {
-  //       throw Exception('The email address is invalid.');
-  //     } else {
-  //       throw Exception('An unexpected authentication error occurred.. $e and $stacktrace');
-  //     }
-  //   } catch (e,stacktrace) {
-  //     // Handle any other types of exceptions
-  //     throw Exception('An unexpected authentication error occurred . $e and $stacktrace');
-  //   }
-  // }
 
-  // [ReAuthentication] - ReAuthenticate User
   Future<void> reAuthenticate(String email, String password) async {
     try {
       // Create a credential
@@ -238,67 +217,7 @@ class AuthRepository extends GetxController {
 
   //? ----------------------- Socail sign-in ------------------------------------------------*/
 
-  Future<User?> signInWithGoogleMedia() async {
-    try {
-      final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
-      if (googleUser == null) {
-        //CM.showSnackBar(message: "Please register first to proceed");
-        return null; // The user canceled the sign-in
-      }
-      final GoogleSignInAuthentication googleAuth =
-          await googleUser.authentication;
 
-      final AuthCredential credential = GoogleAuthProvider.credential(
-        accessToken: googleAuth.accessToken,
-        idToken: googleAuth.idToken,
-      );
-
-      final UserCredential userCredential =
-          await _auth.signInWithCredential(credential);
-      final User? user = userCredential.user;
-      print(user);
-      print(userCredential);
-      print(googleAuth);
-      print(credential);
-
-      // Check if the user's email is registered
-
-      if (user != null) {
-        print(6);
-        // Check if the user exists in Firestore
-        final userDoc = await _db
-            .collection("Users")
-            .doc(AuthRepository.instance.authUser?.uid)
-            .get();
-        if (userDoc.exists) {
-          // User exists, proceed to the app
-          // CM.showSnackBar(message: 'Successfully Login');
-          // Get.offAllNamed(AppRoutes.navigationMenu);
-          // Navigate to the main part of your app
-        } else {
-          print(7);
-          // User does not exist, sign out
-          await _auth.signOut();
-          // CM.showSnackBar(
-          //  message:
-          // 'To proceed, please complete the registration process first');
-        }
-      }
-      // final List<String> registeredEmails = [
-      //   'example1@gmail.com',
-      //   'example2@gmail.com'
-      // ]; // Add your registered emails here
-      // if (user != null && registeredEmails.contains(user.email)) {
-      //   return user;
-      // } else {
-      //   // await signOut();
-      //   return null;
-      // }
-    } catch (e) {
-      print(e.toString());
-      return null;
-    }
-  }
 
   Future<UserCredential?> signInWIthGoogle(GoRouter router) async {
     try {
@@ -361,7 +280,9 @@ class AuthRepository extends GetxController {
             //   RegistrationController.showSnackBar(context, "Successfully Logged In", isError: false);
             if(isFirstTime){
               router.goNamed(RouteConstants.notificationPermissionScreen);
+
             }else{
+
               router.goNamed(RouteConstants.bottomNavigation);
             }
 
@@ -380,7 +301,7 @@ class AuthRepository extends GetxController {
             id: userCredential.user!.uid.toString(),
             firstName: user.displayName ?? '',
             email: user.email ?? '',
-            phoneNumber: user.phoneNumber ?? '',
+            phoneNumber:  '',
             userImage: user.photoURL ?? '',
             address: '',
             equityForm: Map(),
@@ -391,7 +312,7 @@ class AuthRepository extends GetxController {
 
           await _db.collection("Users").doc(newUser.id).set(newUser.toJson());
 
-          router.goNamed(RouteConstants.notificationPermissionScreen);
+          router.goNamed(RouteConstants.phoneNumberScreen);
           // User does not exist in Firestore, sign out and prompt registration
 
           // CM.showSnackBar(
@@ -522,7 +443,7 @@ class AuthRepository extends GetxController {
             firstName: user.displayName ?? '',
             lastName: '',
             email: user.email ?? '',
-            phoneNumber: user.phoneNumber ?? '',
+            phoneNumber: '',
             dob: '',
             address: '',
             userImage: user.photoURL ?? '',
@@ -538,7 +459,8 @@ class AuthRepository extends GetxController {
           // if (privateRelayRegex.hasMatch(userDoc['email'])) {
           //   router.goNamed(RouteConstants.editProfileScreen, extra: false);
           // } else {
-            router.goNamed(RouteConstants.notificationPermissionScreen);
+            //router.goNamed(RouteConstants.notificationPermissionScreen);
+          router.goNamed(RouteConstants.phoneNumberScreen);
          //}
           AppSnackBar.showToast(message: 'Successfully Logged In');
 

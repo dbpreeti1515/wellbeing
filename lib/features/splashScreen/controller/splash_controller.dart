@@ -33,62 +33,63 @@ class SplashController extends GetxController {
   Future<void> manageSession(GoRouter router) async {
 // optional delay
 
-
     final user = FirebaseAuth.instance.currentUser;
     print(
         'this is ${user?.email} and ${userController.user} and ${deviceStorage.read("isFirstTime")}');
-
 
     if (user != null) {
       print(
           'this is user ${user.email} and ${userController.user.toString()} and ${deviceStorage.read("isFirstTime")}');
 
-    // if (user != null) {
-    //   FirebaseAuth.instance.authStateChanges().listen((User? user) {
-    //     if (user != null && !user.emailVerified) {
-    //       AuthRepository.instance.sendEmailVerification();
-    //     }
-    //   });
-    //
-    //   if (user.emailVerified) {
-    //     await userController.fetchUserData();
-    //     bool? status = userController.user.value.status;
-    //
-    //     if (status == true) {
-    //       if (deviceStorage.read("isFirstTime") == false) {
-    //         await AppLocalStorage.init(user.uid);
-    //       }
-    //       router.goNamed(RouteConstants.bottomNavigation);
-    //     }
-    //   } else {
-    //     AuthRepository.instance.sendEmailVerification();
-    //     await FirebaseAuth.instance.signOut();
-    //  router.pushReplacementNamed(RouteConstants.login);
-    //   }
-    // } else {
-    //   bool isFirstTime = deviceStorage.read("isFirstTime") ?? true;
-    //
-    //   if (isFirstTime) {
-    //router.pushReplacementNamed(RouteConstants.onboardingScreen);
-    //   } else {
-    //     router.pushReplacementNamed(RouteConstants.login);
-    //   }
-
+      // if (user != null) {
+      //   FirebaseAuth.instance.authStateChanges().listen((User? user) {
+      //     if (user != null && !user.emailVerified) {
+      //       AuthRepository.instance.sendEmailVerification();
+      //     }
+      //   });
+      //
+      //   if (user.emailVerified) {
+      //     await userController.fetchUserData();
+      //     bool? status = userController.user.value.status;
+      //
+      //     if (status == true) {
+      //       if (deviceStorage.read("isFirstTime") == false) {
+      //         await AppLocalStorage.init(user.uid);
+      //       }
+      //       router.goNamed(RouteConstants.bottomNavigation);
+      //     }
+      //   } else {
+      //     AuthRepository.instance.sendEmailVerification();
+      //     await FirebaseAuth.instance.signOut();
+      //  router.pushReplacementNamed(RouteConstants.login);
+      //   }
+      // } else {
+      //   bool isFirstTime = deviceStorage.read("isFirstTime") ?? true;
+      //
+      //   if (isFirstTime) {
+      //router.pushReplacementNamed(RouteConstants.onboardingScreen);
+      //   } else {
+      //     router.pushReplacementNamed(RouteConstants.login);
+      //   }
 
       await userController.fetchUserData();
       bool? status = userController.user.value.status;
+      var phoneNumber = userController.user.value.phoneNumber;
 
-      router.goNamed(RouteConstants.bottomNavigation);
+
+      if (phoneNumber == null || phoneNumber == "") {
+        router.goNamed(RouteConstants.phoneNumberScreen);
+      } else {
+        router.goNamed(RouteConstants.bottomNavigation);
+      }
     } else {
-
-       bool isFirstTime = deviceStorage.read("isFirstTime") ?? true;
+      bool isFirstTime = deviceStorage.read("isFirstTime") ?? true;
 
       if (isFirstTime) {
         router.pushReplacementNamed(RouteConstants.onboardingScreen);
       } else {
         router.pushReplacementNamed(RouteConstants.signinScreen);
       }
-
 
       deviceStorage.writeIfNull("isFirstTime", true);
       // print(["jbjsfjsjkfjksd"]);

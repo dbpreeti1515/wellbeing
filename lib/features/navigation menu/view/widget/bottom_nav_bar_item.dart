@@ -35,9 +35,13 @@ class _BottomNavBarItemState extends State<BottomNavBarItem> {
     return Obx(() {
       print(
           "showcase key ${widget.showcaseKey}, index ${widget.index} ${controller.selectedIndex.value}");
-      final isSelected = controller.selectedIndex.value == widget.index
+      final isSelected = isFirstTime?
+
+          controller.selectedIndex.value == widget.index
           ||
-          controller.activeShowcaseKey.value == widget.showcaseKey && widget.showcaseKey != null;
+           controller.activeShowcaseKey.value == widget.showcaseKey && widget.showcaseKey != null:
+      controller.selectedIndex.value == widget.index
+      ;
 
 
       final itemContent = InkWell(
