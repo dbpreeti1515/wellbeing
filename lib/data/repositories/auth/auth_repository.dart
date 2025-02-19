@@ -141,15 +141,21 @@ class AuthRepository extends GetxController {
         password: password,
       );
     } on FirebaseAuthException catch (e, stacktrace) {
+      AppSnackBar.showToast( message: e.toString(), );
       print("Stacktrace auth: $stacktrace");
       throw AppFirebaseAuthException(e.code).message;
     } on FirebaseException catch (e) {
+      AppSnackBar.showToast( message: e.toString(), );
+
       throw AppFirebaseException(e.code).message;
     } on FormatException catch (_) {
+      AppSnackBar.showToast( message: _.toString(), );
       throw const FormatExceptionHandler();
     } on PlatformException catch (e) {
+      AppSnackBar.showToast( message: e.toString(), );
       throw PlatformExceptionHandler(e.code).message;
     } catch (e) {
+      AppSnackBar.showToast( message: e.toString(), );
       throw 'An unknown error occurred: $e';
     }
   }
@@ -222,6 +228,9 @@ class AuthRepository extends GetxController {
   Future<UserCredential?> signInWIthGoogle(GoRouter router) async {
     try {
       // Trigger the Google sign-in process
+      await _googleSignIn.signOut();
+      await FirebaseAuth.instance.signOut();
+      //AppLocalStorage.instance().clearAll();
 
       final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
 
@@ -505,7 +514,10 @@ class AuthRepository extends GetxController {
       await GoogleSignIn().signOut();
       print(5);
       // Clear local storage (if needed)
-      // await AppLocalStorage.instance().clearAll();
+       await AppLocalStorage.instance().clearAll();
+       await AppLocalStorage.reset();
+
+
 
       // Sign out from Firebase Auth
       print("Attempting to sign out...");

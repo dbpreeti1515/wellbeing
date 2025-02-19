@@ -5,11 +5,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:intl/intl.dart';
+import 'package:intl_phone_field/intl_phone_field.dart';
 
 import '../../../../core/constant/app_colors.dart';
 import '../../../../core/constant/app_svg.dart';
 import '../../../../core/validator/validator.dart';
+import '../../../../theme/theme_helper.dart';
 import '../../controllers/signup_controller.dart';
+import 'country_code_phone_textfield.dart';
 
 class SignUpForm extends StatelessWidget {
   const SignUpForm({
@@ -28,6 +31,8 @@ class SignUpForm extends StatelessWidget {
     return Form(
       key: controller.form_Key,
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           CustomeTextFeild(
             label: 'First Name',
@@ -47,19 +52,23 @@ class SignUpForm extends StatelessWidget {
             focusNode: focusNodes[1],
           ),
           SizedBox(height: height * 0.025),
-          CustomeTextFeild(
-            controller: controller.phoneNumberController,
-            label: 'Mobile Number',
-            hintText: 'Enter your Mobile Number',
-            keyboardType: TextInputType.phone,
-            validator: (value) => Validator.isNumberValid(value: value),
-            inputFormatters: [
-              FilteringTextInputFormatter.digitsOnly,
-              LengthLimitingTextInputFormatter(10),
-            ],
-            onFieldSubmitted: (_) => focusNodes[3].requestFocus(),
-            focusNode: focusNodes[2],
-          ),
+
+          CountryCodePhoneTextField(
+              textEditController: controller.phoneNumberController,
+              focusNode: focusNodes[2]),
+          // CustomeTextFeild(
+          //   controller: controller.phoneNumberController,
+          //   label: 'Mobile Number',
+          //   hintText: 'Enter your Mobile Number',
+          //   keyboardType: TextInputType.phone,
+          //   validator: (value) => Validator.isNumberValid(value: value),
+          //   inputFormatters: [
+          //     FilteringTextInputFormatter.digitsOnly,
+          //     LengthLimitingTextInputFormatter(10),
+          //   ],
+          //   onFieldSubmitted: (_) => focusNodes[3].requestFocus(),
+          //   focusNode: focusNodes[2],
+          // ),
           SizedBox(height: height * 0.025),
           CustomeTextFeild(
             controller: controller.emailController,
@@ -71,7 +80,7 @@ class SignUpForm extends StatelessWidget {
           ),
           SizedBox(height: height * 0.025),
           Obx(
-                () => CustomeTextFeild(
+            () => CustomeTextFeild(
               maxLines: 1,
               controller: controller.passwordController,
               label: 'Password',
@@ -81,7 +90,7 @@ class SignUpForm extends StatelessWidget {
               suffixIcon: IconButton(
                 onPressed: () {
                   controller.isPasswordIconVisible.value =
-                  !controller.isPasswordIconVisible.value;
+                      !controller.isPasswordIconVisible.value;
                 },
                 icon: Icon(
                   controller.isPasswordIconVisible.value
@@ -95,7 +104,7 @@ class SignUpForm extends StatelessWidget {
           ),
           SizedBox(height: height * 0.025),
           Obx(
-                () => CustomeTextFeild(
+            () => CustomeTextFeild(
               maxLines: 1,
               controller: controller.confirmPasswordController,
               label: 'Confirm Password',
@@ -110,7 +119,7 @@ class SignUpForm extends StatelessWidget {
               suffixIcon: IconButton(
                 onPressed: () {
                   controller.isConfirmPasswordVisible.value =
-                  !controller.isConfirmPasswordVisible.value;
+                      !controller.isConfirmPasswordVisible.value;
                 },
                 icon: Icon(
                   controller.isConfirmPasswordVisible.value
@@ -131,6 +140,48 @@ class SignUpForm extends StatelessWidget {
           ),
           SizedBox(height: height * 0.025),
           CustomeTextFeild(
+            onTap: ()async {
+              DateTime? pickedDate = await showDatePicker(
+                context: context,
+                initialDate: DateTime(2006),
+                firstDate: DateTime(1900),
+                lastDate: DateTime(2006),
+                builder: (BuildContext context, Widget? child) {
+                  return Theme(
+                    data: Theme.of(context).copyWith(
+                      colorScheme: ColorScheme.dark(
+                        primary: AppColor.gold, // Header background color
+                        onPrimary: Colors.black, // Header text color
+                        surface: Colors.black, // Dialog background color
+                        onSurface: Colors.white, // Text color
+                      ),
+                      dialogBackgroundColor: Colors.black,
+                      textTheme: TextTheme(
+                        headlineSmall: TextStyle(
+                          color: AppColor.gold,
+                          fontWeight: FontWeight.bold,
+                          fontSize: width * 0.051,
+                        ), // For the month/year at the top
+                        bodyLarge: TextStyle(
+                          color: Colors.white,
+                          fontSize: width * 0.041,
+                        ), // For the selected date
+                        labelSmall: TextStyle(
+                          color: Colors.white70,
+                          fontSize: width * 0.036,
+                        ), // For the days in the calendar grid
+                      ),
+                    ),
+                    child: child!,
+                  );
+                },
+              );
+              if (pickedDate != null) {
+                String formattedDate =
+                DateFormat('MM/dd/yyyy').format(pickedDate);
+                controller.dobController.text = formattedDate;
+              }
+            },
             maxLines: 1,
             label: 'Date of Birth',
             hintText: 'MM/DD/YYYY',
@@ -178,7 +229,7 @@ class SignUpForm extends StatelessWidget {
                 );
                 if (pickedDate != null) {
                   String formattedDate =
-                  DateFormat('MM/dd/yyyy').format(pickedDate);
+                      DateFormat('MM/dd/yyyy').format(pickedDate);
                   controller.dobController.text = formattedDate;
                 }
               },
@@ -192,3 +243,6 @@ class SignUpForm extends StatelessWidget {
     );
   }
 }
+
+
+

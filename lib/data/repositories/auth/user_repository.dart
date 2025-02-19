@@ -9,6 +9,8 @@ import 'package:image_picker/image_picker.dart';
 
 import 'package:path/path.dart' as Path;
 
+import '../../../core/components/snackbar/app_snackbar.dart';
+import '../../../core/constant/enum.dart';
 import '../../exceptions/firebase_exception.dart';
 import '../../exceptions/format_exception.dart';
 import '../../exceptions/platform_exception_handler.dart';
@@ -26,13 +28,18 @@ class UserRepository extends GetxController {
     try {
       await _db.collection("Users").doc(user.id).set(user.toJson());
     } on FirebaseException catch (e) {
+      AppSnackBar.showToast( message: e.toString(), );
       throw AppFirebaseException(e.code).message;
+
     } on FormatException catch (_) {
+      AppSnackBar.showToast( message: _.toString(), );
       throw const FormatExceptionHandler();
     } on PlatformException catch (e) {
+      AppSnackBar.showToast( message: e.toString(), );
       throw PlatformExceptionHandler(e.code).message;
     } catch (e) {
       print(e);
+      AppSnackBar.showToast( message: e.toString(), );
       throw 'Something wen wrong. Please try again';
     }
   }
@@ -51,12 +58,16 @@ class UserRepository extends GetxController {
         return UserModal.empty();
       }
     } on FirebaseException catch (e) {
+      AppSnackBar.showToast( message: e.toString(), );
       throw AppFirebaseException(e.code).message;
-    } on FormatException catch (_) {
+    } on FormatException catch (_) { AppSnackBar.showToast( message: _.toString(), );
+
       throw const FormatExceptionHandler();
     } on PlatformException catch (e) {
+      AppSnackBar.showToast( message: e.toString(), );
       throw PlatformExceptionHandler(e.code).message;
     } catch (e, stackTrace) {
+      AppSnackBar.showToast( message: e.toString(), );
       print('feching the data $e $stackTrace');
       print(e);
       throw 'Something wen wrong. Please try again';
@@ -74,12 +85,16 @@ class UserRepository extends GetxController {
         print("User data updated successfully");
       });
     } on FirebaseException catch (e) {
+      AppSnackBar.showToast( message: e.toString(), );
       throw AppFirebaseException(e.code).message;
     } on FormatException catch (_) {
+      AppSnackBar.showToast( message: _.toString(), );
       throw const FormatExceptionHandler();
     } on PlatformException catch (e) {
+      AppSnackBar.showToast( message: e.toString(), );
       throw PlatformExceptionHandler(e.code).message;
     } catch (e) {
+      AppSnackBar.showToast( message: e.toString(), );
       print(e);
       throw 'Something wen wrong. Please try again';
     }

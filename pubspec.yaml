@@ -95,8 +95,6 @@ dev_dependencies:
 #dependency_overrides:
 #  firebase_core_platform_interface: 4.4.1
 flutter:
-
-
   uses-material-design: true
 
   # To add assets to your application, add an assets section, like this:

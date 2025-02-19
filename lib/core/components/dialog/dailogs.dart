@@ -129,7 +129,7 @@ class Dialogs {
                   'Log Out ?',
                   style: theme.textTheme.headlineSmall
                       ?.copyWith(fontSize: width * 0.051),
-                  textAlign: TextAlign.left,
+                  textAlign: TextAlign.center,
                 ),
                 SizedBox(height: MediaQuery.sizeOf(context).height * 0.004),
 

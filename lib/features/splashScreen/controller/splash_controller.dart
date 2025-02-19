@@ -84,7 +84,7 @@ class SplashController extends GetxController {
       }
     } else {
       bool isFirstTime = deviceStorage.read("isFirstTime") ?? true;
-
+print('this is first $isFirstTime');
       if (isFirstTime) {
         router.pushReplacementNamed(RouteConstants.onboardingScreen);
       } else {
@@ -92,8 +92,8 @@ class SplashController extends GetxController {
       }
 
       deviceStorage.writeIfNull("isFirstTime", true);
-      // print(["jbjsfjsjkfjksd"]);
-      // print(deviceStorage.read("isFirstTime"));
+
+      print('this is last $isFirstTime');
     }
   }
 }

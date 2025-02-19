@@ -65,18 +65,18 @@ class OtpScreen extends GetView {
                     fontSize: width * 0.051,
                     fontWeight: FontWeight.w500),
               ),
-              SizedBox(
-                height: height * 0.025,
-              ),
-              Center(
-                child: Text(
-                  '00:23',
-                  style: theme.textTheme.bodyLarge?.copyWith(
-                      color: AppColor.lightGrey,
-                      fontWeight: FontWeight.w500,
-                      fontSize: width * 0.041),
-                ),
-              ),
+              // SizedBox(
+              //   height: height * 0.025,
+              // ),
+              // Center(
+              //   child: Text(
+              //     '00:23',
+              //     style: theme.textTheme.bodyLarge?.copyWith(
+              //         color: AppColor.lightGrey,
+              //         fontWeight: FontWeight.w500,
+              //         fontSize: width * 0.041),
+              //   ),
+              // ),
               SizedBox(
                 height: height * 0.025,
               ),
