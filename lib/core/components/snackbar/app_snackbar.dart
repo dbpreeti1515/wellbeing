@@ -135,6 +135,25 @@ class AppSnackBar {
         backgroundColor: Colors.grey.shade900,
         textColor: Colors.white,
         fontSize: AppSizer.width * 0.03,
+
+      );
+    });
+  }
+  static void showLongToast({
+    String message = 'Some thing went wrong. Please try again later.',
+  }) {
+    _debouncer.run(() {
+      Fluttertoast.showToast(
+        msg: message,
+        toastLength: Toast.LENGTH_LONG, // Increase duration
+        gravity: ToastGravity.BOTTOM, // Position at the bottom
+        timeInSecForIosWeb: 4,
+        backgroundColor: AppColor.secondary,
+        textColor: Colors.white,
+        fontSize: AppSizer.width * 0.041,
+        webPosition: "center",
+        webBgColor: "#000000",
+
       );
     });
   }

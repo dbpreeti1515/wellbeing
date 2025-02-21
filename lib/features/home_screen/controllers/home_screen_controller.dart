@@ -15,11 +15,12 @@ import '../../../data/models/user_modal.dart';
     static HomeScreenController get instance=> Get.find();
     var currentAssessment = ''.obs;
     RxBool isLoading = false.obs;
+    Rx<UserModal> user = UserModal.empty().obs;
     final userRepository = Get.put(UserRepository());
     var hasEquityForm = false.obs; // Observable for Equity Form presence
     RxBool isProfileImageLoading = false.obs;
     final FirebaseFirestore _db = FirebaseFirestore.instance;
-    UserModal user = UserModal.empty();
+
     List<DrawerImageTextModel> drawerList = <DrawerImageTextModel>[
       DrawerImageTextModel(title: AppText.uploaddoc, image: AppImage.uploadLogo),
       DrawerImageTextModel(title: AppText.financialeducation, image: AppImage.financial2Logo),
@@ -50,6 +51,8 @@ import '../../../data/models/user_modal.dart';
     }
     void onInit() async {
 
+      print("Home Screen Controller called ");
+
 
 
 
@@ -61,7 +64,9 @@ import '../../../data/models/user_modal.dart';
     Future<void> fetchUserRecord() async {
       try {
         isLoading.value = true;
-        user = await userRepository.fetchUserDetails();
+        final user = await userRepository.fetchUserDetails();
+        this.user(user);
+        print(" home screen user ${user.id} and ${user.firstName} and ${user.email}");
 
         // Check if Equity Form is present
         hasEquityForm.value = user.equityForm != null && user.equityForm!.isNotEmpty;

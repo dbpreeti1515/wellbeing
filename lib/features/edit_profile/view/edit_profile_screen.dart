@@ -105,10 +105,10 @@ class EditProfileScreen extends StatelessWidget {
                                 // Display the default or existing image
                                 return CustomImageView(
                                   imagePath: controller.homeScreenController
-                                          .user.userImage!.isNotEmpty
+                                          .user.value.userImage!.isNotEmpty
                                       ? controller
-                                          .homeScreenController.user.userImage
-                                      : AppImage.profileImage1,
+                                          .homeScreenController.user.value.userImage
+                                      : AppImage.user_dummy,
                                   fit: BoxFit.cover,
                                   width: width * 0.4,
                                   height: height * 0.185,

@@ -16,12 +16,14 @@ class NetworkManager extends GetxController {
 
   // Initialize the network manager and set up a stream to continually check the connection status.
   @override
-  void onInit() {
+  void onInit() async{
     super.onInit();
     isConnected();
-    _connectivitySubscription = _connectivity.onConnectivityChanged.listen((List<ConnectivityResult> results) {
+    _connectivitySubscription = _connectivity.onConnectivityChanged.listen((List<ConnectivityResult> results) async {
       final result = results.isNotEmpty ? results.last : ConnectivityResult.none;
-      _updateConnectionStatus(result);
+
+      print('Connectivity status: $result');
+      await _updateConnectionStatus(result);
     });
   }
 
@@ -40,13 +42,9 @@ class NetworkManager extends GetxController {
   // Return 'true' if connected, 'false' otherwise
   Future<bool> isConnected() async {
     try {
-      final results = await _connectivity.checkConnectivity();
-      final result = results.isNotEmpty ? results.last : ConnectivityResult.none;
+      final result = await _connectivity.checkConnectivity();
       if (result == ConnectivityResult.none) {
-        AppSnackBar.showToast(
-          message: "You are currently offline.",
-
-        );
+        AppSnackBar.showToast(message: "You are currently offline.");
         return false;
       } else {
         return true;

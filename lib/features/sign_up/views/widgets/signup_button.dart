@@ -84,7 +84,7 @@ class SignUpButton extends StatelessWidget {
           ],
         ),
         SizedBox(
-          height: height * 0.012,
+          height: height * 0.05,
         ),
       ],
     );

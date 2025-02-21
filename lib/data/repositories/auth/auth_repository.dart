@@ -141,21 +141,21 @@ class AuthRepository extends GetxController {
         password: password,
       );
     } on FirebaseAuthException catch (e, stacktrace) {
-      AppSnackBar.showToast( message: e.toString(), );
+      AppSnackBar.showLongToast( message: e.toString(), );
       print("Stacktrace auth: $stacktrace");
       throw AppFirebaseAuthException(e.code).message;
     } on FirebaseException catch (e) {
-      AppSnackBar.showToast( message: e.toString(), );
+      AppSnackBar.showLongToast( message: e.toString(), );
 
       throw AppFirebaseException(e.code).message;
     } on FormatException catch (_) {
-      AppSnackBar.showToast( message: _.toString(), );
+      AppSnackBar.showLongToast( message: _.toString(), );
       throw const FormatExceptionHandler();
     } on PlatformException catch (e) {
-      AppSnackBar.showToast( message: e.toString(), );
+      AppSnackBar.showLongToast( message: e.toString(), );
       throw PlatformExceptionHandler(e.code).message;
     } catch (e) {
-      AppSnackBar.showToast( message: e.toString(), );
+      AppSnackBar.showLongToast( message: e.toString(), );
       throw 'An unknown error occurred: $e';
     }
   }
@@ -228,26 +228,13 @@ class AuthRepository extends GetxController {
   Future<UserCredential?> signInWIthGoogle(GoRouter router) async {
     try {
       // Trigger the Google sign-in process
-      await _googleSignIn.signOut();
-      await FirebaseAuth.instance.signOut();
-      //AppLocalStorage.instance().clearAll();
+
 
       final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
 
-      if (googleUser == null) {
-        // The user canceled the sign-in
-        //RegistrationController.showSnackBar(context, "Accept Privacy Policy & Terms of Use", isError: true);
-
-        SnackBar(
-          content: Text("Please register first to proceed"),
-        );
-
-        return null;
-      }
 
       // Obtain the auth details from the request
-      final GoogleSignInAuthentication googleAuth =
-          await googleUser.authentication;
+      final GoogleSignInAuthentication googleAuth = await googleUser!.authentication;
 
       // Create a new credential
       final OAuthCredential credential = GoogleAuthProvider.credential(
@@ -262,6 +249,8 @@ class AuthRepository extends GetxController {
       final User? user = userCredential.user;
 
       if (user != null) {
+
+
         // Fetch the FCM device token
         String? deviceToken = await FirebaseMessaging.instance.getToken();
 
@@ -273,6 +262,7 @@ class AuthRepository extends GetxController {
           // Check if the device token already exists
           //  List<dynamic> deviceTokens = userDoc['device_token'] ?? [];
           bool status = userDoc['status'] ?? true;
+          print('sdlfdlsjfds ${userDoc['email']} ${userDoc['status']}');
           if (status == true) {
             // if (deviceToken != null && !deviceTokens.contains(deviceToken)) {
             //   // Store the new device token if it doesn't exist
@@ -283,8 +273,8 @@ class AuthRepository extends GetxController {
 
             // Navigate to the home screen only on successful login
             //CM.showSnackBar(message: 'Successfully Logged In');
-            SnackBar(
-              content: Text("Successfully Logged In"),
+            AppSnackBar.showToast(
+              message: "Successfully Logged In",
             );
             //   RegistrationController.showSnackBar(context, "Successfully Logged In", isError: false);
             if(isFirstTime){
@@ -328,6 +318,7 @@ class AuthRepository extends GetxController {
           //   message:
           //   'To proceed, please complete the registration process first',
           // );
+          return userCredential;
         }
       }
     } on FirebaseAuthException catch (e) {
@@ -361,21 +352,6 @@ class AuthRepository extends GetxController {
         ],
       );
 
-      if (appleCredential == null) {
-        // The user canceled the sign-in
-        //RegistrationController.showSnackBar(context, "Accept Privacy Policy & Terms of Use", isError: true);
-        print(2);
-
-        SnackBar(
-          content: Text("Please register first to proceed"),
-        );
-        print(2);
-
-        return null;
-      }
-      print(3);
-
-      // Obtain the auth details from the request
 
       print(4);
       // Create a new credential
@@ -385,7 +361,7 @@ class AuthRepository extends GetxController {
         accessToken: appleCredential.authorizationCode,
       );
       print(5);
-      // Sign in the user with the credential
+
       // Sign in to Firebase
       final userCredential =
           await FirebaseAuth.instance.signInWithCredential(oauthCredential);
@@ -515,7 +491,7 @@ class AuthRepository extends GetxController {
       print(5);
       // Clear local storage (if needed)
        await AppLocalStorage.instance().clearAll();
-       await AppLocalStorage.reset();
+     //  await AppLocalStorage.reset();
 
 
 

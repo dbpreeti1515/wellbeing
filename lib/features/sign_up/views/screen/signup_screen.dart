@@ -68,7 +68,10 @@ class SignUpScreen extends StatelessWidget {
                     ),
                   )
                 else
-                  const SignUpButton()
+                  const SignUpButton(),
+                SizedBox(
+                  height: height * 0.05,
+                ),
               ],
             ),
           ),

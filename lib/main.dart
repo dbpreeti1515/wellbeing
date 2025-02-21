@@ -183,6 +183,7 @@ class MyApp extends StatelessWidget {
   }
 }
 
+
 void getAPNSToken() async {
   FirebaseMessaging messaging = FirebaseMessaging.instance;
 
@@ -196,6 +197,9 @@ void getAPNSToken() async {
   if (settings.authorizationStatus == AuthorizationStatus.authorized) {
     // Get the APNS token
     String? apnsToken = await messaging.getAPNSToken();
+    print('APNS Token: $apnsToken');
+    await Future.delayed(Duration(seconds: 2));
+
     if (apnsToken != null) {
       print('APNS Token: $apnsToken');
     } else {

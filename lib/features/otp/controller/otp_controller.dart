@@ -1,5 +1,7 @@
 // otp_controller.dart
+import 'package:financial_wellbeing/core/components/snackbar/app_snackbar.dart';
 import 'package:financial_wellbeing/core/routes/route_constant.dart';
+import 'package:financial_wellbeing/data/models/user_modal.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
 
@@ -11,10 +13,14 @@ import '../../../data/repositories/auth/user_repository.dart';
 class OtpController extends GetxController {
 
    final FirebaseAuth _auth = FirebaseAuth.instance;
+   final TextEditingController firstNameController = TextEditingController();
+   final TextEditingController lastNameController = TextEditingController();
    final TextEditingController phoneNumberController = TextEditingController();
+   final TextEditingController dobController = TextEditingController();
+   final focusNodes = List<FocusNode>.generate(4, (index) => FocusNode());
   var isLoading = false.obs;
    final userRepository = Get.put(UserRepository());
-   FocusNode focusNode = FocusNode();
+
    final formKey = GlobalKey<FormState>();
 
 
@@ -59,40 +65,48 @@ class OtpController extends GetxController {
     updateOtpCode(index, value);
   }
 
-  Future<void> verifyOtp(GoRouter goRouter,String phoneNumber,String varificationId) async {
-    isLoading(true);
-    String result = otpCode.value.join('');
-    print(result);
-    try {
-      final credential = PhoneAuthProvider.credential(
-        verificationId: varificationId,
-        smsCode: result,
-      );
-     // goRouter.pushReplacementNamed(RouteConstants.bottomNavigation);
-   //   FocusScope.of(context).unfocus();
 
-      if (credential != null) {
-      //  await _auth.signInWithCredential(credential);
-       //  CM.showSnackBar(
-       //    message: 'new phone number updated successfully',
-       //  );
+  void clickOnUpdateProfile(){
 
-        Map<String, dynamic> profileDetails = {
-          'phone_number': phoneNumber,
-        };
-        await userRepository.updateSingleField(profileDetails);
-        // Get.toNamed(AppRoutes.emailVerification, arguments: {
-        //   'email': agr['email'],
-        // });
-        goRouter.pushReplacementNamed(RouteConstants.notificationPermissionScreen);
-
-      }
-    } catch (e,stackTrace) {
-    //  Get.snackbar('Error', 'Failed to sign in \n $e');
-      print("$e $stackTrace");
-    }
-    isLoading(false);
   }
+
+   Future<void> verifyOtp(GoRouter goRouter, String phoneNumber, String verificationId,
+       UserModal newUser) async {
+     isLoading(true);
+     String otp = otpCode.value.join('');
+     print(otp);
+
+     try {
+       final credential = PhoneAuthProvider.credential(
+         verificationId: verificationId,
+         smsCode: otp,
+       );
+
+       // Authenticate user with Firebase
+       final authResult = await _auth.signInWithCredential(credential);
+
+       if (authResult.user != null) {
+         // Update phone number in repository
+         // Map<String, dynamic> profileDetails = {
+         //   'phone_number': phoneNumber,
+         // };
+         await userRepository.saveUserRecord(newUser);
+         await userRepository.updateSingleField(profileDetails);
+
+         // Navigate to notification permission screen
+         goRouter.pushReplacementNamed(RouteConstants.notificationPermissionScreen);
+
+         // Notify user (if you have a custom Snackbar method)
+         AppSnackBar.showToast(message: 'Phone number updated successfully');
+       }
+     } catch (e, stackTrace) {
+       print("OTP verification failed: $e $stackTrace");
+       AppSnackBar.showLongToast(message: 'Failed to verify OTP. Please try again.');
+     }
+
+     isLoading(false);
+   }
+
 
   Future<void> resendOtp() async {
     print(1);

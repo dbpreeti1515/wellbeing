@@ -44,7 +44,7 @@ class SignUpForm extends StatelessWidget {
           ),
           SizedBox(height: height * 0.025),
           CustomeTextFeild(
-            controller: controller.lasttNameController,
+            controller: controller.lastNameController,
             label: 'Last Name',
             hintText: 'Enter your last name',
             validator: (value) => Validator.isNameValid(value: value),

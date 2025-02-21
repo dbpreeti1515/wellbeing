@@ -5,6 +5,7 @@ import "package:financial_wellbeing/core/components/snackbar/app_snackbar.dart";
 import "package:financial_wellbeing/core/constant/app_text.dart";
 import "package:financial_wellbeing/features/home_screen/controllers/home_screen_controller.dart";
 import "package:financial_wellbeing/features/navigation%20menu/controller/navigation_menu_controller.dart";
+import "package:financial_wellbeing/features/settings/setting_screen.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:get/get.dart";
@@ -38,7 +39,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   bool isShowcaseStarted = false;
-
+  final controller = Get.put(HomeScreenController());
   final scrollController = ScrollController();
   static final assessmentScore = <Map<String, int>>[
     {"data1": 0},
@@ -60,6 +61,7 @@ class _HomeScreenState extends State<HomeScreen> {
         isShowcaseStarted = true;
       }
     });
+    controller.fetchUserRecord();
   }
 
   @override
@@ -69,7 +71,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 
     var currentAssessment = ''.obs;
-    final controller = Get.put(HomeScreenController());
+
     return Scaffold(
       key: scaffoldKey,
       primary: true,

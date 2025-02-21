@@ -31,7 +31,7 @@ class SignUpController extends GetxController {
   final TextEditingController confirmPasswordController =
       TextEditingController();
   final TextEditingController firstNameController = TextEditingController();
-  final TextEditingController lasttNameController = TextEditingController();
+  final TextEditingController lastNameController = TextEditingController();
   final TextEditingController phoneNumberController = TextEditingController();
   final TextEditingController dobController = TextEditingController();
 
@@ -91,7 +91,7 @@ class SignUpController extends GetxController {
           status: true,
           id: userCredential.user!.uid.toString(),
           firstName: firstNameController.text.trim(),
-          lastName: lasttNameController.text.trim(),
+          lastName: lastNameController.text.trim(),
           email: emailController.text.trim(),
           phoneNumber: '',
           dob: dobController.text.toString(),
@@ -108,7 +108,7 @@ class SignUpController extends GetxController {
         // newUser.toString().log("User Model -> onSignup");
 
         // Save Authenticated user data in the Firebase Firestore
-        await userRepository.saveUserRecord(newUser);
+
 
         // await _db.collection("Users")
         //     .doc(newUser.id).set(newUser.toJson());
