@@ -7,7 +7,7 @@ import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
-import 'package:http/http.dart'as http;
+import 'package:http/http.dart' as http;
 
 import '../../../core/components/snackbar/app_snackbar.dart';
 import '../../../core/constant/enum.dart';
@@ -35,11 +35,10 @@ class SignUpController extends GetxController {
   final TextEditingController phoneNumberController = TextEditingController();
   final TextEditingController dobController = TextEditingController();
 
-
   RxString confirmPasswordError = ''.obs;
   RxBool isPasswordMatching = false.obs;
 
-  void clickOnSignUp(GoRouter goRouter,BuildContext context) async {
+  void clickOnSignUp(GoRouter goRouter, BuildContext context) async {
     try {
       // Start Loading
       isLoading.value = true;
@@ -63,11 +62,9 @@ class SignUpController extends GetxController {
         //   showSnackBar(context, "Accept Privacy Policy & Terms of Use", isError: true);
         isLoading.value = false;
         return;
-      } if (phoneNumberController.text != null &&
-
-              phoneNumberController.text.isNotEmpty) {
-
-
+      }
+      if (phoneNumberController.text != null &&
+          phoneNumberController.text.isNotEmpty) {
         // // Privacy Policy Check
         // if (!isChecked.value) {
         //   // Remove Loader
@@ -80,7 +77,7 @@ class SignUpController extends GetxController {
 
         // Register user in the Firebase Authentication & Save user data in the Firebase
         final userCredential =
-        await AuthRepository.instance.registerWithEmailAndPassword(
+            await AuthRepository.instance.registerWithEmailAndPassword(
           emailController.text.trim(),
           passwordController.text.trim(),
         );
@@ -101,7 +98,6 @@ class SignUpController extends GetxController {
           address: '',
           createdAt: DateTime.now().toString(),
           updatedAt: DateTime.now().toString(),
-
         );
 
         // Log User Model
@@ -109,12 +105,11 @@ class SignUpController extends GetxController {
 
         // Save Authenticated user data in the Firebase Firestore
 
-
         // await _db.collection("Users")
         //     .doc(newUser.id).set(newUser.toJson());
         print(5);
 
-
+        await userRepository.saveUserRecord(newUser);
         //  AuthRepository.instance.screenRedirect();
 
         //  await sendEmailVerification(userCredential.user!);
@@ -126,9 +121,12 @@ class SignUpController extends GetxController {
         //   'email': emailController.text.trim(),
         // });
 
-
+        Map<String, dynamic> profileDetails = {
+          'phone_number': phoneNumberController.text,
+        };
         if (user != null) {
-          await sendOtp(phoneNumberController.text.trim(),goRouter,context);
+          await sendOtp(phoneNumberController.text.trim(), goRouter, context,
+              profileDetails);
           // await sendEmailVerification(user);
           // Get.toNamed(AppRoutes.emailVerification, arguments: {
           //   'email': emailController.text.trim(),
@@ -146,36 +144,27 @@ class SignUpController extends GetxController {
 
         // Move to Verify Email Screen
         // Get.to(() => VerifyEmailScreen(email: emailController.text.trim()));
-
-
-
       } else {
-
-
         AppSnackBar.showSnackbar(
             context: context,
             title: 'Enter phone number',
-            type: SnackbarType.error
-        );
+            type: SnackbarType.error);
         isLoading.value = false;
       }
-
-
     } catch (e, stacktrace) {
       // Remove Loaders
       isLoading.value = false;
       // Show some Generic Error to the user'
-      //CM.showSnackBar(message: e.toString());
+      //CM.showSnackBar(message: e.toString());0
       print(e.toString());
       print("Stacktrace: $stacktrace");
 
-      AppSnackBar.showSnackbar(context: context, title: e.toString(),type: SnackbarType.error)
-;
+      AppSnackBar.showSnackbar(
+          context: context, title: e.toString(), type: SnackbarType.error);
       //  showSnackBar(context, e.toString(), isError: true);
 
       throw Exception(e.toString());
-    }
-    finally {
+    } finally {
       isLoading.value = false;
     }
   }
@@ -222,19 +211,19 @@ class SignUpController extends GetxController {
   //   isLoading(false);
   // }
 
-  Future<void> sendOtp(String phoneNumber, GoRouter goRouter,BuildContext context) async {
+  Future<void> sendOtp(String phoneNumber, GoRouter goRouter,
+      BuildContext context, Map<String, dynamic> userData) async {
     isLoading(true);
     try {
-
-
       await _auth.verifyPhoneNumber(
         phoneNumber: '$phoneNumber',
-       // phoneNumber: '+1$phoneNumber',
+        // phoneNumber: '+1$phoneNumber',
         verificationCompleted: (PhoneAuthCredential credential) async {
           await _auth.signInWithCredential(credential);
         },
         verificationFailed: (FirebaseAuthException e) {
-          AppSnackBar.showSnackbar(context: context, title: e.message!);
+          AppSnackBar.showSnackbar(context: context, title: e.message!,
+          type: SnackbarType.error);
           print('Verification failed: ${e.message}');
           throw e;
         },
@@ -245,6 +234,7 @@ class SignUpController extends GetxController {
             extra: {
               'phoneNumber': phoneNumber,
               'verificationId': verificationId,
+              'user': userData,
             },
           );
         },
@@ -256,13 +246,12 @@ class SignUpController extends GetxController {
     } catch (e) {
       print('Error during OTP sending: $e');
 
-      AppSnackBar.showToast(message:  e.toString());
+      AppSnackBar.showToast(message: e.toString());
       rethrow;
     } finally {
       isLoading(false);
     }
   }
-
 
   Future<void> fetchUserData() async {
     try {
@@ -291,7 +280,6 @@ class SignUpController extends GetxController {
     }
   }
 
-
   void clickOnGoogleSignIn(GoRouter router) async {
     try {
       isLoading.value = true;
@@ -306,25 +294,21 @@ class SignUpController extends GetxController {
       //   return;
       // }
 
-      var sign= await AuthRepository.instance.signInWIthGoogle(router);
+      var sign = await AuthRepository.instance.signInWIthGoogle(router);
       print('${sign?.user} and ${sign?.credential}');
 
-
       isLoading.value = false;
-
 
       // CM.showSnackBar(
       //     message:
       //         'Your account has been blocked. For support, kindly reach out to the Mostly Event Team.',
       //     duration: Duration(seconds: 4));
-
     } catch (e) {
       isLoading.value = false;
       // CM.showSnackBar(context:context,message: e.toString());
       print(e.toString());
     }
   }
-
 
   // Future<void> clickOnFacebookLogin(GoRouter router) async {
   //   print(1);
@@ -357,18 +341,19 @@ class SignUpController extends GetxController {
 
       // Request Facebook Login
       final LoginResult result = await FacebookAuth.instance.login(
-       loginTracking: LoginTracking.enabled,
-        permissions: ['email', 'public_profile'], // Request required permissions
+        loginTracking: LoginTracking.enabled,
+        permissions: [
+          'email',
+          'public_profile'
+        ], // Request required permissions
       );
 
       if (result.accessToken == null) {
-
         return null;
       }
 
-
       // Handle Facebook login result
-   //   print('access toekn ${result.accessToken?.tokenString}');
+      //   print('access toekn ${result.accessToken?.tokenString}');
 
       if (result.status == LoginStatus.success) {
         print('Facebook login successful.');
@@ -382,11 +367,11 @@ class SignUpController extends GetxController {
 
         // Use the Facebook access token to create Firebase credential
         final OAuthCredential facebookAuthCredential =
-        FacebookAuthProvider.credential(accessToken.tokenString);
+            FacebookAuthProvider.credential(accessToken.tokenString);
         print(2);
         // Sign in with Firebase using the Facebook credential
-        final UserCredential userCredential =
-        await FirebaseAuth.instance.signInWithCredential(facebookAuthCredential);
+        final UserCredential userCredential = await FirebaseAuth.instance
+            .signInWithCredential(facebookAuthCredential);
         print(3);
         // Get the Firebase user
         final User? user = userCredential.user;
@@ -434,7 +419,8 @@ class SignUpController extends GetxController {
   //     throw Exception(e);
   //   }}
 
-  Future<void> clickOnSignInWithApple(GoRouter router,BuildContext context) async {
+  Future<void> clickOnSignInWithApple(
+      GoRouter router, BuildContext context) async {
     isLoading.value = true;
     // final appleCredential = await SignInWithApple.getAppleIDCredential(
     //   scopes: [
@@ -459,14 +445,16 @@ class SignUpController extends GetxController {
     //
     //
     // print("User signed in: ${userCredential.user}");
-    var sign= await AuthRepository.instance.signInWIthApple(router,context);
+    var sign = await AuthRepository.instance.signInWIthApple(router, context);
     print('${sign?.user} and ${sign?.credential}');
     isLoading.value = false;
   }
 
-  Future<void> authenticateWithFirebase(String linkedInUid, String email, String name) async {
+  Future<void> authenticateWithFirebase(
+      String linkedInUid, String email, String name) async {
     // Function URL
-    final String functionUrl = 'https://us-central1-eastern-archive-443223-k6.cloudfunctions.net/generateCustomToken';
+    final String functionUrl =
+        'https://us-central1-eastern-archive-443223-k6.cloudfunctions.net/generateCustomToken';
 
     try {
       // Call the backend function
@@ -475,8 +463,8 @@ class SignUpController extends GetxController {
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode({
           'uid': linkedInUid, // LinkedIn UID
-          'email': email,     // User email
-          'name': name,       // Full name
+          'email': email, // User email
+          'name': name, // Full name
         }),
       );
 

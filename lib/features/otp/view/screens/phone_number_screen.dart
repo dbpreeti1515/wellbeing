@@ -29,7 +29,7 @@ class PhoneNumberScreen extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     final goRouter = GoRouter.of(context);
-    final signUpController = Get.put(SignUpController());
+
     return Scaffold(
       backgroundColor: theme.primaryColor,
       body: GestureDetector(
@@ -195,9 +195,11 @@ class PhoneNumberScreen extends StatelessWidget {
                   ),
 
                   Obx(() => controller.isLoading.value
-                      ? CircularProgressIndicator(
-                          color: AppColor.gold,
-                        )
+                      ? Center(
+                        child: CircularProgressIndicator(
+                            color: AppColor.gold,
+                          ),
+                      )
                       : Center(
                           child: CW.commonElevatedButton(
                               height: height * 0.058,
@@ -205,34 +207,8 @@ class PhoneNumberScreen extends StatelessWidget {
                               // contentPadding: EdgeInsets.symmetric(
                               //     horizontal: width * 0.08, vertical: height * 0.025),
                               onPressed: () {
-                                if (controller.phoneNumberController.text
-                                        .isNotEmpty) {
-                                  if (controller.formKey.currentState!
-                                      .validate()) {
-                                    controller.isLoading.value = true;
-
-                                    signUpController.sendOtp(
-                                        controller.phoneNumberController.text,
-                                        goRouter,
-                                        context);
-                                    controller.isLoading.value = false;
-
-                                    controller.phoneNumberController.text == '';
-                                    controller.firstNameController.text == '';
-                                    controller.lastNameController.text == '';
-                                    controller.dobController.text == '';
-
-                                  }
-                                } else {
-                                  print(
-                                      'condition is not match ${controller.phoneNumberController.text}');
-
-                                  AppSnackBar.showSnackbar(
-                                      context: context,
-                                      title: 'Enter phone number',
-                                      type: SnackbarType.error);
-                                }
-                              },
+                                controller.clickOnUpdateProfile(goRouter,context);
+                                },
                               child: Text(
                                 'Proceed',
                                 style: theme.textTheme.bodyLarge!.copyWith(

@@ -25,6 +25,7 @@ import 'package:financial_wellbeing/features/plaid/views/plaid_connect_screen.da
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../data/models/user_modal.dart';
 import '../../features/articles/views/articles_screen.dart';
 import '../../features/customer_support/views/customer_support.dart';
 
@@ -75,13 +76,16 @@ class AppRouter {
       name: RouteConstants.otp,
       path: AppRoutes.otp,
       builder: (context, state) {
-        final extra = state.extra as Map<String, String>?;
-        final phoneNumber = extra?['phoneNumber'] ?? '';
-        final verificationId = extra?['verificationId'] ?? '';
+        final extra = state.extra as Map<String, dynamic>?; // Use `dynamic` instead of `String`
 
-        return OtpScreen(phoneNumber, verificationId);
+        final phoneNumber = extra?['phoneNumber'] as String? ?? '';
+        final verificationId = extra?['verificationId'] as String? ?? '';
+        final user = extra?['user'] as Map<String, dynamic>? ?? {};
+
+        return OtpScreen(phoneNumber, verificationId, user);
       },
     ),
+
 
     GoRoute(
       name: RouteConstants.resetPassword,

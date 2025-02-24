@@ -127,8 +127,6 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
-
     bool isBottomNavShowcaseStarted = false; // ✅ Add this flag at the top level
 
     void onShowcaseComplete(int? index, GlobalKey? key) {
@@ -167,10 +165,10 @@ class MyApp extends StatelessWidget {
       onComplete: onShowcaseComplete,
       builder: (context) => MaterialApp.router(
         builder: (context, child) {
-        // Ensure AppRes is initialized with context
-        AppRes.init(context);
-    return child!;
-  },
+          // Ensure AppRes is initialized with context
+          AppRes.init(context);
+          return child!;
+        },
         scaffoldMessengerKey: scaffoldMessengerKey,
         debugShowCheckedModeBanner: false,
         routeInformationParser: AppRouter.router.routeInformationParser,
@@ -182,7 +180,6 @@ class MyApp extends StatelessWidget {
     );
   }
 }
-
 
 void getAPNSToken() async {
   FirebaseMessaging messaging = FirebaseMessaging.instance;
@@ -209,4 +206,3 @@ void getAPNSToken() async {
     print('User declined or has not accepted notification permissions');
   }
 }
-

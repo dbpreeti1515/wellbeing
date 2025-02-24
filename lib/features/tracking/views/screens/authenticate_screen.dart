@@ -34,7 +34,7 @@ class AuthenticateScreen extends StatelessWidget {
             padding: EdgeInsets.only(right: width * 0.05),
             child: TextButton(
               onPressed: () {
-                // Add Skip Action
+                GoRouter.of(context).goNamed(RouteConstants.bottomNavigation);
               },
               child: Text(
                 "Skip",

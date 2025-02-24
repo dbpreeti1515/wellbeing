@@ -1,5 +1,6 @@
 // otp_screen.dart
 import 'package:financial_wellbeing/core/routes/route_constant.dart';
+import 'package:financial_wellbeing/data/models/user_modal.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -11,9 +12,10 @@ import '../../../../theme/theme_helper.dart';
 import '../../controller/otp_controller.dart';
 
 class OtpScreen extends GetView {
-  OtpScreen(this.phoneNumber, this.verificationId, {super.key});
+  OtpScreen(this.phoneNumber, this.verificationId, this.user, {super.key});
 
   final String verificationId, phoneNumber;
+  final Map<String, dynamic> user;
   @override
   final controller = Get.put(OtpController());
 
@@ -174,7 +176,7 @@ class OtpScreen extends GetView {
                               //     horizontal: width * 0.08, vertical: height * 0.025),
                               onPressed: () {
                                 controller.verifyOtp(
-                                    goRouter, phoneNumber, verificationId);
+                                    goRouter, phoneNumber, verificationId, user);
                               },
                               child: Text(
                                 'Verify OTP',

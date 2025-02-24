@@ -8,34 +8,32 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/constant/enum.dart';
 import '../../../data/repositories/auth/user_repository.dart';
+import '../../sign_up/controllers/signup_controller.dart';
 
 class OtpController extends GetxController {
-
-   final FirebaseAuth _auth = FirebaseAuth.instance;
-   final TextEditingController firstNameController = TextEditingController();
-   final TextEditingController lastNameController = TextEditingController();
-   final TextEditingController phoneNumberController = TextEditingController();
-   final TextEditingController dobController = TextEditingController();
-   final focusNodes = List<FocusNode>.generate(4, (index) => FocusNode());
+  final signUpController = Get.put(SignUpController());
+  final FirebaseAuth _auth = FirebaseAuth.instance;
+  final TextEditingController firstNameController = TextEditingController();
+  final TextEditingController lastNameController = TextEditingController();
+  final TextEditingController phoneNumberController = TextEditingController();
+  final TextEditingController dobController = TextEditingController();
+  final focusNodes = List<FocusNode>.generate(4, (index) => FocusNode());
   var isLoading = false.obs;
-   final userRepository = Get.put(UserRepository());
+  final userRepository = Get.put(UserRepository());
 
-   final formKey = GlobalKey<FormState>();
-
+  final formKey = GlobalKey<FormState>();
 
   final int otpLength = 6; // Variable for OTP length
   var otpCode =
       List.generate(6, (index) => '').obs; // Initialize with the length of OTP
   var currentFocusIndex = 0.obs;
 
-
-   @override
-   void onInit() async {
-
-
-     super.onInit();
-   }
+  @override
+  void onInit() async {
+    super.onInit();
+  }
 
   void updateOtpCode(int index, String value) {
     if (value.length == 1) {
@@ -53,8 +51,6 @@ class OtpController extends GetxController {
   final List<TextEditingController> controllers =
       List.generate(6, (index) => TextEditingController());
 
-
-
   void handleChange(String value, int index, BuildContext context) {
     if (value.length == 1 && index < otpLength - 1) {
       FocusScope.of(context).nextFocus();
@@ -65,48 +61,100 @@ class OtpController extends GetxController {
     updateOtpCode(index, value);
   }
 
+  void clickOnUpdateProfile(
+    GoRouter goRouter,
+    BuildContext context,
+  ) {
+    try {
 
-  void clickOnUpdateProfile(){
+      isLoading.value = true;
+      if (!formKey.currentState!.validate()) {
+        isLoading.value = false;
+        return;
+      }
+
+      if (phoneNumberController.text.isNotEmpty) {
+print('this is phone number ${phoneNumberController.text}');
+
+        AppSnackBar.showSnackbar(
+            context: context,
+            title: 'Enter phone number',
+            type: SnackbarType.error);
+        isLoading.value = false;
+      }
+        Map<String, dynamic> profileDetails = {
+          'phone_number': phoneNumberController.text,
+          'first_name': firstNameController.text,
+          'last_name': lastNameController.text,
+          'dob': dobController.text
+        };
+
+        signUpController.sendOtp(
+            phoneNumberController.text, goRouter, context, profileDetails);
+
+        isLoading.value = false;
+
+        phoneNumberController.text == '';
+        firstNameController.text == '';
+        lastNameController.text == '';
+        dobController.text == '';
+        isLoading.value = false;
+
+
+
+    } catch (e) {
+      print(e);
+      AppSnackBar.showSnackbar(
+          context: context, title: e.toString(), type: SnackbarType.error);
+      //  showSnackBar(context, e.toString(), isError: true);
+
+      throw Exception(e.toString());
+
+    }
 
   }
 
-   Future<void> verifyOtp(GoRouter goRouter, String phoneNumber, String verificationId,
-       UserModal newUser) async {
-     isLoading(true);
-     String otp = otpCode.value.join('');
-     print(otp);
+  Future<void> verifyOtp(GoRouter goRouter, String phoneNumber,
+      String verificationId, Map<String, dynamic> newUser) async {
+ isLoading.value = true;
+    String otp = otpCode.value.join('');
+    print(otp);
 
-     try {
-       final credential = PhoneAuthProvider.credential(
-         verificationId: verificationId,
-         smsCode: otp,
-       );
+    try {
+      final credential = PhoneAuthProvider.credential(
+        verificationId: verificationId,
+        smsCode: otp,
+      );
 
-       // Authenticate user with Firebase
-       final authResult = await _auth.signInWithCredential(credential);
+      // Authenticate user with Firebase
+   //   final authResult = await _auth.signInWithCredential(credential);
 
-       if (authResult.user != null) {
-         // Update phone number in repository
-         // Map<String, dynamic> profileDetails = {
-         //   'phone_number': phoneNumber,
-         // };
-         await userRepository.saveUserRecord(newUser);
-         await userRepository.updateSingleField(profileDetails);
+      // if (authResult.user != null) {
+        // Update phone number in repository
+        // Map<String, dynamic> profileDetails = {
+        //   'phone_number': phoneNumber,
+        // };
 
-         // Navigate to notification permission screen
-         goRouter.pushReplacementNamed(RouteConstants.notificationPermissionScreen);
+        await userRepository.updateSingleField(newUser);
 
-         // Notify user (if you have a custom Snackbar method)
-         AppSnackBar.showToast(message: 'Phone number updated successfully');
-       }
-     } catch (e, stackTrace) {
-       print("OTP verification failed: $e $stackTrace");
-       AppSnackBar.showLongToast(message: 'Failed to verify OTP. Please try again.');
-     }
+        // Navigate to notification permission screen
+        goRouter
+            .pushReplacementNamed(RouteConstants.notificationPermissionScreen);
 
-     isLoading(false);
-   }
+        // Notify user (if you have a custom Snackbar method)
+        AppSnackBar.showToast(message: 'Phone number updated successfully');
+      isLoading.value = false;
+     // }
+    } catch (e, stackTrace) {
+      print("OTP verification failed: $e $stackTrace");
+      AppSnackBar.showLongToast(
 
+          message: 'Failed to verify OTP. Please try again.',
+      );
+    }
+
+    isLoading(false);
+  }
 
   Future<void> resendOtp() async {
     print(1);
