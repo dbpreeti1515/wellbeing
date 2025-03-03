@@ -24,7 +24,7 @@ class AuthenticateScreen extends StatelessWidget {
     final height = MediaQuery.of(context).size.height;
     final width = MediaQuery.of(context).size.width;
 
-    return Scaffold(
+      return Scaffold(
       backgroundColor: theme.primaryColor,
       appBar: AppBar(
         backgroundColor: theme.primaryColor,
