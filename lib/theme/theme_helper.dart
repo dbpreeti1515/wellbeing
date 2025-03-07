@@ -50,6 +50,60 @@ class ThemeHelper {
       primaryColor: const Color(0XFF0E1026),
       primarySwatch: Colors.brown,
       textTheme: TextThemes.textTheme(colorScheme,mediaQueryData),
+      hoverColor: AppColor.white.withOpacity(0.1),
+      splashColor: AppColor.white.withOpacity(0.1),
+      focusColor: AppColor.white.withOpacity(0.1),
+      shadowColor: AppColor.red.withOpacity(0.1),
+      primaryColorLight: AppColor.white,
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          textStyle: TextStyle(
+            color: AppColor.white,
+            fontSize: 14,
+            fontWeight: FontWeight.w400,
+          ),
+
+
+        ),
+      ),
+      dialogTheme:  DialogTheme(
+        titleTextStyle: TextStyle(
+          color: AppColor.white,
+          fontSize: 14,
+          fontWeight: FontWeight.w400,
+        ),
+
+       shadowColor: AppColor.gold,
+       barrierColor: AppColor.black.withOpacity(0.5),
+      contentTextStyle: TextStyle(
+
+        color: AppColor.grey,
+        backgroundColor: AppColor.white,
+        fontSize: 14,
+        fontWeight: FontWeight.w400,
+      ),
+        shape: RoundedRectangleBorder(
+
+          borderRadius: BorderRadius.all(
+            Radius.circular(10),
+          ),
+        ),
+
+      //  surfaceTintColor: AppColor.white,
+      //   contentTextStyle: theme.textTheme.bodyMedium?.copyWith(
+      //     color: AppColor.white,
+      //     fontSize: 14,
+      //     fontWeight: FontWeight.w400,
+      //   ),
+      //   : RoundedRectangleBorder(
+      //     borderRadius: BorderRadius.all(
+      //       Radius.circular(10),
+      //     ),
+      //   ),
+      ),
+
+
+
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: colorScheme.primary,

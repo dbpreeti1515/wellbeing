@@ -1,6 +1,8 @@
+import 'package:financial_wellbeing/core/constant/app_sizer.dart';
 import 'package:financial_wellbeing/features/sign_up/controllers/signup_controller.dart';
 import 'package:financial_wellbeing/features/sign_up/views/screen/signup_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:go_router/go_router.dart';
@@ -12,11 +14,16 @@ import '../../../data/repositories/auth/auth_repository.dart';
 class SplashController extends GetxController {
   final deviceStorage = GetStorage();
   final userController = Get.put(SignUpController());
+  final FocusNode _focusNode = FocusNode();
 
   @override
   void onInit() {
     super.onInit();
-    print("on session");
+    Future.delayed(Duration.zero, () {
+      print('this is focus ${AppRes.appContext}');
+      FocusScope.of(AppRes.appContext).requestFocus(_focusNode); // ✅ Remove focus at start
+    });
+
   }
 
   @override
@@ -35,11 +42,11 @@ class SplashController extends GetxController {
 
     final user = FirebaseAuth.instance.currentUser;
     print(
-        'this is ${user?.email} and ${userController.user} and ${deviceStorage.read("isFirstTime")}');
+        'User id value ${userController.user.value.email} and ${deviceStorage.read("isFirstTime")} and ${user?.uid} ${user?.uid==null} ${user?.phoneNumber}');
 
-    if (user != null) {
+    if (user?.uid != null && user?.email != null) {
       print(
-          'this is user ${user.email} and ${userController.user.toString()} and ${deviceStorage.read("isFirstTime")}');
+          'this is user ${user?.email} and ${userController.user.toString()} and ${deviceStorage.read("isFirstTime")}');
 
       // if (user != null) {
       //   FirebaseAuth.instance.authStateChanges().listen((User? user) {
@@ -76,19 +83,22 @@ class SplashController extends GetxController {
       bool? status = userController.user.value.status;
       var phoneNumber = userController.user.value.phoneNumber;
 
-
       if (phoneNumber == null || phoneNumber == "") {
         router.goNamed(RouteConstants.phoneNumberScreen);
+      // router.goNamed(RouteConstants.otp);
+
       } else {
         router.goNamed(RouteConstants.bottomNavigation);
       }
     } else {
       bool isFirstTime = deviceStorage.read("isFirstTime") ?? true;
-print('this is first $isFirstTime');
+      print('this is first $isFirstTime');
       if (isFirstTime) {
+      //  router.goNamed(RouteConstants.otp);
         router.pushReplacementNamed(RouteConstants.onboardingScreen);
       } else {
         router.pushReplacementNamed(RouteConstants.signinScreen);
+        // router.goNamed(RouteConstants.otp);
       }
 
       deviceStorage.writeIfNull("isFirstTime", true);

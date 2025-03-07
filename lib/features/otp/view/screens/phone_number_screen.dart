@@ -32,119 +32,78 @@ class PhoneNumberScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: theme.primaryColor,
-      body: GestureDetector(
-        onTap: () {
-          FocusManager.instance.primaryFocus!.unfocus();
-        },
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: width * 0.05,
-              vertical: height * 0.1,
-            ),
-            child: Form(
-              key: controller.formKey,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(
-                    'Complete your profile',
-                    style: theme.textTheme.headlineMedium?.copyWith(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w500,
-                        fontSize: width * 0.061),
-                  ),
-                  SizedBox(
-                    height: height * 0.02,
-                  ),
-                  Text(
-                    'Enter all the details to complete your profile',
-                    style: theme.textTheme.headlineSmall?.copyWith(
-                        color: AppColor.lightGrey,
-                        fontSize: width * 0.051,
-                        fontWeight: FontWeight.w500),
-                  ),
-                  SizedBox(
-                    height: height * 0.05,
-                  ),
-                  CustomeTextFeild(
-                    label: 'First Name',
-                    controller: controller.firstNameController,
-                    hintText: 'Enter your first name',
-                    validator: (value) => Validator.isNameValid(value: value),
-                    onFieldSubmitted: (_) => controller.focusNodes[0].requestFocus(),
-                    focusNode: controller.focusNodes[0],
-                  ),
-                  SizedBox(height: height * 0.025),
-                  CustomeTextFeild(
-                    controller: controller.lastNameController,
-                    label: 'Last Name',
-                    hintText: 'Enter your last name',
-                    validator: (value) => Validator.isNameValid(value: value),
-                    onFieldSubmitted: (_) => controller.focusNodes[1].requestFocus(),
-                    focusNode: controller.focusNodes[1],
-                  ),
-                  SizedBox(height: height * 0.025),
-                  CountryCodePhoneTextField(
-                    textEditController: controller.phoneNumberController,
-                    focusNode: controller.focusNodes[2],
-                  ),
-                  SizedBox(
-                    height: height * 0.025,
-                  ),
-                  CustomeTextFeild(
-                    onTap: ()async {
-                      DateTime? pickedDate = await showDatePicker(
-                        context: context,
-                        initialDate: DateTime(2006),
-                        firstDate: DateTime(1900),
-                        lastDate: DateTime(2006),
-                        builder: (BuildContext context, Widget? child) {
-                          return Theme(
-                            data: Theme.of(context).copyWith(
-                              colorScheme: ColorScheme.dark(
-                                primary: AppColor.gold, // Header background color
-                                onPrimary: Colors.black, // Header text color
-                                surface: Colors.black, // Dialog background color
-                                onSurface: Colors.white, // Text color
-                              ),
-                              dialogBackgroundColor: Colors.black,
-                              textTheme: TextTheme(
-                                headlineSmall: TextStyle(
-                                  color: AppColor.gold,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: width * 0.051,
-                                ), // For the month/year at the top
-                                bodyLarge: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: width * 0.041,
-                                ), // For the selected date
-                                labelSmall: TextStyle(
-                                  color: Colors.white70,
-                                  fontSize: width * 0.036,
-                                ), // For the days in the calendar grid
-                              ),
-                            ),
-                            child: child!,
-                          );
-                        },
-                      );
-                      if (pickedDate != null) {
-                        String formattedDate =
-                        DateFormat('MM/dd/yyyy').format(pickedDate);
-                        controller.dobController.text = formattedDate;
-                      }
-                    },
-                    maxLines: 1,
-                    label: 'Date of Birth',
-                    hintText: 'MM/DD/YYYY',
-                    controller: controller.dobController,
-                    validator: (value) =>
-                        Validator.isValid(value: value, title: ' DOB'),
-                    readOnly: true,
-                    suffixIcon: IconButton(
-                      icon: SvgPicture.asset(AppSvg.calendar),
-                      onPressed: () async {
+      body: Obx((){
+        return GestureDetector(
+          onTap: () {
+            FocusManager.instance.primaryFocus?.unfocus();
+          },
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: width * 0.05,
+                vertical: height * 0.1,
+              ),
+              child: Form(
+                key: controller.formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      'Complete your profile',
+                      style: theme.textTheme.headlineMedium?.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w500,
+                          fontSize: width * 0.061),
+                    ),
+                    SizedBox(
+                      height: height * 0.02,
+                    ),
+                    Text(
+                      'Enter all the details to complete your profile',
+                      style: theme.textTheme.headlineSmall?.copyWith(
+                          color: AppColor.lightGrey,
+                          fontSize: width * 0.051,
+                          fontWeight: FontWeight.w500),
+                    ),
+                    SizedBox(
+                      height: height * 0.05,
+                    ),
+                    CustomeTextFeild(
+                      label: 'First Name',
+                      controller: controller.firstNameController,
+                      hintText: 'Enter your first name',
+                      validator: (value) => Validator.isNameValid(value: value),
+                      onFieldSubmitted: (_) => controller.focusNodes[1].requestFocus(),
+                      focusNode: controller.focusNodes[0],
+                    ),
+                    SizedBox(height: height * 0.025),
+                    CustomeTextFeild(
+                      controller: controller.lastNameController,
+                      label: 'Last Name',
+                      hintText: 'Enter your last name',
+                      validator: (value) => Validator.isNameValid(value: value),
+                      onFieldSubmitted: (_) => controller.focusNodes[2].requestFocus(),
+                      focusNode: controller.focusNodes[1],
+                    ),
+                    SizedBox(height: height * 0.025),
+                    CustomeTextFeild(
+                      controller: controller.emailController,
+                      label: 'Email',
+                      hintText: 'Enter your Email Address',
+                      validator: (value) => Validator.isEmailValid(value: value),
+                      onFieldSubmitted: (_) => controller.focusNodes[3].requestFocus(),
+                      focusNode: controller.focusNodes[2],
+                    ),
+                    SizedBox(height: height * 0.025),
+                    CountryCodePhoneTextField(
+                      textEditController: controller.phoneNumberController,
+                      focusNode: controller.focusNodes[3],
+                    ),
+                    SizedBox(
+                      height: height * 0.025,
+                    ),
+                    CustomeTextFeild(
+                      onTap: ()async {
                         DateTime? pickedDate = await showDatePicker(
                           context: context,
                           initialDate: DateTime(2006),
@@ -186,58 +145,113 @@ class PhoneNumberScreen extends StatelessWidget {
                           controller.dobController.text = formattedDate;
                         }
                       },
-                    ),
-                    onFieldSubmitted: (_) => FocusScope.of(context).unfocus(),
-                    focusNode: controller.focusNodes[3],
-                  ),
-                  SizedBox(
-                    height: height * 0.05,
-                  ),
-
-                  Obx(() => controller.isLoading.value
-                      ? Center(
-                        child: CircularProgressIndicator(
-                            color: AppColor.gold,
-                          ),
-                      )
-                      : Center(
-                          child: CW.commonElevatedButton(
-                              height: height * 0.058,
-                              width: width * 0.85,
-                              // contentPadding: EdgeInsets.symmetric(
-                              //     horizontal: width * 0.08, vertical: height * 0.025),
-                              onPressed: () {
-                                controller.clickOnUpdateProfile(goRouter,context);
-                                },
-                              child: Text(
-                                'Proceed',
-                                style: theme.textTheme.bodyLarge!.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: width * 0.041,
-                                  color: theme.primaryColor,
+                      maxLines: 1,
+                      label: 'Date of Birth',
+                      hintText: 'MM/DD/YYYY',
+                      controller: controller.dobController,
+                      validator: (value) =>
+                          Validator.isValid(value: value, title: ' DOB'),
+                      readOnly: true,
+                      suffixIcon: IconButton(
+                        icon: SvgPicture.asset(AppSvg.calendar),
+                        onPressed: () async {
+                          DateTime? pickedDate = await showDatePicker(
+                            context: context,
+                            initialDate: DateTime(2006),
+                            firstDate: DateTime(1900),
+                            lastDate: DateTime(2006),
+                            builder: (BuildContext context, Widget? child) {
+                              return Theme(
+                                data: Theme.of(context).copyWith(
+                                  colorScheme: ColorScheme.dark(
+                                    primary: AppColor.gold, // Header background color
+                                    onPrimary: Colors.black, // Header text color
+                                    surface: Colors.black, // Dialog background color
+                                    onSurface: Colors.white, // Text color
+                                  ),
+                                  dialogBackgroundColor: Colors.black,
+                                  textTheme: TextTheme(
+                                    headlineSmall: TextStyle(
+                                      color: AppColor.gold,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: width * 0.051,
+                                    ), // For the month/year at the top
+                                    bodyLarge: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: width * 0.041,
+                                    ), // For the selected date
+                                    labelSmall: TextStyle(
+                                      color: Colors.white70,
+                                      fontSize: width * 0.036,
+                                    ), // For the days in the calendar grid
+                                  ),
                                 ),
-                              )),
-                        )),
-                  Center(
-                    child: TextButton(
-                        onPressed: () {
-                          goRouter.goNamed(RouteConstants.signinScreen);
+                                child: child!,
+                              );
+                            },
+                          );
+                          if (pickedDate != null) {
+                            String formattedDate =
+                            DateFormat('MM/dd/yyyy').format(pickedDate);
+                            controller.dobController.text = formattedDate;
+                          }
                         },
-                        child: Text(
-                          'Back To Login',
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            fontSize: width * 0.036,
-                            fontWeight: FontWeight.w600,
-                            color: AppColor.gold,
-                          ),
-                        )),
-                  )
-                ],
+                      ),
+                      onFieldSubmitted: (_) => FocusScope.of(context).unfocus(),
+                      focusNode: controller.focusNodes[4],
+                    ),
+                    SizedBox(
+                      height: height * 0.05,
+                    ),
+
+
+                    if(controller.isLoading.value==true)
+                      Center(
+                        child: CircularProgressIndicator(
+                          color: AppColor.gold,
+                        ),
+                      )
+                    else ...{
+                      Center(
+                      child: CW.commonElevatedButton(
+                          height: height * 0.058,
+                          width: width * 0.85,
+                          // contentPadding: EdgeInsets.symmetric(
+                          //     horizontal: width * 0.08, vertical: height * 0.025),
+                          onPressed: () {
+
+                            controller.clickOnUpdateProfile(goRouter,context);
+                          },
+                          child: Text(
+                            'Proceed',
+                            style: theme.textTheme.bodyLarge!.copyWith(
+                              fontWeight: FontWeight.bold,
+                              fontSize: width * 0.041,
+                              color: theme.primaryColor,
+                            ),
+                          )),
+                    ),
+                    Center(
+                      child: TextButton(
+                          onPressed: () {
+                            goRouter.goNamed(RouteConstants.signinScreen);
+                          },
+                          child: Text(
+                            'Back To Login',
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              fontSize: width * 0.036,
+                              fontWeight: FontWeight.w600,
+                              color: AppColor.gold,
+                            ),
+                          )),
+                    )}
+                  ],
+                ),
               ),
             ),
           ),
-        ),
-      ),
+        );
+      }),
     );
     // return Scaffold(
     //   backgroundColor: theme.primaryColor,

@@ -38,6 +38,125 @@ class SignUpController extends GetxController {
   RxString confirmPasswordError = ''.obs;
   RxBool isPasswordMatching = false.obs;
 
+  // void clickOnSignUp(GoRouter goRouter, BuildContext context) async {
+  //   try {
+  //
+  //     // Start Loading
+  //     isLoading.value = true;
+  //     print('Sign Up Clicked ${isLoading.value}');
+  //
+  //     // Check Internet connectivity
+  //     // final isConnected = await NetworkManager.instance.isConnected();
+  //     // if (!isConnected) {
+  //     //   //SnackBar(content: Text(AppText.noInternetMessage),);
+  //     //
+  //     //  // Remove Loader
+  //     //   isLoading.value = false;
+  //     //   return;
+  //     // }
+  //
+  //     // Form Validation
+  //
+  //     if (!form_Key.currentState!.validate()) {
+  //       // Remove Loader
+  //       //   context.pushReplacementNamed(RouteConstants.signupScreen);
+  //       // SnackBar(content: Text(AppText.noInternetMessage),);
+  //       //   showSnackBar(context, "Accept Privacy Policy & Terms of Use", isError: true);
+  //       isLoading.value = false;
+  //       return;
+  //     }
+  //     if (phoneNumberController.text != null &&
+  //         phoneNumberController.text.isNotEmpty) {
+  //
+  //
+  //       // Register user in the Firebase Authentication & Save user data in the Firebase
+  //       // final userCredential =
+  //       //     await AuthRepository.instance.registerWithEmailAndPassword(
+  //       //   emailController.text.trim(),
+  //       //   passwordController.text.trim(),
+  //       // );
+  //       //
+  //       // User? user = userCredential.user;
+  //       // // // Create User Model
+  //       // final newUser = UserModal(
+  //       //   status: true,
+  //       //   id: userCredential.user!.uid.toString(),
+  //       //   firstName: firstNameController.text.trim(),
+  //       //   lastName: lastNameController.text.trim(),
+  //       //   email: emailController.text.trim(),
+  //       //   phoneNumber: '',
+  //       //   dob: dobController.text.toString(),
+  //       //   userImage: '',
+  //       //   equityForm: Map(),
+  //       //   forms: [],
+  //       //   address: '',
+  //       //   createdAt: DateTime.now().toString(),
+  //       //   updatedAt: DateTime.now().toString(),
+  //       // );
+  //
+  //       // Log User Model
+  //       // newUser.toString().log("User Model -> onSignup");
+  //
+  //       // Save Authenticated user data in the Firebase Firestore
+  //
+  //       // await _db.collection("Users")
+  //       //     .doc(newUser.id).set(newUser.toJson());
+  //       //print(5);
+  //
+  //       //await userRepository.saveUserRecord(newUser);
+  //
+  //       Map<String, dynamic> profileDetails = {
+  //         'first_name': firstNameController.text.trim(),
+  //         'last_name': lastNameController.text.trim(),
+  //         'email': emailController.text.trim(),
+  //
+  //         'dob': dobController.text.toString(),
+  //         'phone_number': phoneNumberController.text,
+  //         'password': passwordController.text
+  //       };
+  //       if (phoneNumberController.text != null) {
+  //         await sendOtp(phoneNumberController.text.trim(), goRouter, context,
+  //             profileDetails);
+  //         // await sendEmailVerification(user);
+  //         // Get.toNamed(AppRoutes.emailVerification, arguments: {
+  //         //   'email': emailController.text.trim(),
+  //         // });
+  //       }
+  //       isLoading.value = false;
+  //       // Remove Loader
+  //     //  isLoading.value = false;
+  //
+  //       // Show Success Message
+  //       // const SnackBar(
+  //       //   content: Text('Please verify your email address.'),
+  //       // );
+  //       // print('data saved successfully');
+  //
+  //       // Move to Verify Email Screen
+  //       // Get.to(() => VerifyEmailScreen(email: emailController.text.trim()));
+  //     } else {
+  //       AppSnackBar.showSnackbar(
+  //           context: context,
+  //           title: 'Enter phone number',
+  //           type: SnackbarType.error);
+  //       isLoading.value = false;
+  //     }
+  //   } catch (e, stacktrace) {
+  //     // Remove Loaders
+  //     isLoading.value = false;
+  //     // Show some Generic Error to the user'
+  //     //CM.showSnackBar(message: e.toString());0
+  //     print(e.toString());
+  //     print("Stacktrace: $stacktrace");
+  //
+  //     AppSnackBar.showSnackbar(
+  //         context: context, title: e.toString(), type: SnackbarType.error);
+  //     //  showSnackBar(context, e.toString(), isError: true);
+  //
+  //     throw Exception(e.toString());
+  //   }
+  // }
+
   void clickOnSignUp(GoRouter goRouter, BuildContext context) async {
     try {
       // Start Loading
@@ -77,7 +196,7 @@ class SignUpController extends GetxController {
 
         // Register user in the Firebase Authentication & Save user data in the Firebase
         final userCredential =
-            await AuthRepository.instance.registerWithEmailAndPassword(
+        await AuthRepository.instance.registerWithEmailAndPassword(
           emailController.text.trim(),
           passwordController.text.trim(),
         );
@@ -127,19 +246,15 @@ class SignUpController extends GetxController {
         if (user != null) {
           await sendOtp(phoneNumberController.text.trim(), goRouter, context,
               profileDetails);
-          // await sendEmailVerification(user);
-          // Get.toNamed(AppRoutes.emailVerification, arguments: {
-          //   'email': emailController.text.trim(),
-          // });
         }
 
         // Remove Loader
         isLoading.value = false;
 
         // Show Success Message
-        const SnackBar(
-          content: Text('Please verify your email address.'),
-        );
+        // const SnackBar(
+        //   content: Text('Please verify your email address.'),
+        // );
         print('data saved successfully');
 
         // Move to Verify Email Screen
@@ -164,57 +279,14 @@ class SignUpController extends GetxController {
       //  showSnackBar(context, e.toString(), isError: true);
 
       throw Exception(e.toString());
-    } finally {
-      isLoading.value = false;
     }
   }
-
-  // Future<void> sendOtp(String phoneNumber,BuildContext context) async {
-  //   isLoading(true);
-  //   print('phone number: $phoneNumber');
-  //   await _auth.verifyPhoneNumber(
-  //     // phoneNumber: '${phoneController.text.trim()}',
-  //     phoneNumber: '+91${phoneNumber}',
-  //     verificationCompleted: (PhoneAuthCredential credential) async {
-  //       await _auth.signInWithCredential(credential);
-  //     },
-  //     verificationFailed: (FirebaseAuthException e) {
-  //      // Get.snackbar('Error', e.message ?? 'Verification failed');
-  //       print(e.message);
-  //       throw (e);
-  //     },
-  //     codeSent: (String verificationId, int? resendToken) {
-  //      // context.pushReplacementNamed(RouteConstants.otp,extra: {phoneNumber,verificationId});
-  //
-  //       context.pushReplacementNamed(RouteConstants.otp,
-  //         extra: {
-  //           'phoneNumber': phoneNumber,
-  //           'verificationId': verificationId,
-  //         },);
-  //
-  //       // context.go(
-  //       //   RouteConstants.otp,
-  //       //   extra: {
-  //       //     'phoneNumber': phoneNumber,
-  //       //     'verificationId': verificationId,
-  //       //   },
-  //       // );
-  //
-  //       // onCodeSent(verificationId);
-  //      // Get.snackbar('OTP Sent', 'OTP has been sent to your phone');
-  //     },
-  //     timeout: const Duration(seconds: 60),
-  //     codeAutoRetrievalTimeout: (String verificationId) {
-  //       // this.verificationId.value = verificationId;
-  //     },
-  //   );
-  //   isLoading(false);
-  // }
 
   Future<void> sendOtp(String phoneNumber, GoRouter goRouter,
       BuildContext context, Map<String, dynamic> userData) async {
     isLoading(true);
     try {
+      print('otp sending to $phoneNumber');
       await _auth.verifyPhoneNumber(
         phoneNumber: '$phoneNumber',
         // phoneNumber: '+1$phoneNumber',
@@ -222,8 +294,9 @@ class SignUpController extends GetxController {
           await _auth.signInWithCredential(credential);
         },
         verificationFailed: (FirebaseAuthException e) {
-          AppSnackBar.showSnackbar(context: context, title: e.message!,
-          type: SnackbarType.error);
+          // AppSnackBar.showSnackbar(context: context, title: e.message!,
+          // type: SnackbarType.error);
+          AppSnackBar.showToast(message: e.message!);
           print('Verification failed: ${e.message}');
           throw e;
         },
@@ -243,13 +316,12 @@ class SignUpController extends GetxController {
           print('Auto-retrieval timeout: $verificationId');
         },
       );
+      isLoading.value = false;
     } catch (e) {
       print('Error during OTP sending: $e');
 
       AppSnackBar.showToast(message: e.toString());
       rethrow;
-    } finally {
-      isLoading(false);
     }
   }
 

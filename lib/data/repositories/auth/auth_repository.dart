@@ -19,6 +19,7 @@ import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import '../../../core/common/common_method.dart';
 
 import '../../../core/components/snackbar/app_snackbar.dart';
+import '../../../core/components/text/spit_text.dart';
 import '../../../core/routes/route_constant.dart';
 import '../../../features/navigation menu/view/widget/navigation_menu_widget.dart';
 
@@ -295,10 +296,12 @@ class AuthRepository extends GetxController {
             //     duration: Duration(seconds: 4));
           }
         } else {
+          List<String> nameList = SplitText.splitText(user.displayName ?? '');
           final newUser = UserModal(
             status: true,
             id: userCredential.user!.uid.toString(),
-            firstName: user.displayName ?? '',
+            firstName: nameList[0] ?? '',
+            lastName: nameList[1] ?? '',
             email: user.email ?? '',
             phoneNumber:  '',
             userImage: user.photoURL ?? '',
@@ -422,11 +425,13 @@ class AuthRepository extends GetxController {
             }
           //}
         } else {
+          List<String> nameList = SplitText.splitText(user.displayName ?? '');
+
           final newUser = UserModal(
             status: true,
             id: userCredential.user!.uid.toString(),
-            firstName: user.displayName ?? '',
-            lastName: '',
+            firstName: nameList[0] ?? '',
+            lastName: nameList[1] ??'',
             email: user.email ?? '',
             phoneNumber: '',
             dob: '',
@@ -587,4 +592,6 @@ class AuthRepository extends GetxController {
       throw 'An unknown error occurred: $e';
     }
   }
+
+
 }

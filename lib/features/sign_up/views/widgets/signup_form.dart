@@ -186,6 +186,7 @@ class SignUpForm extends StatelessWidget {
             label: 'Date of Birth',
             hintText: 'MM/DD/YYYY',
             controller: controller.dobController,
+
             validator: (value) =>
                 Validator.isValid(value: value, title: ' DOB'),
             readOnly: true,

@@ -1,4 +1,3 @@
-// otp_controller.dart
 import 'package:financial_wellbeing/core/components/snackbar/app_snackbar.dart';
 import 'package:financial_wellbeing/core/routes/route_constant.dart';
 import 'package:financial_wellbeing/data/models/user_modal.dart';
@@ -8,20 +7,24 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/components/text/spit_text.dart';
 import '../../../core/constant/enum.dart';
 import '../../../data/repositories/auth/user_repository.dart';
 import '../../sign_up/controllers/signup_controller.dart';
 
 class OtpController extends GetxController {
   final signUpController = Get.put(SignUpController());
+  final user = FirebaseAuth.instance.currentUser;
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final TextEditingController firstNameController = TextEditingController();
   final TextEditingController lastNameController = TextEditingController();
   final TextEditingController phoneNumberController = TextEditingController();
   final TextEditingController dobController = TextEditingController();
-  final focusNodes = List<FocusNode>.generate(4, (index) => FocusNode());
+  final TextEditingController emailController = TextEditingController();
+  final focusNodes = List<FocusNode>.generate(5, (index) => FocusNode());
   var isLoading = false.obs;
   final userRepository = Get.put(UserRepository());
+  final TextEditingController otpTextController = TextEditingController();
 
   final formKey = GlobalKey<FormState>();
 
@@ -33,6 +36,27 @@ class OtpController extends GetxController {
   @override
   void onInit() async {
     super.onInit();
+
+    otpTextController.addListener(() {
+      otpCode.value = otpTextController.text.split('');
+    });
+    List<String>nameList=SplitText.splitText(signUpController.user.value.firstName??'');
+    signUpController.user.value.firstName = nameList[0]??'';
+    signUpController.user.value.lastName = nameList[1]??'';
+
+    firstNameController.text = signUpController.user.value.firstName ?? '';
+    lastNameController.text = signUpController.user.value.lastName ?? '';
+    phoneNumberController.text = signUpController.user.value.phoneNumber ?? '';
+    dobController.text = signUpController.user.value.dob ?? '';
+    emailController.text = signUpController.user.value.email ?? '';
+
+    print('this is otp code ${signUpController.user.value.firstName} and'
+        'and ${signUpController.user.value.lastName} '
+        ' ${signUpController.user.value.email} '
+        'and ${signUpController.user.value.dob} '
+
+        'and ${signUpController.user.value.phoneNumber}');
+
   }
 
   void updateOtpCode(int index, String value) {
@@ -46,35 +70,86 @@ class OtpController extends GetxController {
     otpCode.refresh();
   }
 
+
+  void _addPasteListeners() {
+    for (var controller in controllers) {
+      controller.addListener(() async {
+        String text = controller.text;
+        if (text.length == otpLength && RegExp(r'^\d+$').hasMatch(text)) {
+          _pasteOtp(text);
+        }
+      });
+    }
+  }
+
+  void _pasteOtp(String otp) {
+    if (otp.length != otpLength) return;
+
+    for (int i = 0; i < otp.length; i++) {
+      controllers[i].text = otp[i];
+      otpCode[i] = otp[i];
+    }
+    otpCode.refresh();
+  }
+
+  void clearOtp() {
+    for (var controller in controllers) {
+      controller.clear();
+    }
+    otpCode.value = List.generate(otpLength, (index) => '');
+    otpCode.refresh();
+  }
+
   String get concatenatedOtpCode => otpCode.join();
 
   final List<TextEditingController> controllers =
-      List.generate(6, (index) => TextEditingController());
+  List.generate(6, (index) => TextEditingController());
 
-  void handleChange(String value, int index, BuildContext context) {
-    if (value.length == 1 && index < otpLength - 1) {
-      FocusScope.of(context).nextFocus();
-    } else if (value.isEmpty && index > 0) {
-      FocusScope.of(context).previousFocus();
-    }
-
-    updateOtpCode(index, value);
-  }
+  // void handleChange(String value, int index, BuildContext context) {
+  //   if (value.length == 1 && index < otpLength - 1) {
+  //     FocusScope.of(context).nextFocus();
+  //   } else if (value.isEmpty && index > 0) {
+  //     FocusScope.of(context).previousFocus();
+  //   }
+  //
+  //   updateOtpCode(index, value);
+  // }
 
   void clickOnUpdateProfile(
-    GoRouter goRouter,
-    BuildContext context,
-  ) {
+      GoRouter goRouter,
+      BuildContext context,
+      ) {
     try {
-
       isLoading.value = true;
       if (!formKey.currentState!.validate()) {
         isLoading.value = false;
         return;
       }
 
-      if (phoneNumberController.text.isNotEmpty) {
-print('this is phone number ${phoneNumberController.text}');
+      if (phoneNumberController.text != null &&
+          phoneNumberController.text.isNotEmpty) {
+
+
+      Map<String, dynamic> profileDetails = {
+        'phone_number': phoneNumberController.text,
+        'first_name': firstNameController.text,
+        'last_name': lastNameController.text,
+        'dob': dobController.text,
+        'email': emailController.text
+      };
+
+      signUpController.sendOtp(
+          phoneNumberController.text, goRouter, context, profileDetails);
+
+
+
+      phoneNumberController.text == '';
+      firstNameController.text == '';
+      lastNameController.text == '';
+      dobController.text == '';
+
+    }else{
+        print('this is phone number ${phoneNumberController.text}');
 
         AppSnackBar.showSnackbar(
             context: context,
@@ -82,42 +157,20 @@ print('this is phone number ${phoneNumberController.text}');
             type: SnackbarType.error);
         isLoading.value = false;
       }
-        Map<String, dynamic> profileDetails = {
-          'phone_number': phoneNumberController.text,
-          'first_name': firstNameController.text,
-          'last_name': lastNameController.text,
-          'dob': dobController.text
-        };
-
-        signUpController.sendOtp(
-            phoneNumberController.text, goRouter, context, profileDetails);
-
-        isLoading.value = false;
-
-        phoneNumberController.text == '';
-        firstNameController.text == '';
-        lastNameController.text == '';
-        dobController.text == '';
-        isLoading.value = false;
-
-
-
-    } catch (e) {
+      isLoading.value = false;
+      }catch (e) {
       print(e);
       AppSnackBar.showSnackbar(
           context: context, title: e.toString(), type: SnackbarType.error);
       //  showSnackBar(context, e.toString(), isError: true);
 
       throw Exception(e.toString());
-
     }
-
   }
-
   Future<void> verifyOtp(GoRouter goRouter, String phoneNumber,
       String verificationId, Map<String, dynamic> newUser) async {
- isLoading.value = true;
-    String otp = otpCode.value.join('');
+    isLoading.value = true;
+    String otp = otpTextController.text; // Directly get OTP
     print(otp);
 
     try {
@@ -126,35 +179,82 @@ print('this is phone number ${phoneNumberController.text}');
         smsCode: otp,
       );
 
-      // Authenticate user with Firebase
-   //   final authResult = await _auth.signInWithCredential(credential);
+           final authResult = await _auth.signInWithCredential(credential);
 
-      // if (authResult.user != null) {
-        // Update phone number in repository
-        // Map<String, dynamic> profileDetails = {
-        //   'phone_number': phoneNumber,
-        // };
+           print(authResult.user);
+           print(authResult.user!.uid);
+      if (authResult.user != null) {
+        //  Update phone number in repository
+        //   Map<String, dynamic> profileDetails = {
+        //     'phone_number': phoneNumber,
 
+        print('this is new user $newUser');
         await userRepository.updateSingleField(newUser);
-
-        // Navigate to notification permission screen
         goRouter
             .pushReplacementNamed(RouteConstants.notificationPermissionScreen);
 
         // Notify user (if you have a custom Snackbar method)
         AppSnackBar.showToast(message: 'Phone number updated successfully');
+      }else{
+        AppSnackBar.showToast(message: 'operation failed');
+        print('operation failed');
+      }
+
+
+
+
       isLoading.value = false;
-     // }
     } catch (e, stackTrace) {
       print("OTP verification failed: $e $stackTrace");
       AppSnackBar.showLongToast(
-
-          message: 'Failed to verify OTP. Please try again.',
+        message: 'Failed to verify OTP. Please try again.',
       );
+      isLoading.value = false;
     }
+    clearOtp();
 
-    isLoading(false);
   }
+
+  // Future<void> verifyOtp(GoRouter goRouter, String phoneNumber,
+  //     String verificationId, Map<String, dynamic> newUser) async {
+  //   isLoading.value = true;
+  //   String otp = otpCode.value.join('');
+  //   print(otp);
+  //
+  //   try {
+  //     final credential = PhoneAuthProvider.credential(
+  //       verificationId: verificationId,
+  //       smsCode: otp,
+  //     );
+  //
+  //     // Authenticate user with Firebase
+  //     //   final authResult = await _auth.signInWithCredential(credential);
+  //
+  //     // if (authResult.user != null) {
+  //     // Update phone number in repository
+  //     // Map<String, dynamic> profileDetails = {
+  //     //   'phone_number': phoneNumber,
+  //     // };
+  //
+  //     await userRepository.updateSingleField(newUser);
+  //
+  //     // Navigate to notification permission screen
+  //     goRouter
+  //         .pushReplacementNamed(RouteConstants.notificationPermissionScreen);
+  //
+  //     // Notify user (if you have a custom Snackbar method)
+  //     AppSnackBar.showToast(message: 'Phone number updated successfully');
+  //     isLoading.value = false;
+  //     // }
+  //   } catch (e, stackTrace) {
+  //     print("OTP verification failed: $e $stackTrace");
+  //     AppSnackBar.showLongToast(
+  //       message: 'Failed to verify OTP. Please try again.',
+  //     );
+  //   }
+  //
+  //   isLoading(false);
+  // }
 
   Future<void> resendOtp() async {
     print(1);
@@ -174,7 +274,7 @@ print('this is phone number ${phoneNumberController.text}');
       //     throw (e);
       //   },
       codeSent:
-      (String verificationId, int? resendToken) {
+          (String verificationId, int? resendToken) {
         // Get.toNamed(AppRoutes.otp, arguments: {
         //   'phone': phoneController.text.trim(),
         //   'verificationId':verificationId
