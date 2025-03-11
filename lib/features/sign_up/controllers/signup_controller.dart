@@ -242,7 +242,14 @@ class SignUpController extends GetxController {
 
         Map<String, dynamic> profileDetails = {
           'phone_number': phoneNumberController.text,
-        };
+        //   'first_name': firstNameController.text.trim(),
+        //   'last_name': lastNameController.text.trim(),
+        //   'dob': dobController.text,
+        //   'email': emailController.text
+         };
+
+
+        print('this is signup controller $profileDetails and ${FirebaseAuth.instance.currentUser!.uid}');
         if (user != null) {
           await sendOtp(phoneNumberController.text.trim(), goRouter, context,
               profileDetails);
@@ -339,6 +346,7 @@ class SignUpController extends GetxController {
       }
 
       user.value = await userRepository.fetchUserDetails();
+      print('User Data : User Controller ${user.value.email}, ${user.value.status}');
       //user.toString().log("User Data : User Controller");
       //   print('User Data : User Controller ${user.value.user!.email}, ${user.value.status}');
 

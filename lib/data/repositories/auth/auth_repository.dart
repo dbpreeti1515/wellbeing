@@ -273,16 +273,19 @@ class AuthRepository extends GetxController {
             // }
 
             // Navigate to the home screen only on successful login
-            //CM.showSnackBar(message: 'Successfully Logged In');
-            AppSnackBar.showToast(
-              message: "Successfully Logged In",
-            );
+            // //CM.showSnackBar(message: 'Successfully Logged In');
+            // AppSnackBar.showToast(
+            //   message: "Successfully Logged In",
+            // );
             //   RegistrationController.showSnackBar(context, "Successfully Logged In", isError: false);
             if(isFirstTime){
               router.goNamed(RouteConstants.notificationPermissionScreen);
 
-            }else{
+            }else if(userDoc['phone_number'] == null || userDoc['phone_number'] == ""){
+              router.goNamed(RouteConstants.phoneNumberScreen);
 
+
+            }else{
               router.goNamed(RouteConstants.bottomNavigation);
             }
 
@@ -311,8 +314,9 @@ class AuthRepository extends GetxController {
             createdAt: DateTime.now().toString(),
           );
           await userRepository.saveUserRecord(newUser);
+          await  userRepository.fetchUserDetails();
 
-          await _db.collection("Users").doc(newUser.id).set(newUser.toJson());
+          //await _db.collection("Users").doc(newUser.id).set(newUser.toJson());
 
           router.goNamed(RouteConstants.phoneNumberScreen);
           // User does not exist in Firestore, sign out and prompt registration

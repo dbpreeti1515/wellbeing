@@ -36,11 +36,82 @@ class SplashController extends GetxController {
     super.onReady();
   }
 
-  // Pass GoRouter to this function instead of using context directly
+  // Future<void> manageSession(GoRouter router) async {
+  //   // optional delay
+  //
+  //   final user = FirebaseAuth.instance.currentUser;
+  //
+  //   print('${user!.uid} and ${user!.email} and ${user!.phoneNumber}');
+  //   print('this is sign up data ${userController.user.value.id} and ${userController.user.value.email} and ${userController.user.value.phoneNumber} and ${userController.user.value.id==null} ${userController.user.value.id==''} ${userController.user.value.id!.isEmpty}');
+  //
+  //   // print('here is user data alll ${userController.user.value.id} '
+  //   //     'device ${deviceStorage.read("isFirstTime")} userId ${user?.uid}  isNull ${user?.uid == null} '
+  //   //     'phoneNumber ${user?.phoneNumber} '
+  //   //     'email ${user?.email}');
+  //   //
+  //   // print(
+  //   //
+  //   //     'User id value ${userController.user.value.id} and ${deviceStorage.read("isFirstTime")} and ${user?.uid} ${user?.uid == null} ${user?.phoneNumber}');
+  //
+  //   if (userController.user.value.id!.isNotEmpty && userController.user.value.id != "") {
+  //     print('_____________________________');
+  //     try {
+  //       // Refresh user token to confirm if user still exists
+  //       // await user.reload();
+  //       final refreshedUser = FirebaseAuth.instance.currentUser;
+  //
+  //       // If user is deleted from Firebase, sign out the user
+  //       if (refreshedUser == null) {
+  //         print("User no longer exists, signing out.");
+  //         await FirebaseAuth.instance.signOut();
+  //         router.pushReplacementNamed(RouteConstants.signinScreen);
+  //         return;
+  //       }
+  //
+  //       // Fetch user data if the user exists
+  //       await userController.fetchUserData();
+  //       bool? status = userController.user.value.status;
+  //       var phoneNumber = userController.user.value.phoneNumber;
+  //
+  //       if (status == true) {
+  //         if (phoneNumber == null || phoneNumber == "") {
+  //           router.goNamed(RouteConstants.phoneNumberScreen);
+  //         } else {
+  //           router.goNamed(RouteConstants.bottomNavigation);
+  //         }
+  //       }
+  //     } catch (e) {
+  //       print("Error fetching user: $e");
+  //       await FirebaseAuth.instance.signOut();
+  //       router.pushReplacementNamed(RouteConstants.signinScreen);
+  //     }
+  //   } else {
+  //     bool isFirstTime = deviceStorage.read("isFirstTime") ?? true;
+  //     print('this is first $isFirstTime');
+  //
+  //     if (isFirstTime) {
+  //       router.pushReplacementNamed(RouteConstants.onboardingScreen);
+  //     } else {
+  //       router.pushReplacementNamed(RouteConstants.signinScreen);
+  //     }
+  //     deviceStorage.writeIfNull("isFirstTime", true);
+  //     print('this is last $isFirstTime');
+  //   }
+  // }
+
+
+// Pass GoRouter to this function instead of using context directly
   Future<void> manageSession(GoRouter router) async {
+    final user = FirebaseAuth.instance.currentUser;
+
+    if(userController.user.value.id!.isEmpty&& user?.uid!=null&& user?.email==null){
+
+            await FirebaseAuth.instance.signOut();
+
+    }
 // optional delay
 
-    final user = FirebaseAuth.instance.currentUser;
+
     print(
         'User id value ${userController.user.value.email} and ${deviceStorage.read("isFirstTime")} and ${user?.uid} ${user?.uid==null} ${user?.phoneNumber}');
 
@@ -83,13 +154,13 @@ class SplashController extends GetxController {
       bool? status = userController.user.value.status;
       var phoneNumber = userController.user.value.phoneNumber;
 
-      if (phoneNumber == null || phoneNumber == "") {
-        router.goNamed(RouteConstants.phoneNumberScreen);
-      // router.goNamed(RouteConstants.otp);
-
-      } else {
+      // if (phoneNumber == null || phoneNumber == "") {
+      //   router.goNamed(RouteConstants.phoneNumberScreen);
+      // // router.goNamed(RouteConstants.otp);
+      //
+      // } else {
         router.goNamed(RouteConstants.bottomNavigation);
-      }
+     // }
     } else {
       bool isFirstTime = deviceStorage.read("isFirstTime") ?? true;
       print('this is first $isFirstTime');

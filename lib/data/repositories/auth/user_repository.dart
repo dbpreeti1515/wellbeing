@@ -60,6 +60,8 @@ class UserRepository extends GetxController {
           .doc(AuthRepository.instance.authUser?.uid)
           .get();
 
+      print('this is user id ${AuthRepository.instance.authUser?.uid}  and ${documentSnapshot.exists}');
+
       if (documentSnapshot.exists) {
         return UserModal.fromSnapshot(documentSnapshot);
       } else {
@@ -160,8 +162,14 @@ class UserRepository extends GetxController {
   //       print("User document created successfully.");
   //     } else {
   //       // If document exists, update it
-  //       await userRef.update(json);
+  //       await _db
+  //               .collection("Users")
+  //               .doc(AuthRepository.instance.authUser?.uid)
+  //               .update(json)
+  //               .then((_) {
+  //             print("User data updated successfully");
   //       print("User data updated successfully.");
+  //     });
   //     }
   //   } on FirebaseException catch (e, stackTrace) {
   //     AppSnackBar.showToast(message: e.message ?? "An error occurred.");
@@ -182,10 +190,12 @@ class UserRepository extends GetxController {
 
 
   Future<void> updateSingleField(Map<String, dynamic> json) async {
-    try {
+    try {print('this is user id ${FirebaseAuth.instance.currentUser!.uid}  and ${json}');
+      FirebaseAuth.instance.currentUser!.uid;
+
       await _db
           .collection("Users")
-          .doc(AuthRepository.instance.authUser?.uid)
+          .doc(FirebaseAuth.instance.currentUser!.uid)
           .update(json)
           .then((_) {
         print("User data updated successfully");
@@ -205,12 +215,12 @@ class UserRepository extends GetxController {
         message: e.toString(),
       );
       throw PlatformExceptionHandler(e.code).message;
-    } catch (e) {
+    } catch (e,stactrace) {
       AppSnackBar.showToast(
         message: e.toString(),
       );
       print(e);
-      throw 'Something wen wrong. Please try again';
+      throw 'Something wen wrong. Please try again $stactrace $e';
     }
   }
 

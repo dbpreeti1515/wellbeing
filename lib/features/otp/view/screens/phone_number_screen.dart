@@ -8,11 +8,13 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import '../../../../core/common/common_widget.dart';
+import '../../../../core/components/text/spit_text.dart';
 import '../../../../core/constant/app_colors.dart';
 import '../../../../core/constant/app_svg.dart';
 import '../../../../core/constant/enum.dart';
 import '../../../../core/routes/route_constant.dart';
 import '../../../../core/validator/validator.dart';
+import '../../../../data/repositories/auth/user_repository.dart';
 import '../../../../theme/theme_helper.dart';
 import '../../../sign_up/controllers/signup_controller.dart';
 import '../../../sign_up/views/widgets/country_code_phone_textfield.dart';
@@ -21,14 +23,16 @@ import '../../../sign_up/views/widgets/textfeild.dart';
 import '../../controller/otp_controller.dart';
 
 class PhoneNumberScreen extends StatelessWidget {
-  const PhoneNumberScreen({super.key});
-
+   PhoneNumberScreen({super.key});
+   final controller = Get.put(OtpController());
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(OtpController());
+
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     final goRouter = GoRouter.of(context);
+
+    fetchUserData();
 
     return Scaffold(
       backgroundColor: theme.primaryColor,
@@ -68,6 +72,7 @@ class PhoneNumberScreen extends StatelessWidget {
                     SizedBox(
                       height: height * 0.05,
                     ),
+
                     CustomeTextFeild(
                       label: 'First Name',
                       controller: controller.firstNameController,
@@ -455,5 +460,25 @@ class PhoneNumberScreen extends StatelessWidget {
     //     ),
     //   ),
     // );
+  }
+  final userRepository = Get.put(UserRepository());
+
+  Future<void> fetchUserData() async {
+    // Fetch user data from the repository
+    final user = await userRepository.fetchUserDetails();
+    print('this is screen user data ${user.email}');
+
+    // List<String>nameList=SplitText.splitText(user.l'');
+    // if(nameList.length>1){
+    //   signUpController.user.value.firstName = nameList[0]??'';
+    //   signUpController.user.value.lastName = nameList[1]??'';
+    // }
+
+
+    controller.firstNameController.text = user.firstName ?? '';
+    controller.lastNameController.text = user.lastName ?? '';
+    controller.phoneNumberController.text = user.phoneNumber ?? '';
+    controller.dobController.text = user.dob ?? '';
+    controller.emailController.text = user.email ?? '';
   }
 }

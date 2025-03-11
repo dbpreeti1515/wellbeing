@@ -41,23 +41,32 @@ class OtpController extends GetxController {
       otpCode.value = otpTextController.text.split('');
     });
     List<String>nameList=SplitText.splitText(signUpController.user.value.firstName??'');
-    signUpController.user.value.firstName = nameList[0]??'';
-    signUpController.user.value.lastName = nameList[1]??'';
+    if(nameList.length>1){
+      signUpController.user.value.firstName = nameList[0]??'';
+      signUpController.user.value.lastName = nameList[1]??'';
+    }
+
 
     firstNameController.text = signUpController.user.value.firstName ?? '';
     lastNameController.text = signUpController.user.value.lastName ?? '';
     phoneNumberController.text = signUpController.user.value.phoneNumber ?? '';
     dobController.text = signUpController.user.value.dob ?? '';
     emailController.text = signUpController.user.value.email ?? '';
+    signUpController.fetchUserData();
+    print('this is OTP controller onit fuction'
+    );
 
-    print('this is otp code ${signUpController.user.value.firstName} and'
-        'and ${signUpController.user.value.lastName} '
-        ' ${signUpController.user.value.email} '
-        'and ${signUpController.user.value.dob} '
 
-        'and ${signUpController.user.value.phoneNumber}');
+
+    // print('this is otp code ${signUpController.user.value.firstName} and'
+    //     'and ${signUpController.user.value.lastName} '
+    //     ' ${signUpController.user.value.email} '
+    //     'and ${signUpController.user.value.dob} '
+    //
+    //     'and ${signUpController.user.value.phoneNumber}');
 
   }
+
 
   void updateOtpCode(int index, String value) {
     if (value.length == 1) {
@@ -167,6 +176,8 @@ class OtpController extends GetxController {
       throw Exception(e.toString());
     }
   }
+
+
   Future<void> verifyOtp(GoRouter goRouter, String phoneNumber,
       String verificationId, Map<String, dynamic> newUser) async {
     isLoading.value = true;
@@ -179,29 +190,35 @@ class OtpController extends GetxController {
         smsCode: otp,
       );
 
-           final authResult = await _auth.signInWithCredential(credential);
+      print('this is verification user id ${FirebaseAuth.instance.currentUser?.uid}');
+      // Sign in with the OTP
+      final authResult = await FirebaseAuth.instance.signInWithCredential(credential);
 
-           print(authResult.user);
-           print(authResult.user!.uid);
-      if (authResult.user != null) {
-        //  Update phone number in repository
-        //   Map<String, dynamic> profileDetails = {
-        //     'phone_number': phoneNumber,
+      print("User logged in: ${authResult.user?.uid}");
 
+      // ✅ FORCE REFRESH THE CURRENT USER
+      await authResult.user?.reload();
+      final currentUser = FirebaseAuth.instance.currentUser;
+
+      print("Current user ID after refresh: ${currentUser?.uid}");
+
+      // Check if the user is not null
+      if (currentUser != null) {
         print('this is new user $newUser');
+
+        // Update the user with the new phone number
+        newUser['uid'] = currentUser.uid; // Pass the correct user ID
         await userRepository.updateSingleField(newUser);
-        goRouter
-            .pushReplacementNamed(RouteConstants.notificationPermissionScreen);
 
-        // Notify user (if you have a custom Snackbar method)
+        // Navigate to the next screen
+        goRouter.pushReplacementNamed(RouteConstants.notificationPermissionScreen);
+
+        // Show success message
         AppSnackBar.showToast(message: 'Phone number updated successfully');
-      }else{
-        AppSnackBar.showToast(message: 'operation failed');
-        print('operation failed');
+      } else {
+        AppSnackBar.showToast(message: 'Operation failed');
+        print('Operation failed');
       }
-
-
-
 
       isLoading.value = false;
     } catch (e, stackTrace) {
@@ -276,6 +293,7 @@ class OtpController extends GetxController {
       codeSent:
           (String verificationId, int? resendToken) {
         // Get.toNamed(AppRoutes.otp, arguments: {
+
         //   'phone': phoneController.text.trim(),
         //   'verificationId':verificationId
         // });
