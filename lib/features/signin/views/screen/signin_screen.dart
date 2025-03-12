@@ -27,36 +27,44 @@ class SignInScreen extends StatelessWidget {
     return Obx(() {
       return Scaffold(
         backgroundColor: theme.primaryColor,
-        body: Padding(
-          padding: EdgeInsets.only(
-            left: width * 0.05,
-            right: width * 0.05,
-            top: height * 0.15,
-            bottom: height * 0.08,
-          ),
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const HeadingSubheadingText(
-                    heading: 'Welcome Back',
-                    subheading: 'Sign in to your Account'),
-                 SocialMedia(),
-                const OrTextWidget(
-                  text: 'Enter credentials manually',
-                ),
-                const SignForm(),
-                 ForgetPassword(),
-                if (controller.isLoading.value)
-                  Center(
-                    child: CircularProgressIndicator(
-                      color: AppColor.gold,
-                    ),
-                  )
-                else
+        body: GestureDetector(
+          behavior: HitTestBehavior.opaque,
 
-                SingInButton()
-              ],
+          onTap: () {
+            print('tapped');
+            FocusScope.of(context).unfocus();
+          },
+          child: Padding(
+            padding: EdgeInsets.only(
+              left: width * 0.05,
+              right: width * 0.05,
+              top: height * 0.15,
+              //bottom: height * 0.08,
+            ),
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const HeadingSubheadingText(
+                      heading: 'Welcome Back',
+                      subheading: 'Sign in to your Account'),
+                   SocialMedia(),
+                  const OrTextWidget(
+                    text: 'Enter credentials manually',
+                  ),
+                  const SignForm(),
+                   ForgetPassword(),
+                  if (controller.isLoading.value)
+                    Center(
+                      child: CircularProgressIndicator(
+                        color: AppColor.gold,
+                      ),
+                    )
+                  else
+
+                  SingInButton()
+                ],
+              ),
             ),
           ),
         ),

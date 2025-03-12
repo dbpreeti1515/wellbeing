@@ -72,10 +72,10 @@ class DrawerWidget extends StatelessWidget {
                               // Display the default or existing image
                               return CustomImageView(
                                 imagePath: controller
-                                    .user.userImage!.isNotEmpty
+                                    .user.value.userImage!.isNotEmpty
                                     ? controller
-                                    .user.userImage
-                                    : AppImage.profileImage1,
+                                    .user.value.userImage
+                                    : AppImage.user_dummy,
                                 fit: BoxFit.cover,
                                 width: width * 0.2,
                                 height: height * 0.1,
@@ -105,8 +105,8 @@ class DrawerWidget extends StatelessWidget {
                           SizedBox(
                             width: width * 0.45,
                             child: Text(
-                              controller.user.firstName.toString() +
-                                  controller.user.lastName.toString(),
+                              controller.user.value.firstName.toString() +
+                                  controller.user.value.lastName.toString(),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: theme.textTheme.headlineLarge?.copyWith(

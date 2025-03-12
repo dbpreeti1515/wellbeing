@@ -1,4 +1,3 @@
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -30,50 +29,42 @@ class AppSnackBar {
         case SnackbarType.info:
           return AppColor.secondary;
         default: // Success
-          return AppColor.secondary;
+          return AppColor.gold;
       }
     }
 
     IconData getIcon(SnackbarType type) {
       switch (type) {
         case SnackbarType.error:
-          return CupertinoIcons.xmark_circle;
+          return Icons.error_outline;
         case SnackbarType.warning:
-          return CupertinoIcons.exclamationmark_triangle;
+          return Icons.error_outline;
         case SnackbarType.info:
-          return CupertinoIcons.info;
+          return Icons.info_outline;
         default: // Success
-          return CupertinoIcons.checkmark_circle;
+          return Icons.check;
       }
     }
 
     final snackBar = SnackBar(
 
+
       content: IntrinsicHeight(
+
+
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Leading Colored Bar
-            Container(
-              width: width * 0.028,
-              constraints: BoxConstraints(
-                minHeight: AppSizer.height *
-                    0.08, // Set your minimum height here (e.g., 50)
-              ),
-              decoration: BoxDecoration(
-                borderRadius: const BorderRadius.only(
-                  bottomLeft: Radius.circular(16),
-                  topLeft: Radius.circular(16),
-                ),
-                color: getColor(type),
-              ),
-            ),
+
             SizedBox(width: width * 0.03),
             // Icon
             Center(
               child: Icon(
-                getIcon(type),
+
+
+               getIcon(type),
+
                 color: getColor(type),
               ),
             ),
@@ -81,7 +72,7 @@ class AppSnackBar {
             // Title and Message
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 12),
+                padding: const EdgeInsets.symmetric(vertical: 15),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -91,7 +82,7 @@ class AppSnackBar {
                     Text(
                        title,
                       style: theme.textTheme.bodyLarge?.copyWith(
-                        color: getColor(type),
+
                       fontSize: AppSizer.fontSize14,
                       fontWeight: FontWeight.w800,
                     )),
@@ -113,11 +104,11 @@ class AppSnackBar {
           ],
         ),
       ),
-      backgroundColor: Colors.white,
+      backgroundColor: AppColor.secondary,
       duration: const Duration(seconds: 3),
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12.0),
+        borderRadius: BorderRadius.circular(8),
       ),
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       padding: EdgeInsets.zero,
@@ -144,11 +135,29 @@ class AppSnackBar {
         backgroundColor: Colors.grey.shade900,
         textColor: Colors.white,
         fontSize: AppSizer.width * 0.03,
+
+      );
+    });
+  }
+  static void showLongToast({
+    String message = 'Some thing went wrong. Please try again later.',
+  }) {
+    _debouncer.run(() {
+      Fluttertoast.showToast(
+        msg: message,
+        toastLength: Toast.LENGTH_LONG, // Increase duration
+        gravity: ToastGravity.BOTTOM, // Position at the bottom
+        timeInSecForIosWeb: 4,
+        backgroundColor: AppColor.secondary,
+        textColor: Colors.white,
+        fontSize: AppSizer.width * 0.041,
+        webPosition: "center",
+        webBgColor: "#000000",
+
       );
     });
   }
 }
-
 
 // class AppSnackbar {
 // static customToast(BuildContext context, {required message}) {

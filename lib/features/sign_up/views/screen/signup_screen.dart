@@ -42,34 +42,42 @@ class SignUpScreen extends StatelessWidget {
             }),
       ),
       body: Obx(() {
-        return Padding(
-          padding: EdgeInsets.only(
-            left: width * 0.05,
-            right: width * 0.05,
-            bottom: height * 0.08,
-          ),
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const HeadingSubheadingText(
-                  heading: 'Sign Up',
-                  subheading: 'Create a new account',
-                ),
-                 SocialMedia(),
-                const OrTextWidget(
-                  text: 'Create account manually',
-                ),
-                const SignUpForm(),
-                if (controller.isLoading.value)
-                  Center(
-                    child: CircularProgressIndicator(
-                      color: AppColor.gold,
-                    ),
-                  )
-                else
-                  const SignUpButton()
-              ],
+        return GestureDetector(
+          onTap: () {
+            FocusManager.instance.primaryFocus?.unfocus();
+          },
+          child: Padding(
+            padding: EdgeInsets.only(
+              left: width * 0.05,
+              right: width * 0.05,
+              bottom: height * 0.08,
+            ),
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const HeadingSubheadingText(
+                    heading: 'Sign Up',
+                    subheading: 'Create a new account',
+                  ),
+                  SocialMedia(),
+                  const OrTextWidget(
+                    text: 'Create account manually',
+                  ),
+                  const SignUpForm(),
+                  if (controller.isLoading.value == true)
+                    Center(
+                      child: CircularProgressIndicator(
+                        color: AppColor.gold,
+                      ),
+                    )
+                  else
+                    SignUpButton(),
+                  SizedBox(
+                    height: height * 0.05,
+                  ),
+                ],
+              ),
             ),
           ),
         );
@@ -77,9 +85,3 @@ class SignUpScreen extends StatelessWidget {
     );
   }
 }
-
-
-
-
-
-

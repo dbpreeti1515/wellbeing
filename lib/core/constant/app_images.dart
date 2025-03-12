@@ -28,7 +28,7 @@ class AppImage {
   static String logoutIcon = '$basePath/logout.png';
   static String notification = '$basePath/Notification.png';
   static String privacyIcon = '$basePath/Privacy.png';
-  static String profileImage1 = '$basePath/ProfileImage1.png';
+  static String user_dummy = '$basePath/user_dummy.png';
   static String addprofile = '$basePath/addprofile.png';
   static String eyeIcon = '$basePath/eye.png';
   static String mailIcon = '$basePath/mail.png';

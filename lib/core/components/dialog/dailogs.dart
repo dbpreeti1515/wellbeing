@@ -125,11 +125,13 @@ class Dialogs {
                 SizedBox(height: MediaQuery.sizeOf(context).height * 0.01),
                 // Close button at the top-right
 
-                Text(
-                  'Log Out ?',
-                  style: theme.textTheme.headlineSmall
-                      ?.copyWith(fontSize: width * 0.051),
-                  textAlign: TextAlign.left,
+                Center(
+                  child: Text(
+                    'Log Out ?',
+                    style: theme.textTheme.headlineSmall
+                        ?.copyWith(fontSize: width * 0.051),
+                    textAlign: TextAlign.center,
+                  ),
                 ),
                 SizedBox(height: MediaQuery.sizeOf(context).height * 0.004),
 

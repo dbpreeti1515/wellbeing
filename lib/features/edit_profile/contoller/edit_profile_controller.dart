@@ -45,13 +45,13 @@ class EditProfileController extends GetxController {
   
   @override
   void onInit() {
-    print(homeScreenController.user.email);
-    firstNameController.text = homeScreenController.user.firstName??'';
-    lastNameController.text = homeScreenController.user.lastName??'';
-    emailController.text = homeScreenController.user.email??'';
-    streetAddressController.text = homeScreenController.user.address??'';
-    dobController.text = homeScreenController.user.dob??'';
-    phoneNumberController.text = homeScreenController.user.phoneNumber??'';
+    print(homeScreenController.user.value.email);
+    firstNameController.text = homeScreenController.user.value.firstName??'';
+    lastNameController.text = homeScreenController.user.value.lastName??'';
+    emailController.text = homeScreenController.user.value.email??'';
+    streetAddressController.text = homeScreenController.user.value.address??'';
+    dobController.text = homeScreenController.user.value.dob??'';
+    phoneNumberController.text = homeScreenController.user.value.phoneNumber??'';
 
 
     super.onInit();
@@ -91,7 +91,7 @@ class EditProfileController extends GetxController {
 
       // Create an updated UserModal instance
       UserModal updatedUser = UserModal(
-        id: homeScreenController.user.id,
+        id: homeScreenController.user.value.id,
         firstName: firstNameController.text.trim(),
         lastName: lastNameController.text.trim(),
         email: emailController.text.trim(),
@@ -99,7 +99,7 @@ class EditProfileController extends GetxController {
         dob: dobController.text.trim(),
         address: streetAddressController.text.trim(),
         updatedAt: DateTime.now().toString(),
-        userImage: imageUrl ?? homeScreenController.user.userImage,
+        userImage: imageUrl ?? homeScreenController.user.value.userImage,
       );
 
       // Convert the updated user to JSON
@@ -116,7 +116,7 @@ class EditProfileController extends GetxController {
       // );
 
       // Update Local User Data
-      homeScreenController.user = updatedUser;
+      homeScreenController.user.value = updatedUser;
 
       // Update UI and navigate back
       settingController.updateUserProfile();

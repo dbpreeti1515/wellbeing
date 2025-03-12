@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/common/common_widget.dart';
+import '../../../../core/components/snackbar/app_snackbar.dart';
 import '../../../../core/constant/app_colors.dart';
+import '../../../../core/constant/enum.dart';
 import '../../../../core/routes/route_constant.dart';
 import '../../../../theme/theme_helper.dart';
 import '../../controllers/signup_controller.dart';
@@ -24,7 +26,13 @@ class SignUpButton extends StatelessWidget {
       children: [
         CW.commonElevatedButton(
             onPressed: () {
-              controller.clickOnSignUp(goRouter,context);
+
+                controller.clickOnSignUp(goRouter,context);
+
+
+
+
+
             },
             height: height * 0.06,
             width: width,
@@ -76,7 +84,7 @@ class SignUpButton extends StatelessWidget {
           ],
         ),
         SizedBox(
-          height: height * 0.012,
+          height: height * 0.05,
         ),
       ],
     );

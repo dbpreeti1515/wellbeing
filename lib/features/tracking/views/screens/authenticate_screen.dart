@@ -24,7 +24,7 @@ class AuthenticateScreen extends StatelessWidget {
     final height = MediaQuery.of(context).size.height;
     final width = MediaQuery.of(context).size.width;
 
-    return Scaffold(
+      return Scaffold(
       backgroundColor: theme.primaryColor,
       appBar: AppBar(
         backgroundColor: theme.primaryColor,
@@ -34,7 +34,7 @@ class AuthenticateScreen extends StatelessWidget {
             padding: EdgeInsets.only(right: width * 0.05),
             child: TextButton(
               onPressed: () {
-                // Add Skip Action
+                GoRouter.of(context).goNamed(RouteConstants.bottomNavigation);
               },
               child: Text(
                 "Skip",
