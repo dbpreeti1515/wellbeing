@@ -37,7 +37,7 @@ class SocialMedia extends StatelessWidget {
          // GoRouter.of(context).
           //context.push(LinkedInAuthScreen!);
        //   controller.authenticateWithLinkedIn();
-          await LinkedInAuthService().signInWithLinkedIn();
+          //await LinkedInAuthService().signInWithLinkedIn();
          // context.pushNamed(RouteConstants.linkedInScreen);
         }, ),
 

@@ -1,0 +1,1 @@
+/Users/preetivishwakarma/AndroidStudioProjects/financial-jake-app/build/app/intermediates/cxx/Debug/651u6cd4/obj/arm64-v8a
