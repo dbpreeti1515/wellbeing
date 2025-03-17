@@ -33,6 +33,7 @@ class EditProfileScreen extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     final goRouter = GoRouter.of(context);
+     controller.fetchUserRecord();
 
     return Scaffold(
       backgroundColor: theme.primaryColor,
@@ -46,290 +47,307 @@ class EditProfileScreen extends StatelessWidget {
                 height: height * 0.08,
               ),
       ),
-      body: SingleChildScrollView(
-        child: Padding(
-            padding: EdgeInsets.symmetric(
-                horizontal: width * 0.07, vertical: height * 0.00),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // SizedBox(height: height * 0.10),
-                Text(
-                  'Edit Profile ',
-                  style: theme.textTheme.headlineLarge?.copyWith(
-                    fontSize: width * 0.081,
-                    color: Colors.white,
-                    fontWeight: FontWeight.w600,
+      body: Obx((){
+        return SingleChildScrollView(
+          child: Padding(
+              padding: EdgeInsets.symmetric(
+                  horizontal: width * 0.07, vertical: height * 0.00),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // SizedBox(height: height * 0.10),
+                  Text(
+                    'Edit Profile ',
+                    style: theme.textTheme.headlineLarge?.copyWith(
+                      fontSize: width * 0.081,
+                      color: Colors.white,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
-                ),
-                SizedBox(height: height * 0.04),
-                SizedBox(
-                  height: height * 0.2,
-                  child: Stack(
-                    children: [
-                      // Profile Image with Border
-                      Center(
-                        child: Container(
-                          width: width * 0.4,
-                          height: height * 0.185,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: Colors.white,
-                              // Adjust the border color as per your theme
-                              width: 4, // Border width
+                  SizedBox(height: height * 0.04),
+                  SizedBox(
+                    height: height * 0.2,
+                    child: Stack(
+                      children: [
+                        // Profile Image with Border
+                        Center(
+                          child: Container(
+                            width: width * 0.4,
+                            height: height * 0.185,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: Colors.white,
+                                // Adjust the border color as per your theme
+                                width: 4, // Border width
+                              ),
                             ),
-                          ),
-                          child: ClipOval(
-                            child: Obx(() {
-                              if (controller.isProfileImageLoading.value) {
-                                return Shimmer.fromColors(
-                                  baseColor: Colors.grey[300]!,
-                                  highlightColor: Colors.grey[100]!,
-                                  child: Container(
+                            child: ClipOval(
+                              child: Obx(() {
+                                if (controller.isProfileImageLoading.value) {
+                                  return Shimmer.fromColors(
+                                    baseColor: Colors.grey[300]!,
+                                    highlightColor: Colors.grey[100]!,
+                                    child: Container(
+                                      width: width * 0.4,
+                                      height: height * 0.185,
+                                      color: Colors.white,
+                                    ),
+                                  );
+                                } else if (controller.pickedImagePath.value !=
+                                    null) {
+                                  // Display the picked image
+                                  return Image.file(
+                                    File(controller.pickedImagePath.value!),
+                                    fit: BoxFit.cover,
                                     width: width * 0.4,
                                     height: height * 0.185,
-                                    color: Colors.white,
-                                  ),
-                                );
-                              } else if (controller.pickedImagePath.value !=
-                                  null) {
-                                // Display the picked image
-                                return Image.file(
-                                  File(controller.pickedImagePath.value!),
-                                  fit: BoxFit.cover,
-                                  width: width * 0.4,
-                                  height: height * 0.185,
-                                );
-                              } else {
-                                // Display the default or existing image
-                                return CustomImageView(
-                                  imagePath: controller.homeScreenController
-                                          .user.value.userImage!.isNotEmpty
-                                      ? controller
-                                          .homeScreenController.user.value.userImage
-                                      : AppImage.user_dummy,
-                                  fit: BoxFit.cover,
-                                  width: width * 0.4,
-                                  height: height * 0.185,
-                                );
-                              }
-                            }),
+                                  );
+                                } else {
+                                  // Display the default or existing image
+                                  return CustomImageView(
+                                    imagePath: controller.homeScreenController
+                                        .user.value.userImage!.isNotEmpty
+                                        ? controller
+                                        .homeScreenController.user.value.userImage
+                                        : AppImage.user_dummy,
+                                    fit: BoxFit.cover,
+                                    width: width * 0.4,
+                                    height: height * 0.185,
+                                  );
+                                }
+                              }),
+                            ),
                           ),
                         ),
-                      ),
 
-                      // Edit Icon Positioned
-                      Positioned(
-                          bottom: height * 0.015,
-                          right: width * 0.22,
-                          child: InkWell(
-                              onTap: () {
-                                controller.clickEditProfileImage(context);
-                              },
-                              child: Image.asset(AppImage.addprofile)))
-                    ],
+                        // Edit Icon Positioned
+                        Positioned(
+                            bottom: height * 0.015,
+                            right: width * 0.22,
+                            child: InkWell(
+                                onTap: () {
+                                  controller.clickEditProfileImage(context);
+                                },
+                                child: Image.asset(AppImage.addprofile)))
+                      ],
+                    ),
                   ),
-                ),
-                SizedBox(height: height * 0.04),
-                Form(
-                  key: controller.formKey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      CustomeTextFeild(
-                        label: 'First Name',
-                        controller: controller.firstNameController,
-                        hintText: 'Enter your first name',
-                         validator: (value) => Validator.isNameValid(value: value),
-                      ),
-                      SizedBox(height: height * 0.025),
-                      CustomeTextFeild(
-                        controller: controller.lastNameController,
-                        label: 'Last Name',
-                        hintText: 'Enter your last name',
-                         validator: (value) => Validator.isNameValid(value: value),
-                      ),
-                      SizedBox(height: height * 0.025),
-                      CustomeTextFeild(
-                        readOnly: true,
-                        controller: controller.emailController,
-                        label: 'Email',
-                        hintText: 'Enter your Email Address',
-                        onChanged: (value) => () {},
-                        validator: (value) =>
-                            Validator.isEmailValid(value: value),
-                        suffixIcon: Padding(
-                          padding: EdgeInsets.only(right: width * 0.05),
-                          child: Icon(
-                            Icons.lock_outline,
-                            color: AppColor.white,
-                          ),
-                        ),
-                      ),
-                      SizedBox(height: height * 0.025),
-                      CustomeTextFeild(
-                        controller: controller.phoneNumberController,
-                        label: 'Mobile Number',
-                        hintText: 'Enter your Mobile Number',
-                        keyboardType: TextInputType.phone,
-                        validator: (value) =>
-                            Validator.isNumberValid(value: value),
-                        inputFormatters: [
-                          FilteringTextInputFormatter.digitsOnly,
-                          LengthLimitingTextInputFormatter(10),
-                        ],
-                        // onFieldSubmitted: (_) => focusNodes[3].requestFocus(),
-                        //  focusNode: focusNodes[2],
-                      ),
-                      SizedBox(height: height * 0.025),
-                      CustomeTextFeild(
-                        label: 'Date of Birth',
-                        hintText: 'MM/DD/YYYY',
-                        controller: controller.dobController,
-                        // validator: (value) => Validator.isNameValid(value: value),
-                        readOnly: true,
-                        onTap: () async {
-                          DateTime? pickedDate = await showDatePicker(
-                            builder: (BuildContext context, Widget? child) {
-                              return Theme(
-                                data: Theme.of(context).copyWith(
-                                  colorScheme: ColorScheme.dark(
-                                    primary: AppColor.gold,
-                                    // Header background color
-                                    onPrimary: Colors.black,
-                                    // Header text color
-                                    surface: Colors.black,
-                                    // Dialog background color
-                                    onSurface: Colors.white, // Text color
-                                  ),
-                                  dialogBackgroundColor: Colors.black,
-                                  textTheme: TextTheme(
-                                    headlineSmall: TextStyle(
-                                      color: AppColor.gold,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: width * 0.051,
-                                    ), // For the month/year at the top
-                                    bodyLarge: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: width * 0.041,
-                                    ), // For the selected date
-                                    labelSmall: TextStyle(
-                                      color: Colors.white70,
-                                      fontSize: width * 0.036,
-                                    ), // For the days in the calendar grid
-                                  ),
-                                ),
-                                child: child!,
-                              );
-                            },
-                            context: context,
-                            initialDate: DateTime(2006),
-                            firstDate: DateTime(1900),
-                            lastDate: DateTime(2006),
+                  SizedBox(height: height * 0.04),
+                  Form(
+                    key: controller.formKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Obx((){
+                          return   CustomeTextFeild(
+                            label: 'First Name',
+                            controller: controller.firstNameController.value,
+                            hintText: 'Enter your first name',
+                            validator: (value) => Validator.isNameValid(value: value),
                           );
+                        }),
 
-                          if (pickedDate != null) {
-                            String formattedDate =
-                                DateFormat('MM/dd/yyyy').format(pickedDate);
-                            controller.dobController.text = formattedDate;
-                          }
-                        },
-
-                        suffixIcon: IconButton(
-                          padding: EdgeInsets.only(right: width * 0.05),
-                          icon: SvgPicture.asset(
-                            AppSvg.calendar,
-                          ),
-                          onPressed: () async {
-                            DateTime? pickedDate = await showDatePicker(
-                              builder: (BuildContext context, Widget? child) {
-                                return Theme(
-                                  data: Theme.of(context).copyWith(
-                                    colorScheme: ColorScheme.dark(
-                                      primary: AppColor.gold,
-                                      // Header background color
-                                      onPrimary: Colors.black,
-                                      // Header text color
-                                      surface: Colors.black,
-                                      // Dialog background color
-                                      onSurface: Colors.white, // Text color
-                                    ),
-                                    dialogBackgroundColor: Colors.black,
-                                    textTheme: TextTheme(
-                                      headlineSmall: TextStyle(
-                                        color: AppColor.gold,
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: width * 0.051,
-                                      ), // For the month/year at the top
-                                      bodyLarge: TextStyle(
-                                        color: Colors.white,
-                                        fontSize: width * 0.041,
-                                      ), // For the selected date
-                                      labelSmall: TextStyle(
-                                        color: Colors.white70,
-                                        fontSize: width * 0.036,
-                                      ), // For the days in the calendar grid
-                                    ),
-                                  ),
-                                  child: child!,
-                                );
-                              },
-                              context: context,
-                              initialDate: DateTime(2006),
-                              firstDate: DateTime(1900),
-                              lastDate: DateTime(2006),
-                            );
-
-                            if (pickedDate != null) {
-                              String formattedDate =
-                                  DateFormat('MM/dd/yyyy').format(pickedDate);
-                              controller.dobController.text = formattedDate;
-                            }
-                          },
-                        ),
-                      ),
-                      SizedBox(height: height * 0.025),
-                      CustomeTextFeild(
-                        controller: controller.streetAddressController,
-                        label: 'Street Address',
-                        hintText: 'Enter your Address',
-                        keyboardType: TextInputType.streetAddress,
-                        // validator: (value) => Validator.isNumberValid(value: value),
-                        inputFormatters: const [
-                          // FilteringTextInputFormatter.digitsOnly,
-                          // LengthLimitingTextInputFormatter(10),
-                        ],
-                      ),
-                      SizedBox(height: height * 0.025),
-                      Obx(() => controller.isLoading.value
-                          ? Center(
-                              child: CircularProgressIndicator(
-                                color: Colors.white,
+                        SizedBox(height: height * 0.025),
+                      Obx((){
+                        return   CustomeTextFeild(
+                          controller: controller.lastNameController.value,
+                          label: 'Last Name',
+                          hintText: 'Enter your last name',
+                          validator: (value) => Validator.isNameValid(value: value),
+                        );
+                      }),
+                        SizedBox(height: height * 0.025),
+                        Obx((){
+                          return CustomeTextFeild(
+                            readOnly: true,
+                            controller: controller.emailController.value,
+                            label: 'Email',
+                            hintText: 'Enter your Email Address',
+                            onChanged: (value) => () {},
+                            validator: (value) =>
+                                Validator.isEmailValid(value: value),
+                            suffixIcon: Padding(
+                              padding: EdgeInsets.only(right: width * 0.05),
+                              child: Icon(
+                                Icons.lock_outline,
+                                color: AppColor.white,
                               ),
-                            )
-                          : CW.commonElevatedButton(
-                              onPressed: () {
-                                controller.clickOnUpdateProfile(
-                                    context, goRouter);
+                            ),
+                          );
+                        }),
+                        SizedBox(height: height * 0.025),
+                        Obx((){
+                          return CustomeTextFeild(
+                            controller: controller.phoneNumberController.value,
+                            label: 'Mobile Number',
+                            hintText: 'Enter your Mobile Number',
+                            keyboardType: TextInputType.phone,
+                            // validator: (value) =>
+                            //     Validator.isNumberValid(value: value),
+                            validator: (value) =>
+                                Validator.isValid(value: value,title: 'Enter valid phone number'),
+                            inputFormatters: [
+                              // FilteringTextInputFormatter.digitsOnly,
+                              // LengthLimitingTextInputFormatter(10),
+                            ],
+                            // onFieldSubmitted: (_) => focusNodes[3].requestFocus(),
+                            //  focusNode: focusNodes[2],
+                          );
+                        }),
+                        SizedBox(height: height * 0.025),
+                        Obx((){
+                          return CustomeTextFeild(
+                            label: 'Date of Birth',
+                            hintText: 'MM/DD/YYYY',
+                            controller: controller.dobController.value,
+                            // validator: (value) => Validator.isNameValid(value: value),
+                            readOnly: true,
+                            onTap: () async {
+                              DateTime? pickedDate = await showDatePicker(
+                                builder: (BuildContext context, Widget? child) {
+                                  return Theme(
+                                    data: Theme.of(context).copyWith(
+                                      colorScheme: ColorScheme.dark(
+                                        primary: AppColor.gold,
+                                        // Header background color
+                                        onPrimary: Colors.black,
+                                        // Header text color
+                                        surface: Colors.black,
+                                        // Dialog background color
+                                        onSurface: Colors.white, // Text color
+                                      ),
+                                      dialogBackgroundColor: Colors.black,
+                                      textTheme: TextTheme(
+                                        headlineSmall: TextStyle(
+                                          color: AppColor.gold,
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: width * 0.051,
+                                        ), // For the month/year at the top
+                                        bodyLarge: TextStyle(
+                                          color: Colors.white,
+                                          fontSize: width * 0.041,
+                                        ), // For the selected date
+                                        labelSmall: TextStyle(
+                                          color: Colors.white70,
+                                          fontSize: width * 0.036,
+                                        ), // For the days in the calendar grid
+                                      ),
+                                    ),
+                                    child: child!,
+                                  );
+                                },
+                                context: context,
+                                initialDate: DateTime(2006),
+                                firstDate: DateTime(1900),
+                                lastDate: DateTime(2006),
+                              );
+
+                              if (pickedDate != null) {
+                                String formattedDate =
+                                DateFormat('MM/dd/yyyy').format(pickedDate);
+                                controller.dobController.value.text = formattedDate;
+                              }
+                            },
+
+                            suffixIcon: IconButton(
+                              padding: EdgeInsets.only(right: width * 0.05),
+                              icon: SvgPicture.asset(
+                                AppSvg.calendar,
+                              ),
+                              onPressed: () async {
+                                DateTime? pickedDate = await showDatePicker(
+                                  builder: (BuildContext context, Widget? child) {
+                                    return Theme(
+                                      data: Theme.of(context).copyWith(
+                                        colorScheme: ColorScheme.dark(
+                                          primary: AppColor.gold,
+                                          // Header background color
+                                          onPrimary: Colors.black,
+                                          // Header text color
+                                          surface: Colors.black,
+                                          // Dialog background color
+                                          onSurface: Colors.white, // Text color
+                                        ),
+                                        dialogBackgroundColor: Colors.black,
+                                        textTheme: TextTheme(
+                                          headlineSmall: TextStyle(
+                                            color: AppColor.gold,
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: width * 0.051,
+                                          ), // For the month/year at the top
+                                          bodyLarge: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: width * 0.041,
+                                          ), // For the selected date
+                                          labelSmall: TextStyle(
+                                            color: Colors.white70,
+                                            fontSize: width * 0.036,
+                                          ), // For the days in the calendar grid
+                                        ),
+                                      ),
+                                      child: child!,
+                                    );
+                                  },
+                                  context: context,
+                                  initialDate: DateTime(2006),
+                                  firstDate: DateTime(1900),
+                                  lastDate: DateTime(2006),
+                                );
+
+                                if (pickedDate != null) {
+                                  String formattedDate =
+                                  DateFormat('MM/dd/yyyy').format(pickedDate);
+                                  controller.dobController.value.text = formattedDate;
+                                }
                               },
-                              height: height * 0.06,
-                              width: width,
-                              child: Text(
-                                'Save Changes',
-                                style: theme.textTheme.bodyLarge?.copyWith(
-                                  color: theme.primaryColor,
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: width * 0.041,
-                                ),
-                              ))),
-                      SizedBox(height: height * 0.1),
-                    ],
-                  ),
-                )
-              ],
-            )),
-      ),
+                            ),
+                          );
+                        }),
+                        SizedBox(height: height * 0.025),
+                        Obx((){
+                          return CustomeTextFeild(
+                            controller: controller.streetAddressController.value,
+                            label: 'Street Address',
+                            hintText: 'Enter your Address',
+                            keyboardType: TextInputType.streetAddress,
+                            // validator: (value) => Validator.isNumberValid(value: value),
+                            inputFormatters: const [
+                              // FilteringTextInputFormatter.digitsOnly,
+                              // LengthLimitingTextInputFormatter(10),
+                            ],
+                          );
+                        }),
+                        SizedBox(height: height * 0.025),
+                        if(controller.isLoading.value)
+                          Center(
+                            child: CircularProgressIndicator(
+                              color: Colors.white,
+                            ),
+                          )
+                        else CW.commonElevatedButton(
+                          onPressed: () {
+                            controller.clickOnUpdateProfile(
+                                context, goRouter);
+                          },
+                          height: height * 0.06,
+                          width: width,
+                          child: Text(
+                            'Save Changes',
+                            style: theme.textTheme.bodyLarge?.copyWith(
+                              color: theme.primaryColor,
+                              fontWeight: FontWeight.w600,
+                              fontSize: width * 0.041,
+                            ),
+                          ),),
+                        SizedBox(height: height * 0.1),
+                      ],
+                    ),
+                  )
+                ],
+              )),
+        );
+      }),
     );
   }
 }

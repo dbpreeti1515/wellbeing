@@ -19,13 +19,13 @@ class EditProfileController extends GetxController {
   static EditProfileController get instance=>EditProfileController();
   final homeScreenController = Get.put(HomeScreenController());
 
-  final TextEditingController firstNameController = TextEditingController();
-  final TextEditingController lastNameController = TextEditingController();
-  final TextEditingController emailController = TextEditingController();
-  final TextEditingController phoneNumberController = TextEditingController();
+  final Rx<TextEditingController> firstNameController = TextEditingController().obs;
+  final Rx<TextEditingController> lastNameController = TextEditingController().obs;
+  final Rx<TextEditingController> emailController = TextEditingController().obs;
+  final Rx<TextEditingController> phoneNumberController = TextEditingController().obs;
 
-  final TextEditingController dobController = TextEditingController();
-  final TextEditingController streetAddressController = TextEditingController();
+  final Rx<TextEditingController> dobController = TextEditingController().obs;
+  final Rx<TextEditingController> streetAddressController = TextEditingController().obs;
   final formKey = GlobalKey<FormState>();
   final userRepository = Get.put(UserRepository());
   final settingController = Get.put(SettingController());
@@ -44,14 +44,16 @@ class EditProfileController extends GetxController {
   }
   
   @override
-  void onInit() {
-    print(homeScreenController.user.value.email);
-    firstNameController.text = homeScreenController.user.value.firstName??'';
-    lastNameController.text = homeScreenController.user.value.lastName??'';
-    emailController.text = homeScreenController.user.value.email??'';
-    streetAddressController.text = homeScreenController.user.value.address??'';
-    dobController.text = homeScreenController.user.value.dob??'';
-    phoneNumberController.text = homeScreenController.user.value.phoneNumber??'';
+  void onInit() async{
+
+    await fetchUserRecord();
+    print('edit screeen ${homeScreenController.user.value.email}, ${homeScreenController.user.value.phoneNumber}, ${homeScreenController.user.value.firstName}, ');
+    firstNameController.value.text = homeScreenController.user.value.firstName??'';
+    lastNameController.value.text = homeScreenController.user.value.lastName??'';
+    emailController.value.text = homeScreenController.user.value.email??'';
+    streetAddressController.value.text = homeScreenController.user.value.address??'';
+    dobController.value.text = homeScreenController.user.value.dob??'';
+    phoneNumberController.value.text = homeScreenController.user.value.phoneNumber??'';
 
 
     super.onInit();
@@ -92,12 +94,12 @@ class EditProfileController extends GetxController {
       // Create an updated UserModal instance
       UserModal updatedUser = UserModal(
         id: homeScreenController.user.value.id,
-        firstName: firstNameController.text.trim(),
-        lastName: lastNameController.text.trim(),
-        email: emailController.text.trim(),
-        phoneNumber: phoneNumberController.text.trim(),
-        dob: dobController.text.trim(),
-        address: streetAddressController.text.trim(),
+        firstName: firstNameController.value.text.trim(),
+        lastName: lastNameController.value.text.trim(),
+        email: emailController.value.value.text.trim(),
+        phoneNumber: phoneNumberController.value.text.trim(),
+        dob: dobController.value.value.text.trim(),
+        address: streetAddressController.value.text.trim(),
         updatedAt: DateTime.now().toString(),
         userImage: imageUrl ?? homeScreenController.user.value.userImage,
       );
@@ -132,5 +134,34 @@ class EditProfileController extends GetxController {
       CM.showSnackBar(message: 'Error updating profile: ${e.toString()}', context: context);
     }
   }
+  Future<void> fetchUserRecord() async {
+    try {
+      isLoading.value = true;
+      final user = await userRepository.fetchUserDetails();
+
+      print("edit  user ${user.id} and ${user.firstName} and ${user.email}");
+      emailController.value.text = user.email??'';
+      firstNameController.value.text = user.firstName??'';
+      lastNameController.value.text= user.lastName??'';
+      phoneNumberController.value.text = user.phoneNumber??'';
+      dobController.value.text = user.dob??'';
+      streetAddressController.value.text=user.address??'';
+
+
+
+
+
+
+
+    } catch (e) {
+      print("Error fetching user record: $e");
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+
+
+
 
 }

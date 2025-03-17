@@ -66,7 +66,8 @@ import '../../../data/models/user_modal.dart';
         isLoading.value = true;
         final user = await userRepository.fetchUserDetails();
         this.user(user);
-        print(" home screen user ${user.id} and ${user.firstName} and ${user.email}");
+        print("home screen user ${user.id} and ${user.firstName} and ${user.email}");
+
 
         // Check if Equity Form is present
         hasEquityForm.value = user.equityForm != null && user.equityForm!.isNotEmpty;

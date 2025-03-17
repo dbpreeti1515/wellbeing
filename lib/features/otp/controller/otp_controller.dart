@@ -180,57 +180,98 @@ class OtpController extends GetxController {
 
   Future<void> verifyOtp(GoRouter goRouter, String phoneNumber,
       String verificationId, Map<String, dynamic> newUser) async {
-    isLoading.value = true;
-    String otp = otpTextController.text; // Directly get OTP
-    print(otp);
+      isLoading.value = true;
+      String otp = otpTextController.text; // Directly get OTP
+      print(otp);
 
     try {
-      final credential = PhoneAuthProvider.credential(
+      final AuthCredential credential = PhoneAuthProvider.credential(
         verificationId: verificationId,
         smsCode: otp,
       );
 
-      print('this is verification user id ${FirebaseAuth.instance.currentUser?.uid}');
-      // Sign in with the OTP
-      final authResult = await FirebaseAuth.instance.signInWithCredential(credential);
-
-      print("User logged in: ${authResult.user?.uid}");
-
-      // ✅ FORCE REFRESH THE CURRENT USER
-      await authResult.user?.reload();
-      final currentUser = FirebaseAuth.instance.currentUser;
-
-      print("Current user ID after refresh: ${currentUser?.uid}");
-
-      // Check if the user is not null
+      // Get the current signed-in user (Google SSO user)
+      User? currentUser = FirebaseAuth.instance.currentUser;
       if (currentUser != null) {
-        print('this is new user $newUser');
-
-        // Update the user with the new phone number
-        newUser['uid'] = currentUser.uid; // Pass the correct user ID
+        // Link phone auth credential to the existing Google account
+        await currentUser.linkWithCredential(credential);
+        print('linked with account');
         await userRepository.updateSingleField(newUser);
 
-        // Navigate to the next screen
-        goRouter.pushReplacementNamed(RouteConstants.notificationPermissionScreen);
-
-        // Show success message
-        AppSnackBar.showToast(message: 'Phone number updated successfully');
+              // Navigate to the next screen
+              goRouter.pushReplacementNamed(RouteConstants.notificationPermissionScreen);
+        print("Phone number linked successfully!");
+        isLoading.value = false;
       } else {
-        AppSnackBar.showToast(message: 'Operation failed');
-        print('Operation failed');
+        // If no user is signed in, sign in with phone number normally
+        UserCredential userCredential =
+        await FirebaseAuth.instance.signInWithCredential(credential);
+        print("Signed in with phone number: ${userCredential.user?.uid}");
+        isLoading.value = false;
       }
 
-      isLoading.value = false;
-    } catch (e, stackTrace) {
-      print("OTP verification failed: $e $stackTrace");
-      AppSnackBar.showLongToast(
-        message: 'Failed to verify OTP. Please try again.',
-      );
+      print("Current user ID after OTP verification: ${FirebaseAuth.instance.currentUser?.uid}");
+    } catch (e) {
+      print("OTP verification failed: $e");
+
       isLoading.value = false;
     }
-    clearOtp();
-
   }
+
+
+  // Future<void> verifyOtp(GoRouter goRouter, String phoneNumber,
+  //     String verificationId, Map<String, dynamic> newUser) async {
+  //   isLoading.value = true;
+  //   String otp = otpTextController.text; // Directly get OTP
+  //   print(otp);
+  //
+  //   try {
+  //     final credential = PhoneAuthProvider.credential(
+  //       verificationId: verificationId,
+  //       smsCode: otp,
+  //     );
+  //
+  //     print('this is verification user id ${FirebaseAuth.instance.currentUser?.uid}');
+  //     // Sign in with the OTP
+  //     final authResult = await FirebaseAuth.instance.signInWithCredential(credential);
+  //
+  //     print("User logged in: ${authResult.user?.uid}");
+  //
+  //     // ✅ FORCE REFRESH THE CURRENT USER
+  //     await authResult.user?.reload();
+  //     final currentUser = FirebaseAuth.instance.currentUser;
+  //
+  //     print("Current user ID after refresh: ${currentUser?.uid}");
+  //
+  //     // Check if the user is not null
+  //     if (currentUser != null) {
+  //       print('this is new user $newUser');
+  //
+  //       // Update the user with the new phone number
+  //       newUser['uid'] = currentUser.uid; // Pass the correct user ID
+  //       await userRepository.updateSingleField(newUser);
+  //
+  //       // Navigate to the next screen
+  //       goRouter.pushReplacementNamed(RouteConstants.notificationPermissionScreen);
+  //
+  //       // Show success message
+  //       AppSnackBar.showToast(message: 'Phone number updated successfully');
+  //     } else {
+  //       AppSnackBar.showToast(message: 'Operation failed');
+  //       print('Operation failed');
+  //     }
+  //
+  //     isLoading.value = false;
+  //   } catch (e, stackTrace) {
+  //     print("OTP verification failed: $e $stackTrace");
+  //     AppSnackBar.showLongToast(
+  //       message: 'Failed to verify OTP. Please try again.',
+  //     );
+  //     isLoading.value = false;
+  //   }
+  //   clearOtp();
+  //
+  // }
 
   // Future<void> verifyOtp(GoRouter goRouter, String phoneNumber,
   //     String verificationId, Map<String, dynamic> newUser) async {
