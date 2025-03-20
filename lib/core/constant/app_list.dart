@@ -225,4 +225,21 @@ class AppList {
     "Auto Loan Assessment",
 
   ];
+  static final months = [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+  ];
+  static final days = List.generate(31, (index) => (index + 1).toString());
+  static final years =
+  List.generate(100, (index) => (DateTime.now().year - index).toString());
 }

@@ -7,6 +7,8 @@ import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:intl/intl.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 
+import '../../../../core/components/custom_datepicker/custom_date_picker.dart';
+import '../../../../core/components/custom_datepicker/custom_date_picker.dart';
 import '../../../../core/constant/app_colors.dart';
 import '../../../../core/constant/app_svg.dart';
 import '../../../../core/validator/validator.dart';
@@ -139,105 +141,147 @@ class SignUpForm extends StatelessWidget {
             ),
           ),
           SizedBox(height: height * 0.025),
-          CustomeTextFeild(
-            onTap: ()async {
-              DateTime? pickedDate = await showDatePicker(
-                context: context,
-                initialDate: DateTime(2006),
-                firstDate: DateTime(1900),
-                lastDate: DateTime(2006),
-                builder: (BuildContext context, Widget? child) {
-                  return Theme(
-                    data: Theme.of(context).copyWith(
-                      colorScheme: ColorScheme.dark(
-                        primary: AppColor.gold, // Header background color
-                        onPrimary: Colors.black, // Header text color
-                        surface: Colors.black, // Dialog background color
-                        onSurface: Colors.white, // Text color
-                      ),
-                      dialogBackgroundColor: Colors.black,
-                      textTheme: TextTheme(
-                        headlineSmall: TextStyle(
-                          color: AppColor.gold,
-                          fontWeight: FontWeight.bold,
-                          fontSize: width * 0.051,
-                        ), // For the month/year at the top
-                        bodyLarge: TextStyle(
-                          color: Colors.white,
-                          fontSize: width * 0.041,
-                        ), // For the selected date
-                        labelSmall: TextStyle(
-                          color: Colors.white70,
-                          fontSize: width * 0.036,
-                        ), // For the days in the calendar grid
-                      ),
-                    ),
-                    child: child!,
-                  );
-                },
-              );
-              if (pickedDate != null) {
-                String formattedDate =
-                DateFormat('MM/dd/yyyy').format(pickedDate);
-                controller.dobController.text = formattedDate;
-              }
-            },
-            maxLines: 1,
-            label: 'Date of Birth',
-            hintText: 'MM/DD/YYYY',
-            controller: controller.dobController,
+          // CustomeTextFeild(
+          //   onTap: ()async {
+          //     DateTime? pickedDate = await showDatePicker(
+          //       context: context,
+          //       initialDate: DateTime(2006),
+          //       firstDate: DateTime(1900),
+          //       lastDate: DateTime(2006),
+          //       builder: (BuildContext context, Widget? child) {
+          //         return Theme(
+          //           data: Theme.of(context).copyWith(
+          //             colorScheme: ColorScheme.dark(
+          //               primary: AppColor.gold, // Header background color
+          //               onPrimary: Colors.black, // Header text color
+          //               surface: Colors.black, // Dialog background color
+          //               onSurface: Colors.white, // Text color
+          //             ),
+          //             dialogBackgroundColor: Colors.black,
+          //             textTheme: TextTheme(
+          //               headlineSmall: TextStyle(
+          //                 color: AppColor.gold,
+          //                 fontWeight: FontWeight.bold,
+          //                 fontSize: width * 0.051,
+          //               ), // For the month/year at the top
+          //               bodyLarge: TextStyle(
+          //                 color: Colors.white,
+          //                 fontSize: width * 0.041,
+          //               ), // For the selected date
+          //               labelSmall: TextStyle(
+          //                 color: Colors.white70,
+          //                 fontSize: width * 0.036,
+          //               ), // For the days in the calendar grid
+          //             ),
+          //           ),
+          //           child: child!,
+          //         );
+          //       },
+          //     );
+          //     if (pickedDate != null) {
+          //       String formattedDate =
+          //       DateFormat('MM/dd/yyyy').format(pickedDate);
+          //       controller.dobController.text = formattedDate;
+          //     }
+          //   },
+          //   maxLines: 1,
+          //   label: 'Date of Birth',
+          //   hintText: 'MM/DD/YYYY',
+          //   controller: controller.dobController,
+          //
+          //   validator: (value) =>
+          //       Validator.isValid(value: value, title: ' DOB'),
+          //   readOnly: true,
+          //   suffixIcon: IconButton(
+          //     icon: SvgPicture.asset(AppSvg.calendar),
+          //     onPressed: () async {
+          //       DateTime? pickedDate = await showDatePicker(
+          //         context: context,
+          //         initialDate: DateTime(2006),
+          //         firstDate: DateTime(1900),
+          //         lastDate: DateTime(2006),
+          //         builder: (BuildContext context, Widget? child) {
+          //           return Theme(
+          //             data: Theme.of(context).copyWith(
+          //               colorScheme: ColorScheme.dark(
+          //                 primary: AppColor.gold, // Header background color
+          //                 onPrimary: Colors.black, // Header text color
+          //                 surface: Colors.black, // Dialog background color
+          //                 onSurface: Colors.white, // Text color
+          //               ),
+          //               dialogBackgroundColor: Colors.black,
+          //               textTheme: TextTheme(
+          //                 headlineSmall: TextStyle(
+          //                   color: AppColor.gold,
+          //                   fontWeight: FontWeight.bold,
+          //                   fontSize: width * 0.051,
+          //                 ), // For the month/year at the top
+          //                 bodyLarge: TextStyle(
+          //                   color: Colors.white,
+          //                   fontSize: width * 0.041,
+          //                 ), // For the selected date
+          //                 labelSmall: TextStyle(
+          //                   color: Colors.white70,
+          //                   fontSize: width * 0.036,
+          //                 ), // For the days in the calendar grid
+          //               ),
+          //             ),
+          //             child: child!,
+          //           );
+          //         },
+          //       );
+          //       if (pickedDate != null) {
+          //         String formattedDate =
+          //             DateFormat('MM/dd/yyyy').format(pickedDate);
+          //         controller.dobController.text = formattedDate;
+          //       }
+          //     },
+          //   ),
+          //   onFieldSubmitted: (_) => FocusScope.of(context).unfocus(),
+          //   focusNode: focusNodes[6],
+          // ),
 
-            validator: (value) =>
-                Validator.isValid(value: value, title: ' DOB'),
-            readOnly: true,
-            suffixIcon: IconButton(
-              icon: SvgPicture.asset(AppSvg.calendar),
-              onPressed: () async {
-                DateTime? pickedDate = await showDatePicker(
-                  context: context,
-                  initialDate: DateTime(2006),
-                  firstDate: DateTime(1900),
-                  lastDate: DateTime(2006),
-                  builder: (BuildContext context, Widget? child) {
-                    return Theme(
-                      data: Theme.of(context).copyWith(
-                        colorScheme: ColorScheme.dark(
-                          primary: AppColor.gold, // Header background color
-                          onPrimary: Colors.black, // Header text color
-                          surface: Colors.black, // Dialog background color
-                          onSurface: Colors.white, // Text color
-                        ),
-                        dialogBackgroundColor: Colors.black,
-                        textTheme: TextTheme(
-                          headlineSmall: TextStyle(
-                            color: AppColor.gold,
-                            fontWeight: FontWeight.bold,
-                            fontSize: width * 0.051,
-                          ), // For the month/year at the top
-                          bodyLarge: TextStyle(
-                            color: Colors.white,
-                            fontSize: width * 0.041,
-                          ), // For the selected date
-                          labelSmall: TextStyle(
-                            color: Colors.white70,
-                            fontSize: width * 0.036,
-                          ), // For the days in the calendar grid
-                        ),
-                      ),
-                      child: child!,
-                    );
-                  },
-                );
-                if (pickedDate != null) {
-                  String formattedDate =
-                      DateFormat('MM/dd/yyyy').format(pickedDate);
-                  controller.dobController.text = formattedDate;
-                }
-              },
+          // Text(
+          //   "Date of Birth:",
+          //   style: TextStyle(
+          //     color: Colors.white,
+          //     fontSize: 18,
+          //     fontWeight: FontWeight.w600,
+          //   ),
+          // ),
+          // SizedBox(height: 20),
+          Text(
+
+              "Date of Birth:",
+            style: theme.textTheme.bodyMedium?.copyWith(
+              fontSize: width * 0.036,
             ),
-            onFieldSubmitted: (_) => FocusScope.of(context).unfocus(),
-            focusNode: focusNodes[6],
           ),
+          SizedBox(height: height * 0.015),
+          CustomDatePicker(
+            selectedDayIndex: controller.selectedDayIndex,
+            selectedMonthIndex: controller.selectedMonthIndex,
+            selectedYearIndex: controller.selectedYearIndex,
+            selectedDate: controller.selectedDate,
+
+            onDateSelected: (date) {
+              // Optional: Handle date selection outside the widget
+             // print("Selected Date: $date");
+
+
+            },
+          ),
+
+          // SizedBox(height: 20),
+          // Obx(
+          //       () => Text(
+          //     controller.selectedDate.toString(),
+          //     style: TextStyle(
+          //       color: Colors.green,
+          //       fontSize: 20,
+          //     ),
+          //   ),
+          // ),
           SizedBox(height: height * 0.05),
         ],
       ),

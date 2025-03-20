@@ -7,7 +7,9 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/components/text/fomat_date_time.dart';
 import '../../../core/components/text/spit_text.dart';
+import '../../../core/constant/app_list.dart';
 import '../../../core/constant/enum.dart';
 import '../../../data/repositories/auth/user_repository.dart';
 import '../../sign_up/controllers/signup_controller.dart';
@@ -32,6 +34,15 @@ class OtpController extends GetxController {
   var otpCode =
       List.generate(6, (index) => '').obs; // Initialize with the length of OTP
   var currentFocusIndex = 0.obs;
+  var selectedMonthIndex = 0.obs;
+  var selectedDayIndex = 0.obs;
+  var selectedYearIndex = 0.obs;
+
+  DateTime get selectedDate => DateTime(
+    int.parse(AppList.years[selectedYearIndex.value]),
+    selectedMonthIndex.value + 1,
+    selectedDayIndex.value + 1,
+  );
 
   @override
   void onInit() async {
@@ -53,8 +64,8 @@ class OtpController extends GetxController {
     dobController.text = signUpController.user.value.dob ?? '';
     emailController.text = signUpController.user.value.email ?? '';
     signUpController.fetchUserData();
-    print('this is OTP controller onit fuction'
-    );
+
+
 
 
 
@@ -143,7 +154,8 @@ class OtpController extends GetxController {
         'phone_number': phoneNumberController.text,
         'first_name': firstNameController.text,
         'last_name': lastNameController.text,
-        'dob': dobController.text,
+       // 'dob': dobController.text,
+        'dob': FormatDateTime.formatDate(selectedDate.toString()),
         'email': emailController.text
       };
 
@@ -213,6 +225,11 @@ class OtpController extends GetxController {
       print("Current user ID after OTP verification: ${FirebaseAuth.instance.currentUser?.uid}");
     } catch (e) {
       print("OTP verification failed: $e");
+      AppSnackBar.showLongToast(
+
+        message: 'Failed to verify OTP. Please try again. $e',
+
+      );
 
       isLoading.value = false;
     }

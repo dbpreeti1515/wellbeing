@@ -235,7 +235,7 @@ class MortgageController extends GetxController {
           ),
           SizedBox(height: height * 0.025),
           CustomDropDown(
-            label: "CMHC Insurance Required:",
+            label: "CMHC Insurance:",
             options: AppList.yesNo,
             selected: controller.isInsuranceRequired,
           ),

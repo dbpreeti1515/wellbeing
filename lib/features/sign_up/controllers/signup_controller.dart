@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:financial_wellbeing/core/components/text/fomat_date_time.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
@@ -10,6 +11,7 @@ import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:http/http.dart' as http;
 
 import '../../../core/components/snackbar/app_snackbar.dart';
+import '../../../core/constant/app_list.dart';
 import '../../../core/constant/enum.dart';
 import '../../../core/network/network_manager.dart';
 import '../../../core/routes/route_constant.dart';
@@ -37,6 +39,20 @@ class SignUpController extends GetxController {
 
   RxString confirmPasswordError = ''.obs;
   RxBool isPasswordMatching = false.obs;
+
+  var selectedMonthIndex = 0.obs;
+  var selectedDayIndex = 0.obs;
+  var selectedYearIndex = 0.obs;
+
+  DateTime get selectedDate => DateTime(
+    int.parse(AppList.years[selectedYearIndex.value]),
+    selectedMonthIndex.value + 1,
+    selectedDayIndex.value + 1,
+  );
+
+  var errorMessage = ''.obs; // Observable for the error message
+
+
 
   // void clickOnSignUp(GoRouter goRouter, BuildContext context) async {
   //   try {
@@ -210,7 +226,8 @@ class SignUpController extends GetxController {
           lastName: lastNameController.text.trim(),
           email: emailController.text.trim(),
           phoneNumber: '',
-          dob: dobController.text.toString(),
+          //dob: dobController.text.toString(),
+          dob: FormatDateTime.formatDate(selectedDate.toString()),
           userImage: '',
           equityForm: Map(),
           forms: [],

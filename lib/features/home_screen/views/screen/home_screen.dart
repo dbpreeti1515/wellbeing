@@ -457,7 +457,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                               20),
                                                     ),
                                                     child: Text(
-                                                      'Approve your score',
+                                                      'No assessment to score',
                                                       // AppList.listdata[index]
                                                       //     ["heading"],
                                                       style: theme.textTheme

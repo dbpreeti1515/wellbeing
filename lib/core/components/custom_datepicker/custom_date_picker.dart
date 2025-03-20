@@ -2,20 +2,33 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../controller/date_picker_controller.dart';
-
+import '../../../theme/theme_helper.dart';
+import '../../constant/app_colors.dart';
+import '../../constant/app_list.dart';
 
 class CustomDatePicker extends StatelessWidget {
   final Function(DateTime) onDateSelected;
 
-  const CustomDatePicker({super.key, required this.onDateSelected});
+  CustomDatePicker({
+    super.key,
+    required this.onDateSelected,
+    required this.selectedMonthIndex,
+    required this.selectedDayIndex,
+    required this.selectedYearIndex, required this.selectedDate,
+  });
+  final RxInt selectedMonthIndex;
+  final RxInt selectedDayIndex;
+  final RxInt selectedYearIndex;
+  final DateTime  selectedDate;
+
+
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(DatePickerController()); // Initialize the controller
-
     var width = MediaQuery.sizeOf(context).width;
     var height = MediaQuery.sizeOf(context).height;
+    var pickerWidth = width * 0.28;
+    var pickerHeight = height * 0.1;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -24,47 +37,39 @@ class CustomDatePicker extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             _buildPickerContainer(
-              width: width * 0.28,
-              height: height * 0.2,
-              items: controller.months,
-              selectedIndex: controller.selectedMonthIndex,
+              width: pickerWidth,
+              height: pickerHeight,
+              items: AppList.months,
+              selectedIndex: selectedMonthIndex,
               onSelectedItemChanged: (index) {
-                controller.selectedMonthIndex.value = index;
-                onDateSelected(controller.selectedDate);
+                selectedMonthIndex.value = index;
+                onDateSelected(selectedDate);
               },
             ),
             _buildPickerContainer(
-              width: width * 0.28,
-              height: height * 0.2,
-              items: controller.days,
-              selectedIndex: controller.selectedDayIndex,
+                width: pickerWidth,
+              height: pickerHeight,
+              items: AppList.days,
+              selectedIndex: selectedDayIndex,
               onSelectedItemChanged: (index) {
-                controller.selectedDayIndex.value = index;
-                onDateSelected(controller.selectedDate);
+                selectedDayIndex.value = index;
+                onDateSelected(selectedDate);
               },
             ),
             _buildPickerContainer(
-              width: width * 0.28,
-              height: height * 0.2,
-              items: controller.years,
-              selectedIndex: controller.selectedYearIndex,
+              width: pickerWidth,
+              height: pickerHeight,
+              items: AppList.years,
+              selectedIndex: selectedYearIndex,
               onSelectedItemChanged: (index) {
-                controller.selectedYearIndex.value = index;
-                onDateSelected(controller.selectedDate);
+                selectedYearIndex.value = index;
+                onDateSelected(selectedDate);
               },
             ),
           ],
         ),
         SizedBox(height: 10),
-        Obx(
-              () => Text(
-            controller.errorMessage.value,
-            style: TextStyle(
-              color: Colors.red,
-              fontSize: 14,
-            ),
-          ),
-        ), // Display the error message
+        // Display the error message
       ],
     );
   }
@@ -77,34 +82,35 @@ class CustomDatePicker extends StatelessWidget {
     required ValueChanged<int> onSelectedItemChanged,
   }) {
     return Obx(
-          () => Container(
+      () => Container(
         width: width,
         height: height,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8),
-          color: Colors.black,
+          color: AppColor.primary,
         ),
         child: CupertinoPicker(
           scrollController:
-          FixedExtentScrollController(initialItem: selectedIndex.value),
-          itemExtent: 40,
+              FixedExtentScrollController(initialItem: selectedIndex.value),
+          itemExtent: 35,
           onSelectedItemChanged: onSelectedItemChanged,
           magnification: 1.2,
           useMagnifier: true,
-          backgroundColor: Colors.black,
+          backgroundColor: AppColor.secondary,
           children: items
               .map((item) => Center(
-            child: Text(
-              item,
-              style: TextStyle(
-                fontSize: 16,
-                color: Colors.white,
-              ),
-            ),
-          ))
+                    child: Text(
+                      item,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        fontSize: 14,
+
+                      ),
+                    ),
+                  ))
               .toList(),
         ),
       ),
+
     );
   }
 }
